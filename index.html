@@ -432,6 +432,9 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 .rk.top{margin:4px 6px;border-radius:12px;border:2px solid var(--mc);background:linear-gradient(90deg,var(--mb),transparent 70%)}
 .rk.t1{--mc:#f5c542;--mb:#f5c54233}.rk.t2{--mc:#c9d1d6;--mb:#c9d1d62b}.rk.t3{--mc:#d08a4f;--mb:#d08a4f2b}
 .rk.top .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mc);color:#1a1a1a;font-size:14px}
+.myrank{margin-top:8px;background:var(--card);border:2px solid var(--acc);border-radius:14px;overflow:hidden}
+.myrank small{display:block;padding:6px 12px 0;color:var(--acc);font-weight:800;font-size:12px}
+.myrank .rk{border-bottom:0;margin:0;background:transparent}
 .pname{display:block;font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.02em}
 .rk:last-child{border-bottom:0}
 .rk.me{background:var(--ab)}
@@ -538,6 +541,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
+<div class="myrank" id="myRank" hidden></div>
 <div id="ladder" hidden></div>
 <div class="stat"><div style="grid-column:1/-1"><span>Katılış</span><b id="pKat">—</b></div></div>
 <p class="pmsg">Seviyen, uygulamayı kullandıkça yükselir. Kimliğin: <code id="myId">…</code></p>
@@ -914,7 +918,8 @@ const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
  const row=(x,i)=>{const t=lvOf(x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}"><span class="no">${i+1}</span><span class="av3 fr${t}" style="--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(x.ad)} 55% 42%),hsl(${hue(x.ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
- let html=show.map(row).join('');if(myI>=20)html+=row(L[myI],myI);
+ let html=show.map(row).join('');
+ const mr=$('myRank');if(mr){if(myI>=0){mr.hidden=false;mr.innerHTML=`<small>Senin sıran · ${L.length} kişi içinde</small>`+row(L[myI],myI)}else mr.hidden=true}
  if($('rank'))$('rank').innerHTML=html||'<p class="pmsg" style="padding:10px 12px;margin:0">Henüz kimse yok.</p>'};
 $('cAdSave').addEventListener('click',()=>setName($('cAd').value,$('cAdMsg')));
 /* Sohbet */
