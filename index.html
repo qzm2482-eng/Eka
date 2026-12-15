@@ -493,6 +493,11 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 .onb input:focus{outline:none;border-color:var(--acc)}
 .onb .go{width:100%;min-height:56px;margin-top:12px;border:0;border-radius:14px;background:var(--acc);color:#1a0d05;font-family:Oswald,sans-serif;font-size:22px;font-weight:700;text-transform:uppercase}
 .onb .nmsg{min-height:20px}
+.onb .obm{margin:0 0 14px}
+.pwb{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.pwb b{display:block;margin-bottom:6px}
+.pwb .nrow input{font-size:16px}
+.pwb button.lo{width:100%;min-height:42px;margin-top:8px;border-radius:10px;border:2px solid var(--bd);background:transparent;color:var(--ink);font-weight:800}
 .onb .ft{margin-top:auto;padding-top:24px;text-align:center;font-size:12px;color:var(--mut)}
 .onb .ft b{color:#f5a623}
 .spl{position:fixed;inset:0;z-index:11;background:var(--bg);transition:opacity .35s}
@@ -508,8 +513,10 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div><i style="background:#ffc94a"><svg viewBox="0 0 24 24" stroke="#241b00"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Vardiya, maaş ve alarm</div>
 <div><i style="background:#ff7a3d"><svg viewBox="0 0 24 24" stroke="#1a0d05"><path d="M5 18l-1 3 4-2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M8 10h8M8 13h5"/></svg></i>Nöbet sohbeti</div>
 </div>
+<div class="seg obm" id="obMode" hidden><button id="obNew" aria-pressed="true">Yeni hesap</button><button id="obLog" aria-pressed="false">Giriş yap</button></div>
 <label for="obAd">Kullanıcı adın</label>
-<input id="obAd" maxlength="16" placeholder="örn. GeceNobetcisi" autocomplete="off" autocapitalize="off">
+<input id="obAd" maxlength="16" placeholder="örn. GeceNobetcisi" autocomplete="username" autocapitalize="off">
+<div id="obPassW" hidden style="margin-top:12px"><label for="obPass">Şifren</label><input id="obPass" type="password" maxlength="40" placeholder="En az 6 karakter" autocomplete="new-password"></div>
 <p class="nmsg" id="obMsg"></p>
 <button class="go" id="obGo">Hadi başlayalım</button>
 <p class="ft">Credit by <b>EKA</b></p>
@@ -519,6 +526,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="sub"><button id="pt-hesap" aria-pressed="true">Hesabım</button><button id="pt-ayar" aria-pressed="false">Ayarlar</button><button id="pt-oneri" aria-pressed="false">Öneri ve şikayet</button><button id="pt-yon" aria-pressed="false" hidden>Yönetim <span class="ybad" id="yBadge" hidden></span></button></div>
 <div id="pp-hesap">
 <div class="acc"><div class="av" id="pAv">?</div><div style="flex:1"><div class="nrow"><input id="pAd" maxlength="16" placeholder="Kullanıcı adın" aria-label="Kullanıcı adı" autocomplete="off" autocapitalize="off"><button id="pAdSave">Kaydet</button></div><p class="nmsg" id="pAdMsg"></p><small id="pJoin"></small></div></div>
+<div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
 <h3 class="yh">Seviyeler</h3><div class="ladder" id="ladder"></div>
@@ -556,9 +564,11 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 var ADMINS=[];
 var cfg={apiKey:"AIzaSyCxsyG9HOJ-sQ_edFFeqa8mGbCGeAXG6XM",authDomain:"eka-dgt.firebaseapp.com",projectId:"eka-dgt",storageBucket:"eka-dgt.firebasestorage.app",messagingSenderId:"378182501879",appId:"1:378182501879:web:40e4659f51cf66de011af2"};
 var ready=null;
-function start(){if(ready)return ready;ready=new Promise(function(res){try{firebase.initializeApp(cfg);var a=firebase.auth();var done=false;a.onAuthStateChanged(function(u){if(u&&!done){done=true;res(u)}});a.signInAnonymously().catch(function(){if(!done){done=true;res(null)}});setTimeout(function(){if(!done){done=true;res(null)}},15000)}catch(e){res(null)}});return ready}
+function start(){if(ready)return ready;ready=new Promise(function(res){try{firebase.initializeApp(cfg);var a=firebase.auth();var done=false,first=true;a.onAuthStateChanged(function(u){if(u&&!done){done=true;res(u);return}if(!u&&first){first=false;a.signInAnonymously().catch(function(){if(!done){done=true;res(null)}})}});setTimeout(function(){if(!done){done=true;res(null)}},15000)}catch(e){res(null)}});return ready}
+var MAIL=function(k){return k.replace(/[^a-z0-9_.]/g,'')+'@eka-dgt.app'};
 window.EKA={use:function(n){
  if(n==='db')return start().then(function(u){if(!u)return null;var f=firebase.firestore();try{if(!window.__fs){window.__fs=1;f.settings({ignoreUndefinedProperties:true})}}catch(e){}try{var el=document.getElementById('myId');if(el)el.textContent=u.uid}catch(e){}return f});
+ if(n==='auth')return start().then(function(u){if(!u)return null;var a=firebase.auth();return{isAnon:function(){return !!(a.currentUser&&a.currentUser.isAnonymous)},link:function(k,p){return a.currentUser.linkWithCredential(firebase.auth.EmailAuthProvider.credential(MAIL(k),p))},login:function(k,p){return a.signInWithEmailAndPassword(MAIL(k),p)},logout:function(){return a.signOut()},del:function(){return a.currentUser?a.currentUser.delete():Promise.resolve()}}});
  if(n==='user')return start().then(function(u){if(!u)return null;return{id:function(){return Promise.resolve(u.uid)},isOwner:function(){return firebase.firestore().doc('yoneticiler/'+u.uid).get().then(function(x){return !!x.exists}).catch(function(){return false})}}});
  if(n==='downloads')return Promise.resolve({save:function(o){var b=new Blob([o.data],{type:/\.ics$/.test(o.filename)?'text/calendar':'application/octet-stream'});var url=URL.createObjectURL(b);var x=document.createElement('a');x.href=url;x.download=o.filename;document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(url);x.remove()},4000);return Promise.resolve()}});
  return Promise.resolve(null)}};
@@ -807,7 +817,7 @@ $('aBeep').addEventListener('click',()=>{try{if(ac){ac.close();ac=null}else{ac=n
 setInterval(()=>{const n=new Date(),k=nowKey();for(const p of upcoming(2)){const m=p.m-num(plan.al.pre),dd=m<0?add(p.d,-1):p.d,key=dd+' '+hm((m+1440)%1440);if(key===k&&!rung[key+p.m]&&prof.bild){rung[key+p.m]=1;beep();const r=document.createElement('button');r.className='ring';r.textContent='Devriye saati · '+hm(p.m);r.onclick=()=>r.remove();document.body.appendChild(r);setTimeout(()=>r.remove(),60000)}}},15000);
 /* Hesap ve ayarlar */
 const PDEF={ad:'',adKey:'',uid:'',kural:false,onb:false,katilis:'',giris:0,son:0,ses:true,vol:80,bild:true,dark:true};
-let prof={...PDEF},pdoc=null,me=null,isAdmin=false;
+let prof={...PDEF},pdoc=null,me=null,isAdmin=false,auth=null;
 try{const c=JSON.parse(localStorage.getItem('eka-profil')||'null');if(c)prof={...PDEF,...c}}catch(e){}
 const LV=[['Demir',0,'#c9c9c9','#6f6f6f','#111'],['Bronz',10,'#eab07c','#b06a2c','#1a1a1a'],['Gümüş',30,'#f2f4f5','#a9b1b6','#1a1a1a'],['Altın',60,'#ffe27a','#e0a91b','#1a1a1a'],['Platin',100,'#d9fbff','#7fcfdc','#0b2226'],['Zümrüt',150,'#a6f2c8','#1f9d5c','#0b2a1a'],['Elmas',220,'#cfe3ff','#5b8def','#0b1a33'],['Yakut',300,'#ffb3bd','#c4162e','#fff'],['Usta',400,'#dcc0ff','#7b3fe4','#fff'],['Büyük Usta',550,'#ffc4a3','#e0452b','#fff'],['Efsane',750,'#ffe9a8','#ff8a00','#1a1a1a'],['Şampiyon',1000,'#f5a623','#1d2427','#fff']];
 const visit=p=>{const now=Date.now();if(!p.katilis)p.katilis=today();if(now-(p.son||0)>18e5)p.giris=(p.giris||0)+1;p.son=now;return p};
@@ -848,7 +858,7 @@ $('pDel').addEventListener('click',async()=>{
   for(const c of ['profiller','sohbet','tepki','oneri','bildir'])try{await db.doc(c+'/'+me).delete()}catch(e){}
   if(isAdmin){try{const q=await db.collection('vardiya').get();for(const d of q.docs){const id=idOf(d);if(id)try{await db.doc('vardiya/'+id).delete()}catch(e){}}}catch(e){}}}
  try{for(const k of Object.keys(localStorage))if(/^(eka-|bel-|vardiya-)/.test(k))localStorage.removeItem(k)}catch(e){}
- pdoc=null;$('pDelMsg').textContent='Tüm verilerin silindi.';setTimeout(()=>location.reload(),1200)});
+ pdoc=null;try{if(auth)await auth.del()}catch(e){}$('pDelMsg').textContent='Tüm verilerin silindi.';setTimeout(()=>location.reload(),1200)});
 applyTheme();pRender();
 /* Filtre */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -870,14 +880,22 @@ const personal=s=>{const t=String(s);const d=t.replace(/(\d)[\s.\-()\/]+(?=\d)/g
  return''};
 const nkey=s=>norm(s).replace(/[^a-z0-9_.]/g,'');
 /* Kullanıcı adı */
-const setName=async(raw,el)=>{const ad=String(raw).trim();const say=(t,c)=>{el.textContent=t;el.className='nmsg '+(c||'')};
+const setName=async(raw,el,before)=>{const ad=String(raw).trim();const say=(t,c)=>{el.textContent=t;el.className='nmsg '+(c||'')};
  if(!/^[A-Za-zÇĞİÖŞÜçğıöşü][A-Za-z0-9ÇĞİÖŞÜçğıöşü_.]{2,15}$/.test(ad))return say('3–16 karakter, harfle başlamalı: harf, rakam, _ veya .','bad');
  if(badName(ad))return say('Bu kullanıcı adı uygun değil.','bad');
  if(!db||!me)return say('Bağlantı kurulamadı, biraz sonra tekrar dene.','bad');
  const key=nkey(ad);say('Kontrol ediliyor…');
  try{const q=await db.collection('profiller').get();if(q.docs.some(d=>{const v=d.data()||{},id=d.id||(d.ref&&d.ref.id);return v.key===key&&id!==me}))return say('Bu ad kullanılıyor, başka bir ad seç.','bad');
+  if(before){const r=await before(key);if(r)return say(r,'bad')}
   await db.doc('profiller/'+me).set({ad,key,g:prof.giris||0,t:Date.now()});
-  prof.ad=ad;prof.adKey=key;profSave();pRender();cRender();drawMsgs();say('Kaydedildi.','ok')}catch(e){say('Kaydedilemedi, tekrar dene.','bad')}};
+  prof.ad=ad;prof.adKey=key;profSave();pRender();cRender();drawMsgs();try{authUI()}catch(e){}say('Kaydedildi.','ok')}catch(e){say('Kaydedilemedi, tekrar dene.','bad')}};
+const authUI=()=>{const on=!!auth;$('obMode').hidden=!on;$('obPassW').hidden=!on;
+ const box=$('pwBox');if(!on||!prof.adKey){box.hidden=true;return}box.hidden=false;
+ if(auth.isAnon()){box.innerHTML='<b>Şifre belirle</b><p class="pmsg" style="margin:0 0 8px">Şifre belirlersen başka telefondan ya da tarayıcıdan bu ad ve şifreyle girebilirsin.</p><div class="nrow"><input id="pwNew" type="password" maxlength="40" placeholder="En az 6 karakter" autocomplete="new-password"><button id="pwGo">Kaydet</button></div><p class="nmsg" id="pwMsg"></p>';
+  $('pwGo').onclick=async()=>{const v=$('pwNew').value;if(v.length<6){$('pwMsg').textContent='En az 6 karakter.';return}$('pwMsg').textContent='Kaydediliyor…';try{await auth.link(prof.adKey,v);$('pwMsg').textContent='Şifren kaydedildi.';setTimeout(authUI,1200)}catch(e){$('pwMsg').textContent=/already|in-use/i.test(String(e&&e.code||e))?'Bu ad için zaten şifre var.':'Kaydedilemedi, tekrar dene.'}}}
+ else{box.innerHTML='<b>Hesabın şifreli</b><p class="pmsg" style="margin:0">Başka cihazdan adın ve şifrenle girebilirsin.</p><button class="lo" id="pwOut">Çıkış yap</button>';
+  $('pwOut').onclick=async()=>{try{await auth.logout()}catch(e){}try{for(const k of Object.keys(localStorage))if(/^(eka-|bel-|vardiya-)/.test(k))localStorage.removeItem(k)}catch(e){}location.reload()}}
+ const nm=$('pAdSave');if(nm){nm.hidden=!auth.isAnon();$('pAd').readOnly=!auth.isAnon()}};
 const pubSave=()=>{if(db&&me&&prof.adKey)db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.giris||0,t:Date.now(),on:Date.now()}).catch(()=>{})};
 setInterval(()=>{if(!document.hidden)pubSave()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pubSave()});
@@ -909,7 +927,7 @@ const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHei
 const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
 const chatStart=()=>{if(chatSub||!db)return;chatSub=1;rxStart();czStart();if(isAdmin)yStart();
- try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0}}profs=o;drawMsgs();rRender()},()=>{})}catch(e){}
+ try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0}}profs=o;drawMsgs();rRender();try{usDraw()}catch(e){}},()=>{})}catch(e){}
  try{db.collection('sohbet').onSnapshot(q=>{const o=[],L={};for(const d of q.docs){const id=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;L[id]=v.list;for(const m of v.list)if(m&&m.m)o.push({id:id+':'+m.k,uid:id,k:m.k,m:m.m,t:m.t})}lists=L;msgs=o.sort((a,b)=>a.t-b.t).slice(-150);drawMsgs()},()=>{$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'})}catch(e){$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'}};
 const warn=t=>{$('cWarn').textContent=t;if(t)setTimeout(()=>{if($('cWarn').textContent===t)$('cWarn').textContent=''},5000)};
 const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
@@ -973,6 +991,10 @@ const yStart=()=>{if(ySub||!db||!isAdmin)return;ySub=1;
  try{db.collection('vardiya').onSnapshot(q=>{yOld=q.docs.map(d=>({...d.data(),src:'vardiya',rid:idOf(d)})).filter(x=>x&&x.metin);yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}};
 let yCz=[];
 const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;return d?d+' gün '+hh+' sa':hh?hh+' sa '+m+' dk':p2(m)+':'+p2(sec)};
+const usDraw=()=>{if(!isAdmin||!$('yUs'))return;const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+ $('yUs').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${isOn(x)?'Çevrimiçi':'Son: '+(x.on?tfmt(x.on):'—')}${x.id===me?' · sen':''}</small><p><b>${esc(x.ad)}</b> · ${LV[lvOf(x.g)][0]}</p>${x.id===me?'':`<div class="act"><button class="dz" data-free="${esc(x.id)}">Adı serbest bırak</button></div>`}</div>`).join(''):'<p class="pmsg">Kullanıcı yok.</p>'};
+$('pp-yon').addEventListener('click',async e=>{const f=e.target.closest('[data-free]');if(!f||!db||!isAdmin)return;if(f.dataset.arm!=='1'){f.dataset.arm='1';f.textContent='Emin misin?';setTimeout(()=>{f.dataset.arm='';f.textContent='Adı serbest bırak'},4000);return}
+ try{await db.doc('profiller/'+f.dataset.free).delete();toast('Ad serbest bırakıldı')}catch(e){toast('İşlem yapılamadı')}});
 const czDraw=()=>{const now=Date.now(),L=yCz.filter(x=>x.ban||x.mute>now);if(!$('yCz'))return;
  $('yCz').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${esc((profs[x.uid]||{}).ad||x.ad||'Kullanıcı')}</small><p><span class="tag">${x.ban?'Engelli':'Susturuldu'}</span>${x.ban?'Sohbeti kullanamaz':'Kalan: '+left(x.mute-now)}</p><div class="act"><button class="ok" data-unc="${esc(x.uid)}">Cezayı kaldır</button></div></div>`).join(''):'<p class="pmsg">Cezalı kullanıcı yok.</p>'};
 $('pp-yon').addEventListener('click',async e=>{const mu=e.target.closest('[data-mute]'),bn=e.target.closest('[data-ban]'),un=e.target.closest('[data-unc]');if(!(mu||bn||un)||!db||!isAdmin)return;
@@ -1013,7 +1035,20 @@ const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),
  setTimeout(()=>{sv.style.opacity=1;ci.style.strokeDashoffset=0},650);
  setTimeout(()=>{prof.onb=true;profSave();obShow();src.style.visibility='';sp.style.opacity=0},1850);
  setTimeout(()=>{sp.remove();res()},2250)});
-$('obGo').addEventListener('click',async()=>{$('obGo').disabled=true;await setName($('obAd').value,$('obMsg'));$('obGo').disabled=false;if(prof.adKey&&nkey($('obAd').value.trim())===prof.adKey){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();await splash();prof.onb=true;profSave();obShow()}});
+let obMode='new';
+const obSet=m=>{obMode=m;$('obNew').setAttribute('aria-pressed',m==='new');$('obLog').setAttribute('aria-pressed',m==='log');$('obGo').textContent=m==='new'?'Hadi başlayalım':'Giriş yap';$('obPass').autocomplete=m==='new'?'new-password':'current-password';$('obMsg').textContent=''};
+$('obNew').addEventListener('click',()=>obSet('new'));$('obLog').addEventListener('click',()=>obSet('log'));
+const finishOb=async()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();await splash();prof.onb=true;profSave();obShow()};
+$('obGo').addEventListener('click',async()=>{const g=$('obGo'),msg=$('obMsg'),pw=$('obPass').value;g.disabled=true;
+ try{
+  if(auth&&obMode==='log'){const k=nkey($('obAd').value.trim());if(!k||pw.length<6){msg.textContent='Kullanıcı adını ve şifreni yaz.';msg.className='nmsg bad';return}
+   msg.textContent='Giriş yapılıyor…';msg.className='nmsg';
+   try{await auth.login(k,pw);try{localStorage.setItem('eka-profil',JSON.stringify({onb:true,kural:true}));localStorage.removeItem('vardiya-plan');localStorage.removeItem('eka-maas')}catch(e){}location.reload()}catch(e){msg.textContent='Kullanıcı adı ya da şifre hatalı.';msg.className='nmsg bad'}
+   return}
+  if(auth&&pw.length<6){msg.textContent='Şifre en az 6 karakter olmalı.';msg.className='nmsg bad';return}
+  await setName($('obAd').value,msg,auth?async k=>{try{if(auth.isAnon())await auth.link(k,pw);return''}catch(e){return /already|in-use/i.test(String(e&&e.code||e))?'Bu ad kullanılıyor, başka bir ad seç.':'Hesap oluşturulamadı, tekrar dene.'}}:null);
+  if(prof.adKey&&nkey($('obAd').value.trim())===prof.adKey)await finishOb();
+ }finally{g.disabled=false}});
 $('obAd').addEventListener('keydown',e=>{if(e.key==='Enter')$('obGo').click()});
 obShow();
 /* Düzen kurulumu */
@@ -1049,13 +1084,13 @@ if(window.EKA&&EKA.use){
  const tm=setTimeout(()=>{$('sync').textContent='Bu cihazda tutuluyor.'},10000);
  EKA.use('db').then(async d=>{
   if(!d){clearTimeout(tm);$('sync').textContent='Bu cihazda tutuluyor.';prof=visit(prof);profSave();pRender();obShow();return}
-  db=d;let u=null;try{u=await EKA.use('user')}catch(e){}
+  db=d;let u=null;try{u=await EKA.use('user')}catch(e){}try{auth=await EKA.use('auth')}catch(e){auth=null}
   try{me=u?await u.id():null}catch(e){me=null}try{isAdmin=u?!!(await u.isOwner()):false}catch(e){isAdmin=false}adminUI();
   if(!me){clearTimeout(tm);db=null;$('sync').textContent='Bu cihazda tutuluyor.';prof=visit(prof);profSave();pRender();obShow();return}
   prof.uid=me;const B='data/users/'+me+'/';
   if(isAdmin)for(const n of ['plan','maas','profil'])try{const s=await db.doc(B+n).get();if(!s.exists){const o=await db.doc('vardiya/'+n).get();if(o.exists)await db.doc(B+n).set({...o.data()})}}catch(e){}
   ref=db.doc(B+'plan');pref=db.doc(B+'maas');pdoc=db.doc(B+'profil');
-  pdoc.get().then(s=>{const base=s.exists?{...PDEF,...s.data()}:prof;prof=visit(base);prof.uid=me;profSave();pubSave();applyTheme();pRender();cRender();chatStart();obShow()}).catch(()=>{pdoc=null;prof=visit(prof);profSave();pRender();obShow()});
+  pdoc.get().then(s=>{const base=s.exists?{...PDEF,...s.data()}:prof;prof=visit(base);prof.uid=me;profSave();pubSave();authUI();applyTheme();pRender();cRender();chatStart();obShow()}).catch(()=>{pdoc=null;prof=visit(prof);profSave();pRender();obShow()});
   pref.onSnapshot(snap=>{if(!snap.exists&&!(snap.metadata&&snap.metadata.fromCache)&&pay.maas!==''){savePay();return}if(snap.exists){const v={...snap.data()};delete v.t;pay=mig(v);try{localStorage.setItem('eka-maas',JSON.stringify(pay))}catch(e){}fill();calc()}},()=>{pref=null});
   ref.onSnapshot(snap=>{clearTimeout(tm);
    if(snap.exists){const v=snap.data();plan=mkPlan(v);try{localStorage.setItem('vardiya-plan',JSON.stringify(plan))}catch(e){}render();$('sync').textContent='Hesabına kaydedildi.'}
