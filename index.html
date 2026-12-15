@@ -909,9 +909,9 @@ const authUI=()=>{const on=!!auth;$('obMode').hidden=!on;$('obPassW').hidden=!on
   $('pwOut').onclick=async()=>{try{await auth.logout()}catch(e){}try{for(const k of Object.keys(localStorage))if(/^(eka-|bel-|vardiya-)/.test(k))localStorage.removeItem(k)}catch(e){}location.reload()}}
  };
 const pubSave=()=>{if(db&&me&&prof.adKey)db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.xp||0,t:Date.now(),on:Date.now()}).catch(()=>{})};
-setInterval(()=>{if(!document.hidden)pubSave()},60000);
+setInterval(()=>{if(!document.hidden)pubSave()},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pubSave()});
-const isOn=p=>p&&Date.now()-(p.on||0)<150000;
+const isOn=p=>p&&Date.now()-(p.on||0)<390000;
 const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
