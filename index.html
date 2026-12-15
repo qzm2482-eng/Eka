@@ -547,8 +547,6 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <p class="pmsg">Seviyen, uygulamayı kullandıkça yükselir. Kimliğin: <code id="myId">…</code></p>
 <button class="del" id="pDel">Hesabımı sil</button>
 <p class="pmsg" id="pDelMsg"></p>
-<details class="adm"><summary>Yönetici girişi</summary><div class="nrow" style="margin-top:8px"><input id="admKod" placeholder="Yönetici kodu" autocomplete="off" autocapitalize="off"><button id="admGo">Giriş</button></div><p class="nmsg" id="admMsg"></p></details>
-<style>.adm{margin-top:18px;color:var(--mut);font-size:13px;font-weight:700}.adm summary{cursor:pointer}</style>
 </div>
 <div id="pp-ayar" hidden>
 <div class="row2"><div style="flex:1"><b>Ses</b><small>Alarm ve uyarı sesleri</small><input type="range" class="vol" id="sVol" min="0" max="100" step="5" aria-label="Ses seviyesi"></div><label class="sw"><input type="checkbox" id="sSes" aria-label="Ses"><i></i></label></div>
@@ -1120,10 +1118,6 @@ if(window.EKA&&EKA.use){
  }).catch(()=>{$('sync').textContent='Bu cihazda tutuluyor.'})
 }
 }
-</script>
-<script>
-document.getElementById('admGo').addEventListener('click',function(){var k=document.getElementById('admKod').value.trim(),m=document.getElementById('admMsg');var u=firebase.auth().currentUser;if(!k||!u){m.textContent='Kod gir.';return}
-m.textContent='Kontrol ediliyor…';firebase.firestore().doc('yoneticiler/'+u.uid).set({kod:k,t:Date.now()}).then(function(){m.textContent='Yönetici girişi yapıldı.';setTimeout(function(){location.reload()},800)}).catch(function(){m.textContent='Kod yanlış.'})});
 </script>
 </body>
 </html>
