@@ -463,6 +463,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .yi .act{display:flex;gap:8px;margin-top:8px}
 .yi .act button{flex:1;min-height:40px;border-radius:10px;border:2px solid var(--bd);background:transparent;color:var(--ink);font-weight:800;font-size:14px}
 .yi .act .dz{border-color:#e5484d;color:#e5484d}
+.yi .act .ok{border-color:#2e9e4f;color:#2e9e4f}
 .pmsg{font-weight:700;color:var(--mut);margin:10px 2px 0;font-size:14px}
 </style>
 <style>
@@ -527,6 +528,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <p class="pmsg" style="margin-top:0">Bu bölümü sadece yönetici görür.</p>
 <h3 class="yh">Şikayet edilen mesajlar</h3><div id="yRep"></div>
 <h3 class="yh">Öneri ve şikayetler</h3><div id="yFb"></div>
+<h3 class="yh">Onaylananlar</h3><div id="yOk"></div>
 </div>
 <div id="pp-oneri" class="fb" hidden>
 <div class="seg"><button id="fOneri" aria-pressed="true">Öneri</button><button id="fSikayet" aria-pressed="false">Şikayet</button></div>
@@ -931,17 +933,25 @@ let rxSub=null;
 const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs()},()=>{})}catch(e){}};
 /* Yönetim (sadece sahibi) */
 let yReps=[],yFbs=[],yOld=[],ySub=null;
-const yNew=()=>{const s=prof.ySeen||0;return [...yReps,...yFbs].filter(x=>x.t>s).length};
+const yNew=()=>{const s=prof.ySeen||0;return [...yReps,...yFbs.filter(x=>!x.ok)].filter(x=>x.t>s).length};
 const yBadge=()=>{const n=isAdmin?yNew():0;for(const id of ['gBadge','yBadge']){$(id).hidden=!n;$(id).textContent=n>9?'9+':n}};
 const yDraw=()=>{const s=prof.ySeen0||0;
  $('yRep').innerHTML=yReps.length?yReps.map((x,i)=>`<div class="yi${x.t>s?' new':''}"><small>${tfmt(x.t)} · Yazan: ${esc(x.yazan||'?')}</small><p><span class="tag">${esc(x.neden||'Şikayet')}</span>${esc(x.metin||'')}</p><div class="act"><button class="dz" data-ydel="${i}">Mesajı sil</button><button data-yok="${i}">Yok say</button></div></div>`).join(''):'<p class="pmsg">Şikayet yok.</p>';
- $('yFb').innerHTML=yFbs.length?yFbs.map(x=>`<div class="yi${x.t>s?' new':''}"><small>${tfmt(x.t)} · ${esc(x.ad||'İsimsiz')}</small><p><span class="tag${x.tur==='Öneri'?' o':''}">${esc(x.tur||'')}</span>${esc(x.metin||'')}</p></div>`).join(''):'<p class="pmsg">Mesaj yok.</p>';
+ const pend=yFbs.filter(x=>!x.ok),done=yFbs.filter(x=>x.ok).sort((a,b)=>(b.okT||b.t)-(a.okT||a.t));
+ const card=(x,act)=>`<div class="yi${!x.ok&&x.t>s?' new':''}"><small>${tfmt(x.t)} · ${esc(x.ad||'İsimsiz')}${x.ok&&x.okT?' · Onay: '+tfmt(x.okT):''}</small><p><span class="tag${x.tur==='Öneri'?' o':''}">${esc(x.tur||'')}</span>${esc(x.metin||'')}</p><div class="act">${act}</div></div>`;
+ $('yFb').innerHTML=pend.length?pend.map(x=>card(x,`<button class="ok" data-fok="${yFbs.indexOf(x)}">Onayla</button><button class="dz" data-fdel="${yFbs.indexOf(x)}">Sil</button>`)).join(''):'<p class="pmsg">Bekleyen mesaj yok.</p>';
+ $('yOk').innerHTML=done.length?done.map(x=>card(x,`<button class="dz" data-fdel="${yFbs.indexOf(x)}">Sil</button>`)).join(''):'<p class="pmsg">Onaylanan yok.</p>';
  yBadge()};
 let fbNew=[];
 const yStart=()=>{if(ySub||!db||!isAdmin)return;ySub=1;
  try{db.collection('bildir').onSnapshot(q=>{const o=[];for(const d of q.docs){const rid=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;v.list.forEach((x,j)=>o.push({...x,rid,j}))}yReps=o.sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}
- try{db.collection('oneri').onSnapshot(q=>{const o=[];for(const d of q.docs){const v=d.data();if(v&&Array.isArray(v.list))o.push(...v.list)}fbNew=o;yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}
- try{db.collection('vardiya').onSnapshot(q=>{yOld=q.docs.map(d=>d.data()).filter(x=>x&&x.metin);yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}};
+ try{db.collection('oneri').onSnapshot(q=>{const o=[];for(const d of q.docs){const v=d.data(),rid=idOf(d);if(v&&Array.isArray(v.list))v.list.forEach(x=>o.push({...x,src:'oneri',rid}))}fbNew=o;yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}
+ try{db.collection('vardiya').onSnapshot(q=>{yOld=q.docs.map(d=>({...d.data(),src:'vardiya',rid:idOf(d)})).filter(x=>x&&x.metin);yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}};
+const fbEdit=async(x,fn)=>{if(x.src==='vardiya'){const r=db.doc('vardiya/'+x.rid);if(fn==='del')await r.delete();else{const s=await r.get();await r.set({...(s.data()||{}),ok:true,okT:Date.now()})}return}
+ const r=db.doc('oneri/'+x.rid),s=await r.get();let L=(s.exists&&s.data().list)||[];const same=y=>y.t===x.t&&y.metin===x.metin;
+ L=fn==='del'?L.filter(y=>!same(y)):L.map(y=>same(y)?{...y,ok:true,okT:Date.now()}:y);await r.set({list:L})};
+$('pp-yon').addEventListener('click',async e=>{const o=e.target.closest('[data-fok]'),d=e.target.closest('[data-fdel]');if(!(o||d)||!db||!isAdmin)return;
+ const x=yFbs[+(o||d).dataset[o?'fok':'fdel']];if(!x)return;try{await fbEdit(x,o?'ok':'del');toast(o?'Onaylandı':'Silindi')}catch(e){toast('İşlem yapılamadı')}});
 const rmRep=async x=>{const s=await db.doc('bildir/'+x.rid).get();const L=(s.exists&&s.data().list||[]).filter(y=>!(y.t===x.t&&y.mesaj===x.mesaj));await db.doc('bildir/'+x.rid).set({list:L})};
 $('pp-yon').addEventListener('click',async e=>{const d=e.target.closest('[data-ydel]'),k=e.target.closest('[data-yok]');if(!db||!isAdmin)return;
  try{if(d){const x=yReps[+d.dataset.ydel];if(x){await delMsg(x.uid,x.k);await rmRep(x);toast('Mesaj silindi')}}else if(k){const x=yReps[+k.dataset.yok];if(x)await rmRep(x)}}catch(e){toast('İşlem yapılamadı')}});
