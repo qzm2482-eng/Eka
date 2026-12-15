@@ -513,10 +513,10 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div><i style="background:#ffc94a"><svg viewBox="0 0 24 24" stroke="#241b00"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Vardiya, maaş ve alarm</div>
 <div><i style="background:#ff7a3d"><svg viewBox="0 0 24 24" stroke="#1a0d05"><path d="M5 18l-1 3 4-2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M8 10h8M8 13h5"/></svg></i>Nöbet sohbeti</div>
 </div>
-<div class="seg obm" id="obMode" hidden><button id="obNew" aria-pressed="true">Yeni hesap</button><button id="obLog" aria-pressed="false">Giriş yap</button></div>
+<div class="seg obm" id="obMode"><button id="obNew" aria-pressed="true">Yeni hesap</button><button id="obLog" aria-pressed="false">Giriş yap</button></div>
 <label for="obAd">Kullanıcı adın</label>
 <input id="obAd" maxlength="16" placeholder="örn. GeceNobetcisi" autocomplete="username" autocapitalize="off">
-<div id="obPassW" hidden style="margin-top:12px"><label for="obPass">Şifren</label><input id="obPass" type="password" maxlength="40" placeholder="En az 6 karakter" autocomplete="new-password"></div>
+<div id="obPassW" style="margin-top:12px"><label for="obPass">Şifren</label><input id="obPass" type="password" maxlength="40" placeholder="En az 6 karakter" autocomplete="new-password"></div>
 <p class="nmsg" id="obMsg"></p>
 <button class="go" id="obGo">Hadi başlayalım</button>
 <p class="ft">Credit by <b>EKA</b></p>
@@ -638,7 +638,7 @@ $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventLis
 const tabs=['spor','vardiya','sohbet'];
 const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAnimationFrame(()=>{try{fitChat();if(t==='sohbet')toBottom()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}};
 for(const t of tabs)$('t-'+t).addEventListener('click',()=>{show(t);window.scrollTo({top:0})});
-try{const t=localStorage.getItem('eka-tab');if(tabs.includes(t))show(t);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual';show('spor');window.scrollTo(0,0);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
 setSub(sub);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)for(const s of document.querySelectorAll('svg'))s.pauseAnimations();
 
@@ -1038,7 +1038,7 @@ const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),
 let obMode='new';
 const obSet=m=>{obMode=m;$('obNew').setAttribute('aria-pressed',m==='new');$('obLog').setAttribute('aria-pressed',m==='log');$('obGo').textContent=m==='new'?'Hadi başlayalım':'Giriş yap';$('obPass').autocomplete=m==='new'?'new-password':'current-password';$('obMsg').textContent=''};
 $('obNew').addEventListener('click',()=>obSet('new'));$('obLog').addEventListener('click',()=>obSet('log'));
-const finishOb=async()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();await splash();prof.onb=true;profSave();obShow()};
+const finishOb=async()=>{document.activeElement&&document.activeElement.blur&&document.activeElement.blur();await splash();prof.onb=true;profSave();obShow();show('spor');window.scrollTo(0,0)};
 $('obGo').addEventListener('click',async()=>{const g=$('obGo'),msg=$('obMsg'),pw=$('obPass').value;g.disabled=true;
  try{
   if(auth&&obMode==='log'){const k=nkey($('obAd').value.trim());if(!k||pw.length<6){msg.textContent='Kullanıcı adını ve şifreni yaz.';msg.className='nmsg bad';return}
@@ -1077,7 +1077,7 @@ $('suBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('setupBtn').addEventListener('click',suOpen);
 $('now').addEventListener('click',e=>{if(e.target.closest('[data-setup]'))suOpen()});
 render();
-{const s=$('sp2');if(s.style.display!=='none'){const x=sh(today());$('sp2Ad').textContent=prof.ad||'';$('sp2Ft').innerHTML=`Bugün <i class="${x.k}">${lab(x)}</i>`;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),450)},rm?300:1900)}else s.remove()}
+{window.scrollTo(0,0);const s=$('sp2');if(s.style.display!=='none'){const x=sh(today());$('sp2Ad').textContent=prof.ad||'';$('sp2Ft').innerHTML=`Bugün <i class="${x.k}">${lab(x)}</i>`;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{window.scrollTo(0,0);s.classList.add('out');setTimeout(()=>s.remove(),450)},rm?300:1900)}else s.remove()}
 setInterval(()=>{if(!document.hidden)render()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 if(window.EKA&&EKA.use){
