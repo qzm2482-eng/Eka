@@ -347,9 +347,9 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .cin textarea{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--c0);border:2px solid var(--bd);border-radius:14px;padding:10px 12px;resize:none;height:48px;max-height:120px}
 .cin textarea:focus{outline:none;border-color:var(--acc)}
 .cin button{min-width:76px;border:0;border-radius:14px;background:var(--acc);color:#1a0d05;font-weight:800;font-size:15px}
-body.ch header{padding-top:8px;padding-bottom:2px}
-body.ch .logo img{width:64px}
-body.ch .credit,body.ch .legal{display:none}
+body.sohbetm header{padding-top:8px;padding-bottom:2px}
+body.sohbetm .logo img{width:64px}
+body.sohbetm .credit,body.sohbetm .legal{display:none}
 .cwarn{min-height:0;margin:0;padding:0 14px;font-size:13px;font-weight:800;color:#e5484d}
 .cwarn:not(:empty){padding:8px 14px 0}
 .join{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
@@ -618,7 +618,7 @@ try{const v=localStorage.getItem('eka-vsub');if(v==='maas'||v==='alarm')setV(v)}
 $('warnBtn').addEventListener('click',()=>{const t=$('wtxt'),o=t.hidden;t.hidden=!o;$('warnBtn').setAttribute('aria-expanded',o)});
 $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventListener('click',()=>setSub('ev'));
 const tabs=['spor','vardiya','sohbet'];
-const show=t=>{document.body.classList.toggle('ch',t==='sohbet');requestAnimationFrame(()=>{try{fitChat()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}};
+const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAnimationFrame(()=>{try{fitChat()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}};
 for(const t of tabs)$('t-'+t).addEventListener('click',()=>{show(t);window.scrollTo({top:0})});
 try{const t=localStorage.getItem('eka-tab');if(tabs.includes(t))show(t);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
 setSub(sub);
