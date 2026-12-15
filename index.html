@@ -318,6 +318,8 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .msgs{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .msg{display:flex;gap:8px;align-items:flex-start;max-width:88%}
 .msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .av2,.rk .av3{border:3px solid transparent}
+.fr7,.fr8,.fr9,.fr10,.fr11{box-shadow:0 0 10px var(--frc)}
 .msg .av2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;color:#fff;flex:none;font-size:15px}
 .bub{background:var(--c2);border-radius:14px;padding:7px 11px}
 .msg.me .bub{background:var(--ab);border:1px solid #ff7a3d55}
@@ -532,9 +534,9 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
-<h3 class="yh">Seviyeler</h3><div class="ladder" id="ladder"></div>
-<div class="stat"><div><span>Toplam giriş</span><b id="pGiris">0</b></div><div><span>Katılış</span><b id="pKat">—</b></div></div>
-<p class="pmsg">Seviyen, uygulamaya girdikçe yükselir. Kimliğin: <code id="myId">…</code></p>
+<div id="ladder" hidden></div>
+<div class="stat"><div style="grid-column:1/-1"><span>Katılış</span><b id="pKat">—</b></div></div>
+<p class="pmsg">Seviyen, uygulamayı kullandıkça yükselir. Kimliğin: <code id="myId">…</code></p>
 <button class="del" id="pDel">Hesabımı sil</button>
 <p class="pmsg" id="pDelMsg"></p>
 <details class="adm"><summary>Yönetici girişi</summary><div class="nrow" style="margin-top:8px"><input id="admKod" placeholder="Yönetici kodu" autocomplete="off" autocapitalize="off"><button id="admGo">Giriş</button></div><p class="nmsg" id="admMsg"></p></details>
@@ -822,8 +824,10 @@ setInterval(()=>{const n=new Date(),k=nowKey();for(const p of upcoming(2)){const
 const PDEF={ad:'',adKey:'',uid:'',kural:false,onb:false,katilis:'',giris:0,son:0,ses:true,vol:80,bild:true,dark:true};
 let prof={...PDEF},pdoc=null,me=null,isAdmin=false,auth=null;
 try{const c=JSON.parse(localStorage.getItem('eka-profil')||'null');if(c)prof={...PDEF,...c}}catch(e){}
-const LV=[['Demir',0,'#c9c9c9','#6f6f6f','#111'],['Bronz',10,'#eab07c','#b06a2c','#1a1a1a'],['Gümüş',30,'#f2f4f5','#a9b1b6','#1a1a1a'],['Altın',60,'#ffe27a','#e0a91b','#1a1a1a'],['Platin',100,'#d9fbff','#7fcfdc','#0b2226'],['Zümrüt',150,'#a6f2c8','#1f9d5c','#0b2a1a'],['Elmas',220,'#cfe3ff','#5b8def','#0b1a33'],['Yakut',300,'#ffb3bd','#c4162e','#fff'],['Usta',400,'#dcc0ff','#7b3fe4','#fff'],['Büyük Usta',550,'#ffc4a3','#e0452b','#fff'],['Efsane',750,'#ffe9a8','#ff8a00','#1a1a1a'],['Şampiyon',1000,'#f5a623','#1d2427','#fff']];
-const visit=p=>{const now=Date.now();if(!p.katilis)p.katilis=today();if(now-(p.son||0)>18e5)p.giris=(p.giris||0)+1;p.son=now;return p};
+const LV=[['Demir',0,'#c9c9c9','#6f6f6f','#111'],['Bronz',60,'#eab07c','#b06a2c','#1a1a1a'],['Gümüş',180,'#f2f4f5','#a9b1b6','#1a1a1a'],['Altın',400,'#ffe27a','#e0a91b','#1a1a1a'],['Platin',750,'#d9fbff','#7fcfdc','#0b2226'],['Zümrüt',1200,'#a6f2c8','#1f9d5c','#0b2a1a'],['Elmas',1800,'#cfe3ff','#5b8def','#0b1a33'],['Yakut',2600,'#ffb3bd','#c4162e','#fff'],['Usta',3600,'#dcc0ff','#7b3fe4','#fff'],['Büyük Usta',5000,'#ffc4a3','#e0452b','#fff'],['Efsane',7000,'#ffe9a8','#ff8a00','#1a1a1a'],['Şampiyon',10000,'#f5a623','#1d2427','#fff']];
+const visit=p=>{const now=Date.now(),d=today();if(!p.katilis)p.katilis=d;if(p.xp==null)p.xp=(p.giris||0)*10;
+ if(p.lastDay!==d){p.seri=p.lastDay===add(d,-1)?(p.seri||0)+1:1;p.lastDay=d;p.xp+=10+2*Math.min(p.seri,10)}
+ if(now-(p.son||0)>18e5){p.giris=(p.giris||0)+1;p.xp+=2}p.son=now;return p};
 const profSave=()=>{try{localStorage.setItem('eka-profil',JSON.stringify(prof))}catch(e){}if(pdoc)pdoc.set({...prof}).catch(()=>{})};
 const applyTheme=()=>{document.documentElement.dataset.eka=prof.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=prof.dark?'#0e1113':'#f3f5f4'};
 const shortDate=s=>{if(!s)return'—';const[a,b,c]=pr(s);return c+' '+AY[b-1]+' '+a};
@@ -831,11 +835,11 @@ const pRender=()=>{
  if($('pAd')!==document.activeElement)$('pAd').value=prof.ad||'';
  $('pAv').textContent=(prof.ad||'?').trim().charAt(0).toLocaleUpperCase('tr-TR')||'?';
  $('pJoin').textContent=prof.katilis?'Katılış: '+shortDate(prof.katilis):'';
- $('pKat').textContent=shortDate(prof.katilis);$('pGiris').textContent=prof.giris||0;
- const g=prof.giris||0;let i=0;for(let k=0;k<LV.length;k++)if(g>=LV[k][1])i=k;
- $('ladder').innerHTML=LV.map((x,k)=>`<div class="ld${k===i?' cur':''}"><i style="background:linear-gradient(135deg,${x[2]},${x[3]})"></i><b>${x[0]}</b><span>${k===i?'Buradasın · ':''}${x[1]} giriş</span></div>`).join('');try{rRender()}catch(e){}
+ $('pKat').textContent=shortDate(prof.katilis);
+ const g=prof.xp||0;let i=0;for(let k=0;k<LV.length;k++)if(g>=LV[k][1])i=k;
+ try{rRender()}catch(e){}
  const nx=LV[i+1],pc=nx?Math.min(100,(g-LV[i][1])/(nx[1]-LV[i][1])*100):100;
- $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];$('pLvl').innerHTML=`<small>Seviyen</small><h3>${LV[i][0]}</h3><div class="lb"><i style="width:${pc}%"></i></div><p>${nx?`${nx[0]} seviyesine ${nx[1]-g} giriş kaldı`:'En yüksek seviyedesin'}</p>`;
+ $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];$('pLvl').innerHTML=`<small>Seviyen</small><h3>${LV[i][0]}</h3>`;
  $('sSes').checked=!!prof.ses;$('sVol').value=prof.vol;$('sVol').disabled=!prof.ses;$('sBild').checked=!!prof.bild;$('sDark').checked=!!prof.dark};
 const pTab=t=>{if(t==='yon'){prof.ySeen0=prof.ySeen||0;prof.ySeen=Date.now();profSave();yDraw()}for(const u of ['hesap','ayar','oneri','yon']){$('pt-'+u).setAttribute('aria-pressed',u===t);$('pp-'+u).hidden=u!==t}$('pTitle').textContent={hesap:'Hesabım',ayar:'Ayarlar',oneri:'Öneri ve şikayet',yon:'Yönetim'}[t]};
 for(const u of ['hesap','ayar','oneri','yon'])$('pt-'+u).addEventListener('click',()=>pTab(u));
@@ -890,7 +894,7 @@ const setName=async(raw,el,before)=>{const ad=String(raw).trim();const say=(t,c)
  const key=nkey(ad);say('Kontrol ediliyor…');
  try{const q=await db.collection('profiller').get();if(q.docs.some(d=>{const v=d.data()||{},id=d.id||(d.ref&&d.ref.id);return v.key===key&&id!==me}))return say('Bu ad kullanılıyor, başka bir ad seç.','bad');
   if(before){const r=await before(key);if(r)return say(r,'bad')}
-  await db.doc('profiller/'+me).set({ad,key,g:prof.giris||0,t:Date.now()});
+  await db.doc('profiller/'+me).set({ad,key,g:prof.xp||0,t:Date.now()});
   prof.ad=ad;prof.adKey=key;profSave();pRender();cRender();drawMsgs();try{authUI()}catch(e){}say('Kaydedildi.','ok')}catch(e){say('Kaydedilemedi, tekrar dene.','bad')}};
 const authUI=()=>{const on=!!auth;$('obMode').hidden=!on;$('obPassW').hidden=!on;
  const box=$('pwBox');if(!on||!prof.adKey){box.hidden=true;return}box.hidden=false;
@@ -899,14 +903,14 @@ const authUI=()=>{const on=!!auth;$('obMode').hidden=!on;$('obPassW').hidden=!on
  else{box.innerHTML='<b>Hesabın şifreli</b><p class="pmsg" style="margin:0">Başka cihazdan adın ve şifrenle girebilirsin.</p><button class="lo" id="pwOut">Çıkış yap</button>';
   $('pwOut').onclick=async()=>{try{await auth.logout()}catch(e){}try{for(const k of Object.keys(localStorage))if(/^(eka-|bel-|vardiya-)/.test(k))localStorage.removeItem(k)}catch(e){}location.reload()}}
  const nm=$('pAdSave');if(nm){nm.hidden=!auth.isAnon();$('pAd').readOnly=!auth.isAnon()}};
-const pubSave=()=>{if(db&&me&&prof.adKey)db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.giris||0,t:Date.now(),on:Date.now()}).catch(()=>{})};
+const pubSave=()=>{if(db&&me&&prof.adKey)db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.xp||0,t:Date.now(),on:Date.now()}).catch(()=>{})};
 setInterval(()=>{if(!document.hidden)pubSave()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pubSave()});
 const isOn=p=>p&&Date.now()-(p.on||0)<150000;
 const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,30);
- const row=(x,i)=>{const t=lvOf(x.g);return `<div class="rk${x.id===me?' me':''}"><span class="no">${i+1}</span><span class="av3" style="background:hsl(${hue(x.ad)} 55% 42%)">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
+ const row=(x,i)=>{const t=lvOf(x.g);return `<div class="rk${x.id===me?' me':''}"><span class="no">${i+1}</span><span class="av3 fr${t}" style="--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(x.ad)} 55% 42%),hsl(${hue(x.ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
  let html=show.map(row).join('');if(myI>=30)html+=row(L[myI],myI);
  if($('rank'))$('rank').innerHTML=html||'<p class="pmsg" style="padding:10px 12px;margin:0">Henüz kimse yok.</p>'};
 $('cAdSave').addEventListener('click',()=>setName($('cAd').value,$('cAdMsg')));
@@ -925,7 +929,7 @@ const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHei
  for(const m of msgs){const P=profs[m.uid]||{};m.ad=P.ad||'Kullanıcı';m.g=P.g||0}
  const cut=Date.now()-3*864e5,list=msgs.filter(m=>m.t>cut);
  box.innerHTML=list.length?list.map(m=>{const mine=m.uid===me,i=lvOf(m.g),r=rxOf(m.id);const chips=['like','ok','heart'].filter(k=>r[k].length).map(k=>`<span class="${r[k].includes(me)?'mine':''}">${IC[k]}${r[k].length}</span>`).join('');
-  return `<div class="msg${mine?' me':''}" data-id="${esc(m.id)}"><div class="av2" style="background:hsl(${hue(m.ad)} 55% 42%)">${esc((m.ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</div><div><div class="bub"><div class="mh"><b>${esc(m.ad)}</b><span class="rz" style="background:${LVC[i]}">${LV[i][0]}</span><span>${tfmt(m.t)}</span></div><p>${esc(m.m)}</p></div>${chips?`<div class="rx">${chips}</div>`:''}</div></div>`}).join(''):'<p class="empty">Henüz mesaj yok. İlk selamı sen ver.</p>';
+  return `<div class="msg${mine?' me':''}" data-id="${esc(m.id)}"><div class="av2 fr${i}" style="--frc:${LV[i][3]};background:linear-gradient(hsl(${hue(m.ad)} 55% 42%),hsl(${hue(m.ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[i][2]},${LV[i][3]}) border-box;border:3px solid transparent">${esc((m.ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</div><div><div class="bub"><div class="mh"><b>${esc(m.ad)}</b><span class="rz" style="background:${LVC[i]}">${LV[i][0]}</span><span>${tfmt(m.t)}</span></div><p>${esc(m.m)}</p></div>${chips?`<div class="rx">${chips}</div>`:''}</div></div>`}).join(''):'<p class="empty">Henüz mesaj yok. İlk selamı sen ver.</p>';
  if(atEnd||!drawMsgs.done){box.scrollTop=box.scrollHeight;if(box.clientHeight>0)drawMsgs.done=1}};
 const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
@@ -942,7 +946,7 @@ const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
  if(norm(t)===norm(lastTxt))return warn('Aynı mesajı tekrar gönderemezsin.');
  if(!db||!me)return warn('Bağlantı yok, tekrar dene.');
  lastSend=Date.now();lastTxt=t;$('cTxt').value='';setTimeout(toBottom,50);
- try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L})}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
+ try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L});const dd=today();if(prof.mDay!==dd){prof.mDay=dd;prof.mCnt=0}if((prof.mCnt||0)<20){prof.mCnt=(prof.mCnt||0)+1;prof.xp=(prof.xp||0)+3;profSave();pubSave()}}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
 let cFoc=false;$('cSend').addEventListener('pointerdown',()=>{cFoc=document.activeElement===$('cTxt')});
 $('cSend').addEventListener('click',()=>{const f=cFoc;sendMsg();if(f)$('cTxt').focus()});
 const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden){b.classList.remove('kb');return}const foc=document.activeElement===$('cTxt'),vv=window.visualViewport,m=$('msgs');
@@ -974,7 +978,7 @@ $('msgs').addEventListener('click',e=>{const row=e.target.closest('.msg');if(!ro
 document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))popClose()});
 $('msgs').addEventListener('scroll',()=>{if(pop)popClose()});
 let rxSub=null;
-const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs()},()=>{})}catch(e){}};
+const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+2*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
 /* Yönetim (sadece sahibi) */
 let yReps=[],yFbs=[],yOld=[],ySub=null;
 const yNew=()=>{const s=prof.ySeen||0;return [...yReps,...yFbs.filter(x=>!x.ok)].filter(x=>x.t>s).length};
