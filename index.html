@@ -22,6 +22,7 @@ body{margin:0;background:radial-gradient(120% 60% at 100% 0,var(--glow) 0,transp
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:.01em}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.X{background:var(--c2);color:var(--mut)}
 .G{background:#ffc94a;color:#241b00}.N{background:#000;color:#fff;box-shadow:inset 0 0 0 2px #4b4b4b}.T{background:#2e9e4f;color:#fff}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -31,6 +32,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <style>
 .sp2{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
 .sp2.out{opacity:0;pointer-events:none}
+html.nu header,html.nu nav,html.nu main,html.nu .credit,html.nu .legal{visibility:hidden}
+html.nu #onb[hidden]{display:block!important}
 .sp2 .lw{position:relative;width:170px;height:170px}
 .sp2 img{width:170px;height:170px;border-radius:50%;display:block;animation:spn 1.1s cubic-bezier(.3,.7,.2,1) both}
 .sp2 svg{position:absolute;left:-14px;top:-14px;transform:rotate(-90deg)}
@@ -45,7 +48,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes drw{to{stroke-dashoffset:0}}
 </style>
 <div class="sp2" id="sp2" aria-hidden="true"><div class="lw"><img src="img/logo.webp" alt=""><svg width="198" height="198"><circle cx="99" cy="99" r="96"/></svg></div><small>Tekrar hoş geldin</small><b id="sp2Ad"></b><div class="sft" id="sp2Ft"></div><p class="ftx">Credit by <span>EKA</span></p></div>
-<script>try{var _p=JSON.parse(localStorage.getItem('eka-profil')||'null');if(_p&&_p.dark===false)document.documentElement.dataset.eka='light';if(!_p||!_p.onb)document.getElementById('sp2').style.display='none'}catch(e){document.getElementById('sp2').style.display='none'}</script>
+<script>try{var _p=JSON.parse(localStorage.getItem('eka-profil')||'null');if(_p&&_p.dark===false)document.documentElement.dataset.eka='light';if(!_p||!_p.onb)document.documentElement.classList.add('nu');if(!_p||!_p.onb)document.getElementById('sp2').style.display='none'}catch(e){document.getElementById('sp2').style.display='none';document.documentElement.classList.add('nu')}</script>
 <style>
 header{padding:18px 16px 6px;align-items:center;max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{margin:0;line-height:0}
@@ -617,7 +620,7 @@ setSub(sub);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)for(const s of document.querySelectorAll('svg'))s.pauseAnimations();
 
 /* ---- Vardiya ---- */
-const NM={G:'Gündüz',N:'Gece',T:'Tatil'};
+const NM={G:'Gündüz',N:'Gece',T:'Tatil',X:'—'};
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 const GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -651,27 +654,28 @@ const fixH=o=>{const r={};for(const k in o){const v=o[k];if(v&&typeof v==='objec
 const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 const dur=k=>{const x=plan.hrs[k];if(!x)return 12;let d=(mins(x.e)-mins(x.s)+1440)%1440;return(d||1440)/60};
 const ADEF={on:{G:true,N:true},ev:2,pre:10,fG:'10:00',fN:'22:00',days:30,snd:'tring'};
-const mkPlan=v=>{v=v||{};const pre=PRE.find(x=>x.id===v.p)||PRE[0];return{p:v.p||'222',n:v.n||pre.n,cy:v.wk?'':(v.cy||'GGNNTT'),wk:v.wk||'',hrs:fixH(v.hrs||pre.hrs),b:v.b||{d:'2026-12-15',i:1},r:{...(v.r||{})},s:{...(v.s||{})},al:{...ADEF,...(v.al||{}),on:{...ADEF.on,...((v.al||{}).on||{})}}}};
+const mkPlan=v=>{if(!v||(!v.p&&!v.cy&&!v.wk))return{p:'',n:'Seçilmedi',cy:'',wk:'',hrs:fixH(H12),b:{d:today(),i:0},r:{},s:{...((v&&v.s)||{})},al:{...ADEF,...((v&&v.al)||{}),on:{...ADEF.on}}};v=v||{};const pre=PRE.find(x=>x.id===v.p)||PRE[0];return{p:v.p||'222',n:v.n||pre.n,cy:v.wk?'':(v.cy||'GGNNTT'),wk:v.wk||'',hrs:fixH(v.hrs||pre.hrs),b:v.b||{d:'2026-12-15',i:1},r:{...(v.r||{})},s:{...(v.s||{})},al:{...ADEF,...(v.al||{}),on:{...ADEF.on,...((v.al||{}).on||{})}}}};
 let plan=mkPlan();
 try{const c=JSON.parse(localStorage.getItem('vardiya-plan')||'null');if(c&&c.r&&c.s)plan=mkPlan(c)}catch(e){}
 const runs=cy=>{const L=cy.length,o=[];for(let i=0;i<L;i++){let a=0;while(a<L-1&&cy[(i-a-1+L)%L]===cy[i])a++;let z=0;while(z<L-1&&cy[(i+z+1)%L]===cy[i])z++;o.push([a+1,a+z+1])}return o};
 const sh=s=>{
  if(plan.s[s])return{k:plan.s[s],n:0,ch:true};
  if(plan.wk)return{k:plan.wk[dow(s)],n:0,ch:false};
+ if(!plan.cy)return{k:'X',n:0,ch:false};
  const cy=plan.cy,L=cy.length,st=[[plan.b.d,plan.b.i],...Object.entries(plan.r)].sort((a,b)=>a[0]<b[0]?-1:1);
  let b=st[0];for(const x of st)if(x[0]<=s)b=x;
  const i=(((b[1]+dn(s)-dn(b[0]))%L)+L)%L,ru=runs(cy)[i];
  return{k:cy[i],n:ru[1]>1?ru[0]:0,ch:plan.r[s]!==undefined}};
 const lab=x=>NM[x.k]+(x.n?' ('+x.n+'. gün)':'');
 const fmtH=n=>String(Math.round(n*10)/10).replace('.',',');
-const hrsOf=k=>k==='T'?'İzin günü':plan.hrs[k]?plan.hrs[k].s+' – '+plan.hrs[k].e+' · '+fmtH(dur(k))+' saat':'';
+const hrsOf=k=>k==='X'?'Vardiyanı görmek için düzenini seç.':k==='T'?'İzin günü':plan.hrs[k]?plan.hrs[k].s+' – '+plan.hrs[k].e+' · '+fmtH(dur(k))+' saat':'';
 let vy,vm;{const[a,b]=pr(today());vy=a;vm=b-1}
 const render=()=>{
  const t=today(),x=sh(t),ht=hol(t);
- $('hdrShift').innerHTML=`Bugün<br><i class="${x.k}">${lab(x)}</i>`;
+ $('hdrShift').innerHTML=x.k==='X'?'Bugün<br><i class="X">Düzen seçilmedi</i>':`Bugün<br><i class="${x.k}">${lab(x)}</i>`;
  $('patName').textContent=plan.n;
  $('now').className='now '+x.k;
- $('now').innerHTML=`<small>Bugün · ${nice(t)}</small><h2>${NM[x.k]}${x.n?' · '+x.n+'. gün':''}</h2><p>${hrsOf(x.k)}</p>${ht?`<p class="rtl">Resmi tatil: ${ht.n}${ht.h?' (yarım gün)':''}</p>`:''}`;
+ $('now').innerHTML=`<small>Bugün · ${nice(t)}</small><h2>${x.k==='X'?'Düzen yok':NM[x.k]}${x.n?' · '+x.n+'. gün':''}</h2><p>${hrsOf(x.k)}</p>${x.k==='X'?'<button class="calcBtn" data-setup="1">Vardiya düzenimi seç</button>':''}${ht?`<p class="rtl">Resmi tatil: ${ht.n}${ht.h?' (yarım gün)':''}</p>`:''}`;
  let w='';for(let k=1;k<=7;k++){const s=add(t,k),y=sh(s),hh=hol(s);w+=`<div class="${y.k}">${GN[dow(s)]}<b>${pr(s)[2]}</b>${NM[y.k]}${hh?'<em>'+(hh.h?'Arife':'Resmî')+'</em>':''}</div>`}
  $('week').innerHTML=w;
  $('mon').textContent=AY[vm]+yr(vy);
@@ -700,7 +704,7 @@ const calc=()=>{
  $('l-yemek').textContent={kart:'Aylık kart tutarı (TL)',kartG:'Günlük kart tutarı (TL)',ek:'Aylık yemek (TL)',icinde:'Maaştaki yemek payı (TL)'}[pay.yemekT]||'';
  const M=pay.molaCalis?0:num(pay.mola);
  $('durInfo').textContent='Vardiya saatleri: '+['G','N'].filter(k=>plan.hrs[k]&&(plan.wk||plan.cy).includes(k)).map(k=>NM[k]+' '+fmtH(dur(k))+' saat').join(', ')+'. Değiştirmek için: Takvim › Vardiya düzenim.';
- const day=s=>{const x=sh(s);if(x.k==='T')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,pay.gece&&x.k==='N'?W-7.5:0,0);return{w:W,f,k:x.k,h:H}};
+ const day=s=>{const x=sh(s);if(x.k==='T'||x.k==='X')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,pay.gece&&x.k==='N'?W-7.5:0,0);return{w:W,f,k:x.k,h:H}};
  const first=ds(vy,vm,1),len=new Date(Date.UTC(vy,vm+1,0)).getUTCDate(),last=ds(vy,vm,len);
  let g=0,n=0,fm=0,TH=0,TW=0;
  for(let d=1;d<=len;d++){const x=day(ds(vy,vm,d));if(x.k==='G')g++;if(x.k==='N')n++;TH+=x.h;TW+=x.w}
@@ -735,7 +739,7 @@ $('next').addEventListener('click',()=>{vm++;if(vm>11){vm=0;vy++}render()});
 let cur=null,mode='one';
 const opts=()=>{
  $('mOne').setAttribute('aria-pressed',mode==='one');$('mFrom').setAttribute('aria-pressed',mode==='from');
- $('mFrom').hidden=!!plan.wk;
+ $('mFrom').hidden=!!plan.wk||!plan.cy;
  const ru=plan.wk?[]:runs(plan.cy);
  $('opts').innerHTML=mode==='one'?['G','N','T'].map(k=>`<button class="${k}" data-k="${k}">${NM[k]}</button>`).join(''):[...plan.cy].map((c,i)=>`<button class="${c}" data-i="${i}">${ru[i][1]>1?ru[i][0]+'. ':''}${NM[c]}</button>`).join('');
  $('hint').textContent=mode==='one'?'Sadece bu gün değişir.':'Düzen bu günden itibaren buna göre devam eder.'};
@@ -946,7 +950,7 @@ $('cAccept').addEventListener('click',()=>{prof.kural=true;profSave();cRender();
 $('cRulesBtn').addEventListener('click',()=>{prof.kural=false;cRender();$('cAccept').scrollIntoView({block:'center'})});
 cRender();
 /* Giriş ekranı */
-const obShow=()=>{$('onb').hidden=!!prof.onb;if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
+const obShow=()=>{$('onb').hidden=!!prof.onb;if(prof.onb)document.documentElement.classList.remove('nu');if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
 const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),r=src.getBoundingClientRect();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return res();
  const sp=document.createElement('div');sp.className='spl';const im=new Image();im.src=src.src;im.alt='';Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
@@ -961,6 +965,7 @@ const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),
  setTimeout(()=>{sp.remove();res()},2250)});
 $('obGo').addEventListener('click',async()=>{$('obGo').disabled=true;await setName($('obAd').value,$('obMsg'));$('obGo').disabled=false;if(prof.adKey&&nkey($('obAd').value.trim())===prof.adKey){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();await splash();prof.onb=true;profSave();obShow()}});
 $('obAd').addEventListener('keydown',e=>{if(e.key==='Enter')$('obGo').click()});
+obShow();
 /* Düzen kurulumu */
 let su={pre:null,cy:'',hrs:{}};
 const chips=c=>[...c].map(k=>`<i class="${k}"></i>`).join('');
@@ -985,6 +990,7 @@ $('suBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  else if(d.go==='close'){suClose()}
  else if(d.i!==undefined){suSave(+d.i)}});
 $('setupBtn').addEventListener('click',suOpen);
+$('now').addEventListener('click',e=>{if(e.target.closest('[data-setup]'))suOpen()});
 render();
 {const s=$('sp2');if(s.style.display!=='none'){const x=sh(today());$('sp2Ad').textContent=prof.ad||'';$('sp2Ft').innerHTML=`Bugün <i class="${x.k}">${lab(x)}</i>`;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),450)},rm?300:1900)}else s.remove()}
 setInterval(()=>{if(!document.hidden)render()},60000);
