@@ -350,6 +350,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 body.sohbetm header{padding-top:8px;padding-bottom:2px}
 body.sohbetm .logo img{width:64px}
 body.sohbetm .credit,body.sohbetm .legal{display:none}
+.chat.kb{position:fixed;left:8px;right:8px;z-index:20;margin:0;max-width:744px;margin-inline:auto}
 .cban{margin:10px;padding:12px 14px;border-radius:14px;background:var(--rb);border:2px solid #e5484d;color:var(--ink);font-weight:800;text-align:center}
 .cban small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
 .cban b{font-family:Oswald,sans-serif;font-size:26px;color:#e5484d;display:block;margin-top:4px}
@@ -921,10 +922,16 @@ const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
  if(!db||!me)return warn('Bağlantı yok, tekrar dene.');
  lastSend=Date.now();lastTxt=t;$('cTxt').value='';setTimeout(toBottom,50);
  try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L})}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
-$('cSend').addEventListener('click',sendMsg);
-const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden)return;const foc=document.activeElement===$('cTxt');const vv=window.visualViewport,H=vv?vv.height+vv.offsetTop:innerHeight,top=b.getBoundingClientRect().top;b.style.height=Math.max(300,Math.round(H-Math.max(top,0)-10))+'px';const m=$('msgs');if(foc||m.scrollHeight-m.scrollTop-m.clientHeight<80)m.scrollTop=m.scrollHeight};
+let cFoc=false;$('cSend').addEventListener('pointerdown',()=>{cFoc=document.activeElement===$('cTxt')});
+$('cSend').addEventListener('click',()=>{const f=cFoc;sendMsg();if(f)$('cTxt').focus()});
+const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden){b.classList.remove('kb');return}const foc=document.activeElement===$('cTxt'),vv=window.visualViewport,m=$('msgs');
+ const kb=foc&&vv&&(innerHeight-vv.height>120);
+ if(kb){b.classList.add('kb');b.style.top=Math.round(vv.offsetTop+6)+'px';b.style.height=Math.round(vv.height-12)+'px'}
+ else{b.classList.remove('kb');b.style.top='';const H=vv?vv.height+vv.offsetTop:innerHeight,top=b.getBoundingClientRect().top;b.style.height=Math.max(300,Math.round(H-Math.max(top,0)-10))+'px'}
+ if(foc||m.scrollHeight-m.scrollTop-m.clientHeight<80)m.scrollTop=m.scrollHeight};
 addEventListener('resize',fitChat);if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
-$('cTxt').addEventListener('focus',()=>{toBottom();setTimeout(()=>{fitChat();toBottom()},350)});
+$('cTxt').addEventListener('focus',()=>{toBottom();for(const d of [100,300,600])setTimeout(()=>{fitChat();toBottom()},d)});
+$('cTxt').addEventListener('blur',()=>setTimeout(()=>{fitChat();if(!document.activeElement||document.activeElement===document.body)window.scrollTo(0,window.scrollY)},250));
 $('cTxt').addEventListener('input',()=>{const m=$('msgs');if(m.scrollHeight-m.scrollTop-m.clientHeight<200)toBottom()});
 $('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
 let pop=null;
