@@ -350,6 +350,11 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 body.sohbetm header{padding-top:8px;padding-bottom:2px}
 body.sohbetm .logo img{width:64px}
 body.sohbetm .credit,body.sohbetm .legal{display:none}
+.cban{margin:10px;padding:12px 14px;border-radius:14px;background:var(--rb);border:2px solid #e5484d;color:var(--ink);font-weight:800;text-align:center}
+.cban small{display:block;color:var(--mut);font-weight:700;margin-top:2px}
+.cban b{font-family:Oswald,sans-serif;font-size:26px;color:#e5484d;display:block;margin-top:4px}
+.yi .act select{flex:1.3;min-height:40px;border-radius:10px;border:2px solid var(--bd);background:var(--c0);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:0 8px}
+.yi .act .mu{border-color:#f5a623;color:#f5a623}
 .cwarn{min-height:0;margin:0;padding:0 14px;font-size:13px;font-weight:800;color:#e5484d}
 .cwarn:not(:empty){padding:8px 14px 0}
 .join{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px}
@@ -380,7 +385,8 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="chh"><h2>Nöbet Sohbeti</h2><span class="onc" id="onCnt2"></span><button id="cRulesBtn">Kurallar</button></div>
 <div class="msgs" id="msgs"><p class="empty">Yükleniyor…</p></div>
 <p class="cwarn" id="cWarn"></p>
-<div class="cin"><textarea id="cTxt" maxlength="300" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea><button id="cSend">Gönder</button></div>
+<div class="cban" id="cBan" hidden></div>
+<div class="cin" id="cIn"><textarea id="cTxt" maxlength="300" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea><button id="cSend">Gönder</button></div>
 </div>
 </section>
 <div class="shade" id="shade" hidden></div>
@@ -530,6 +536,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div id="pp-yon" hidden>
 <p class="pmsg" style="margin-top:0">Bu bölümü sadece yönetici görür.</p>
 <h3 class="yh">Şikayet edilen mesajlar</h3><div id="yRep"></div>
+<h3 class="yh">Cezalılar</h3><div id="yCz"></div>
 <h3 class="yh">Öneri ve şikayetler</h3><div id="yFb"></div>
 <h3 class="yh">Onaylananlar</h3><div id="yOk"></div>
 </div>
@@ -618,7 +625,7 @@ try{const v=localStorage.getItem('eka-vsub');if(v==='maas'||v==='alarm')setV(v)}
 $('warnBtn').addEventListener('click',()=>{const t=$('wtxt'),o=t.hidden;t.hidden=!o;$('warnBtn').setAttribute('aria-expanded',o)});
 $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventListener('click',()=>setSub('ev'));
 const tabs=['spor','vardiya','sohbet'];
-const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAnimationFrame(()=>{try{fitChat()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}};
+const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAnimationFrame(()=>{try{fitChat();if(t==='sohbet')toBottom()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}};
 for(const t of tabs)$('t-'+t).addEventListener('click',()=>{show(t);window.scrollTo({top:0})});
 try{const t=localStorage.getItem('eka-tab');if(tabs.includes(t))show(t);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
 setSub(sub);
@@ -886,7 +893,7 @@ const lvOf=g=>{let i=0;for(let k=0;k<LV.length;k++)if((g||0)>=LV[k][1])i=k;retur
 const LVC=LV.map(x=>x[2]);
 const hue=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))%360;return x};
 let msgs=[],lastSend=0,lastTxt='',chatSub=null,profs={},lists={},myRx={};
-const cRender=()=>{const ready=!!(prof.adKey&&prof.ad);$('cRules').hidden=!!prof.kural;$('cName').hidden=!prof.kural||ready;$('cBox').hidden=!prof.kural||!ready;requestAnimationFrame(()=>{try{fitChat()}catch(e){}});
+const cRender=()=>{const ready=!!(prof.adKey&&prof.ad);$('cRules').hidden=!!prof.kural;$('cName').hidden=!prof.kural||ready;$('cBox').hidden=!prof.kural||!ready;requestAnimationFrame(()=>{try{fitChat();toBottom()}catch(e){}});
  if($('cAd')!==document.activeElement&&!$('cAd').value)$('cAd').value=prof.ad||''};
 const tfmt=t=>{const d=new Date(t),n=new Date();const hm2=p2(d.getHours())+':'+p2(d.getMinutes());return d.toDateString()===n.toDateString()?hm2:d.getDate()+' '+AY[d.getMonth()]+' '+hm2};
 const IC={like:'<svg viewBox="0 0 24 24" fill="#4ea1ff"><path d="M7 10v10H4V10h3Zm2 10h8.2a2 2 0 0 0 2-1.6l1.1-6A2 2 0 0 0 18.3 10H14l.7-3.6A2 2 0 0 0 12.8 4L9 10v10Z"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#2e9e4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',heart:'<svg viewBox="0 0 24 24" fill="#e5484d"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.7-7.5 10.3-7.5 10.3Z"/></svg>',flag:'<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg>'};
@@ -897,25 +904,28 @@ const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHei
  const cut=Date.now()-3*864e5,list=msgs.filter(m=>m.t>cut);
  box.innerHTML=list.length?list.map(m=>{const mine=m.uid===me,i=lvOf(m.g),r=rxOf(m.id);const chips=['like','ok','heart'].filter(k=>r[k].length).map(k=>`<span class="${r[k].includes(me)?'mine':''}">${IC[k]}${r[k].length}</span>`).join('');
   return `<div class="msg${mine?' me':''}" data-id="${esc(m.id)}"><div class="av2" style="background:hsl(${hue(m.ad)} 55% 42%)">${esc((m.ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</div><div><div class="bub"><div class="mh"><b>${esc(m.ad)}</b><span class="rz" style="background:${LVC[i]}">${LV[i][0]}</span><span>${tfmt(m.t)}</span></div><p>${esc(m.m)}</p></div>${chips?`<div class="rx">${chips}</div>`:''}</div></div>`}).join(''):'<p class="empty">Henüz mesaj yok. İlk selamı sen ver.</p>';
- if(atEnd||!drawMsgs.done){box.scrollTop=box.scrollHeight;drawMsgs.done=1}};
+ if(atEnd||!drawMsgs.done){box.scrollTop=box.scrollHeight;if(box.clientHeight>0)drawMsgs.done=1}};
+const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
-const chatStart=()=>{if(chatSub||!db)return;chatSub=1;rxStart();if(isAdmin)yStart();
+const chatStart=()=>{if(chatSub||!db)return;chatSub=1;rxStart();czStart();if(isAdmin)yStart();
  try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0}}profs=o;drawMsgs();rRender()},()=>{})}catch(e){}
  try{db.collection('sohbet').onSnapshot(q=>{const o=[],L={};for(const d of q.docs){const id=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;L[id]=v.list;for(const m of v.list)if(m&&m.m)o.push({id:id+':'+m.k,uid:id,k:m.k,m:m.m,t:m.t})}lists=L;msgs=o.sort((a,b)=>a.t-b.t).slice(-150);drawMsgs()},()=>{$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'})}catch(e){$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'}};
 const warn=t=>{$('cWarn').textContent=t;if(t)setTimeout(()=>{if($('cWarn').textContent===t)$('cWarn').textContent=''},5000)};
 const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
+ if(ceza.ban||(ceza.mute||0)>Date.now()){czUI();return}
  if(t.length>300)return warn('Mesaj en fazla 300 karakter olabilir.');
  if(bad(t))return warn('Mesajında uygun olmayan bir söz var.');
  const pv=personal(t);if(pv)return warn(pv);
  if(Date.now()-lastSend<5000)return warn('Biraz yavaş, birkaç saniye bekle.');
  if(norm(t)===norm(lastTxt))return warn('Aynı mesajı tekrar gönderemezsin.');
  if(!db||!me)return warn('Bağlantı yok, tekrar dene.');
- lastSend=Date.now();lastTxt=t;$('cTxt').value='';
+ lastSend=Date.now();lastTxt=t;$('cTxt').value='';setTimeout(toBottom,50);
  try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L})}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
 $('cSend').addEventListener('click',sendMsg);
-const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden)return;const vv=window.visualViewport,H=vv?vv.height+vv.offsetTop:innerHeight,top=b.getBoundingClientRect().top;b.style.height=Math.max(300,Math.round(H-Math.max(top,0)-10))+'px';const m=$('msgs');if(m.scrollHeight-m.scrollTop-m.clientHeight<80)m.scrollTop=m.scrollHeight};
+const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden)return;const foc=document.activeElement===$('cTxt');const vv=window.visualViewport,H=vv?vv.height+vv.offsetTop:innerHeight,top=b.getBoundingClientRect().top;b.style.height=Math.max(300,Math.round(H-Math.max(top,0)-10))+'px';const m=$('msgs');if(foc||m.scrollHeight-m.scrollTop-m.clientHeight<80)m.scrollTop=m.scrollHeight};
 addEventListener('resize',fitChat);if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
-$('cTxt').addEventListener('focus',()=>setTimeout(fitChat,350));
+$('cTxt').addEventListener('focus',()=>{toBottom();setTimeout(()=>{fitChat();toBottom()},350)});
+$('cTxt').addEventListener('input',()=>{const m=$('msgs');if(m.scrollHeight-m.scrollTop-m.clientHeight<200)toBottom()});
 $('cTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
 let pop=null;
 const popClose=()=>{if(pop){pop.remove();pop=null}for(const x of document.querySelectorAll('.msg.sel'))x.classList.remove('sel')};
@@ -942,7 +952,7 @@ let yReps=[],yFbs=[],yOld=[],ySub=null;
 const yNew=()=>{const s=prof.ySeen||0;return [...yReps,...yFbs.filter(x=>!x.ok)].filter(x=>x.t>s).length};
 const yBadge=()=>{const n=isAdmin?yNew():0;for(const id of ['gBadge','yBadge']){$(id).hidden=!n;$(id).textContent=n>9?'9+':n}};
 const yDraw=()=>{const s=prof.ySeen0||0;
- $('yRep').innerHTML=yReps.length?yReps.map((x,i)=>`<div class="yi${x.t>s?' new':''}"><small>${tfmt(x.t)} · Yazan: ${esc(x.yazan||'?')}</small><p><span class="tag">${esc(x.neden||'Şikayet')}</span>${esc(x.metin||'')}</p><div class="act"><button class="dz" data-ydel="${i}">Mesajı sil</button><button data-yok="${i}">Yok say</button></div></div>`).join(''):'<p class="pmsg">Şikayet yok.</p>';
+ $('yRep').innerHTML=yReps.length?yReps.map((x,i)=>`<div class="yi${x.t>s?' new':''}"><small>${tfmt(x.t)} · Yazan: ${esc(x.yazan||'?')}</small><p><span class="tag">${esc(x.neden||'Şikayet')}</span>${esc(x.metin||'')}</p><div class="act"><select data-dur="${i}" aria-label="Susturma süresi"><option value="15">15 dakika</option><option value="60">1 saat</option><option value="360">6 saat</option><option value="1440">1 gün</option><option value="4320">3 gün</option><option value="10080">7 gün</option></select><button class="mu" data-mute="${i}">Sustur</button><button class="dz" data-ban="${i}">Engelle</button></div><div class="act"><button class="dz" data-ydel="${i}">Mesajı sil</button><button data-yok="${i}">Yok say</button></div></div>`).join(''):'<p class="pmsg">Şikayet yok.</p>';
  const pend=yFbs.filter(x=>!x.ok),done=yFbs.filter(x=>x.ok).sort((a,b)=>(b.okT||b.t)-(a.okT||a.t));
  const card=(x,act)=>`<div class="yi${!x.ok&&x.t>s?' new':''}"><small>${tfmt(x.t)} · ${esc(x.ad||'İsimsiz')}${x.ok&&x.okT?' · Onay: '+tfmt(x.okT):''}</small><p><span class="tag${x.tur==='Öneri'?' o':''}">${esc(x.tur||'')}</span>${esc(x.metin||'')}</p><div class="act">${act}</div></div>`;
  $('yFb').innerHTML=pend.length?pend.map(x=>card(x,`<button class="ok" data-fok="${yFbs.indexOf(x)}">Onayla</button><button class="dz" data-fdel="${yFbs.indexOf(x)}">Sil</button>`)).join(''):'<p class="pmsg">Bekleyen mesaj yok.</p>';
@@ -950,9 +960,26 @@ const yDraw=()=>{const s=prof.ySeen0||0;
  yBadge()};
 let fbNew=[];
 const yStart=()=>{if(ySub||!db||!isAdmin)return;ySub=1;
+ try{db.collection('ceza').onSnapshot(q=>{yCz=q.docs.map(d=>({uid:idOf(d),...d.data()}));czDraw()},()=>{})}catch(e){}
  try{db.collection('bildir').onSnapshot(q=>{const o=[];for(const d of q.docs){const rid=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;v.list.forEach((x,j)=>o.push({...x,rid,j}))}yReps=o.sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}
  try{db.collection('oneri').onSnapshot(q=>{const o=[];for(const d of q.docs){const v=d.data(),rid=idOf(d);if(v&&Array.isArray(v.list))v.list.forEach(x=>o.push({...x,src:'oneri',rid}))}fbNew=o;yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}
  try{db.collection('vardiya').onSnapshot(q=>{yOld=q.docs.map(d=>({...d.data(),src:'vardiya',rid:idOf(d)})).filter(x=>x&&x.metin);yFbs=[...fbNew,...yOld].sort((a,b)=>b.t-a.t);yDraw()},()=>{})}catch(e){}};
+let yCz=[];
+const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;return d?d+' gün '+hh+' sa':hh?hh+' sa '+m+' dk':p2(m)+':'+p2(sec)};
+const czDraw=()=>{const now=Date.now(),L=yCz.filter(x=>x.ban||x.mute>now);if(!$('yCz'))return;
+ $('yCz').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${esc((profs[x.uid]||{}).ad||x.ad||'Kullanıcı')}</small><p><span class="tag">${x.ban?'Engelli':'Susturuldu'}</span>${x.ban?'Sohbeti kullanamaz':'Kalan: '+left(x.mute-now)}</p><div class="act"><button class="ok" data-unc="${esc(x.uid)}">Cezayı kaldır</button></div></div>`).join(''):'<p class="pmsg">Cezalı kullanıcı yok.</p>'};
+$('pp-yon').addEventListener('click',async e=>{const mu=e.target.closest('[data-mute]'),bn=e.target.closest('[data-ban]'),un=e.target.closest('[data-unc]');if(!(mu||bn||un)||!db||!isAdmin)return;
+ try{if(un){await db.doc('ceza/'+un.dataset.unc).delete();toast('Ceza kaldırıldı');return}
+  const x=yReps[+(mu||bn).dataset[mu?'mute':'ban']];if(!x||!x.uid)return;
+  if(mu){const dur=+document.querySelector(`[data-dur="${mu.dataset.mute}"]`).value;await db.doc('ceza/'+x.uid).set({mute:Date.now()+dur*60000,ban:false,ad:x.yazan||'',t:Date.now()});toast('Kullanıcı susturuldu')}
+  else{if(bn.dataset.arm!=='1'){bn.dataset.arm='1';bn.textContent='Emin misin?';setTimeout(()=>{bn.dataset.arm='';bn.textContent='Engelle'},4000);return}
+   await db.doc('ceza/'+x.uid).set({ban:true,mute:0,ad:x.yazan||'',t:Date.now()});toast('Kullanıcı engellendi')}}catch(e){toast('İşlem yapılamadı')}});
+let ceza={},czT=null;
+const czUI=()=>{const now=Date.now(),ban=!!ceza.ban,mute=(ceza.mute||0)>now;$('cBan').hidden=!(ban||mute);$('cIn').hidden=ban||mute;
+ if(ban)$('cBan').innerHTML='Sohbetten engellendin<small>Yönetici tarafından engellendiğin için mesaj gönderemezsin.</small>';
+ else if(mute)$('cBan').innerHTML=`Susturuldun<small>Bu süre bitince tekrar yazabilirsin.</small><b>${left(ceza.mute-now)}</b>`;
+ clearInterval(czT);if(mute)czT=setInterval(czUI,1000);if(isAdmin)czDraw()};
+const czStart=()=>{if(!db||!me)return;try{db.doc('ceza/'+me).onSnapshot(s=>{ceza=s.exists?{...s.data()}:{};czUI()},()=>{})}catch(e){}};
 const fbEdit=async(x,fn)=>{if(x.src==='vardiya'){const r=db.doc('vardiya/'+x.rid);if(fn==='del')await r.delete();else{const s=await r.get();await r.set({...(s.data()||{}),ok:true,okT:Date.now()})}return}
  const r=db.doc('oneri/'+x.rid),s=await r.get();let L=(s.exists&&s.data().list)||[];const same=y=>y.t===x.t&&y.metin===x.metin;
  L=fn==='del'?L.filter(y=>!same(y)):L.map(y=>same(y)?{...y,ok:true,okT:Date.now()}:y);await r.set({list:L})};
