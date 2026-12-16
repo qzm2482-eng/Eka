@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="a36c7a2532";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+v.b)}).catch(function(){})}catch(e){}}
+(function(){var B="75a822e085";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+v.b)}).catch(function(){})}catch(e){}}
 chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(e){if(e.persisted)chk()});})();
 </script>
 
@@ -260,8 +260,6 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <label id="w-yemek"><span id="l-yemek">Aylık yemek (TL)</span><input id="f-yemek" type="number" inputmode="decimal" placeholder="örn. 4250"></label>
 <p class="grp">Çalışma düzeni</p>
 <p class="hint full" id="durInfo"></p>
-<label>Günlük mola (saat)<select id="f-mola"><option value="0">0</option><option value="0.5">0,5</option><option value="1">1</option><option value="1.5">1,5</option><option value="2">2</option></select></label>
-<label class="chk"><input type="checkbox" id="f-molaCalis"> Molada da çalışıyorum, mola düşülmesin</label>
 <label class="chk"><input type="checkbox" id="f-gece"> Gece 7,5 saati aşan kısım fazla mesai sayılsın</label>
 <label class="chk"><input type="checkbox" id="f-ay225"> Aylık 225 saat üstünü fazla mesai say</label>
 <label>Fazla mesai<select id="f-kat"><option value="1.5">1,5 kat (%50 zamlı)</option><option value="1.25">1,25 kat</option><option value="2">2 kat</option><option value="1">Zamsız</option></select></label>
@@ -742,7 +740,7 @@ const calc=()=>{
  $('w-yol').hidden=pay.yolT==='yok';$('w-yemek').hidden=pay.yemekT==='yok';
  $('l-yol').textContent={ek:'Aylık yol (TL)',gunluk:'Günlük yol (TL)',icinde:'Maaştaki yol payı (TL)'}[pay.yolT]||'';
  $('l-yemek').textContent={kart:'Aylık kart tutarı (TL)',kartG:'Günlük kart tutarı (TL)',ek:'Aylık yemek (TL)',icinde:'Maaştaki yemek payı (TL)'}[pay.yemekT]||'';
- const M=pay.molaCalis?0:num(pay.mola);
+ const M=0;
  $('durInfo').textContent='Vardiya saatleri: '+['G','N'].filter(k=>plan.hrs[k]&&(plan.wk||plan.cy).includes(k)).map(k=>NM[k]+' '+fmtH(dur(k))+' saat').join(', ')+'. Değiştirmek için: Takvim › Vardiya düzenim.';
  const day=s=>{const x=sh(s);if(x.k==='T'||x.k==='X')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,pay.gece&&x.k==='N'?W-7.5:0,0);return{w:W,f,k:x.k,h:H}};
  const first=ds(vy,vm,1),len=new Date(Date.UTC(vy,vm+1,0)).getUTCDate(),last=ds(vy,vm,len);
