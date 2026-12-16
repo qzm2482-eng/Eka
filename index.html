@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="42d498aa3c";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+v.b)}).catch(function(){})}catch(e){}}
+(function(){var B="c8f7b2615e";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+v.b)}).catch(function(){})}catch(e){}}
 chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(e){if(e.persisted)chk()});})();
 </script>
 
@@ -467,6 +467,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
 .row2 b{font-size:16px}
 .row2 small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.upd{flex:none;background:var(--acc,#f08a4b);color:#111;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
 .sw{position:relative;width:54px;height:32px;flex:none}
 .sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:99px;background:var(--bd);transition:background .2s}
@@ -556,6 +557,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="row2"><div style="flex:1"><b>Ses</b><small>Alarm ve uyarı sesleri</small><input type="range" class="vol" id="sVol" min="0" max="100" step="5" aria-label="Ses seviyesi"></div><label class="sw"><input type="checkbox" id="sSes" aria-label="Ses"><i></i></label></div>
 <div class="row2"><div><b>Bildirimler</b><small>Devriye uyarıları</small></div><label class="sw"><input type="checkbox" id="sBild" aria-label="Bildirimler"><i></i></label></div>
 <div class="row2"><div><b>Karanlık mod</b><small>Kapalıyken beyaz tema</small></div><label class="sw"><input type="checkbox" id="sDark" aria-label="Karanlık mod"><i></i></label></div>
+<div class="row2"><div><b>Uygulamayı güncelle</b><small id="sUpdMsg">En son sürümü hemen yükler</small></div><button class="upd" id="sUpd">Güncelle</button></div>
 </div>
 <div id="pp-yon" hidden>
 <p class="pmsg" style="margin-top:0">Bu bölümü sadece yönetici görür.</p>
@@ -860,6 +862,7 @@ $('sSes').addEventListener('change',()=>{prof.ses=$('sSes').checked;$('sVol').di
 $('sVol').addEventListener('change',()=>{prof.vol=+$('sVol').value;profSave();if(prof.ses){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();beep()}catch(e){}}});
 $('sBild').addEventListener('change',()=>{prof.bild=$('sBild').checked;profSave()});
 $('sDark').addEventListener('change',()=>{prof.dark=$('sDark').checked;applyTheme();profSave()});
+$('sUpd').addEventListener('click',()=>{$('sUpd').disabled=true;$('sUpdMsg').textContent='Güncelleniyor…';setTimeout(()=>{if(window.EKA)location.replace(location.pathname+'?v='+Date.now());else location.reload()},300)});
 let fType='Öneri';
 $('fOneri').addEventListener('click',()=>{fType='Öneri';$('fOneri').setAttribute('aria-pressed',true);$('fSikayet').setAttribute('aria-pressed',false)});
 $('fSikayet').addEventListener('click',()=>{fType='Şikayet';$('fSikayet').setAttribute('aria-pressed',true);$('fOneri').setAttribute('aria-pressed',false)});
