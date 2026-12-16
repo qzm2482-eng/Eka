@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="c8f7b2615e",shown=0;
+(function(){var B="6710f78c81",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -267,7 +267,6 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <label id="w-yemek"><span id="l-yemek">Aylık yemek (TL)</span><input id="f-yemek" type="number" inputmode="decimal" placeholder="örn. 4250"></label>
 <p class="grp">Çalışma düzeni</p>
 <p class="hint full" id="durInfo"></p>
-<label class="chk"><input type="checkbox" id="f-gece"> Gece 7,5 saati aşan kısım fazla mesai sayılsın</label>
 <label class="chk"><input type="checkbox" id="f-ay225"> Aylık 225 saat üstünü fazla mesai say</label>
 <label>Fazla mesai<select id="f-kat"><option value="1.5">1,5 kat (%50 zamlı)</option><option value="1.25">1,25 kat</option><option value="2">2 kat</option><option value="1">Zamsız</option></select></label>
 <label>Ek mesai (saat)<input id="f-ek" type="number" inputmode="decimal" step="0.5" placeholder="0"></label>
@@ -751,7 +750,7 @@ const calc=()=>{
  $('l-yemek').textContent={kart:'Aylık kart tutarı (TL)',kartG:'Günlük kart tutarı (TL)',ek:'Aylık yemek (TL)',icinde:'Maaştaki yemek payı (TL)'}[pay.yemekT]||'';
  const M=1.5;
  $('durInfo').textContent='Vardiya saatleri: '+['G','N'].filter(k=>plan.hrs[k]&&(plan.wk||plan.cy).includes(k)).map(k=>NM[k]+' '+fmtH(dur(k))+' saat').join(', ')+'. Değiştirmek için: Takvim › Vardiya düzenim.';
- const day=s=>{const x=sh(s);if(x.k==='T'||x.k==='X')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,pay.gece&&x.k==='N'?W-7.5:0,0);return{w:W,f,k:x.k,h:H}};
+ const day=s=>{const x=sh(s);if(x.k==='T'||x.k==='X')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,0,0);return{w:W,f,k:x.k,h:H}};
  const first=ds(vy,vm,1),len=new Date(Date.UTC(vy,vm+1,0)).getUTCDate(),last=ds(vy,vm,len);
  let g=0,n=0,fm=0,TH=0,TW=0;
  for(let d=1;d<=len;d++){const x=day(ds(vy,vm,d));if(x.k==='G')g++;if(x.k==='N')n++;TH+=x.h;TW+=x.w}
