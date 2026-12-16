@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="acb40c77c6",shown=0;
+(function(){var B="d8dd7017fb",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -251,6 +251,20 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .tot small{color:var(--mut);font-weight:700}
 .tot strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(34px,10vw,46px);color:var(--acc);line-height:1.1}
 .tot p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.res div b small{color:var(--mut);font-weight:600;font-size:12px}
+.kesD{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.kesD summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-weight:800;font-size:15px}
+.kesD summary::-webkit-details-marker{display:none}
+.kesD summary::after{content:'▾';color:var(--mut);transition:transform .2s}
+.kesD[open] summary::after{transform:rotate(180deg)}
+.kesR{padding-bottom:12px}
+.kesR div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.kesR div span{color:var(--mut)}.kesR div b{text-align:right;white-space:nowrap}
+.kesR .kes b{color:var(--rtx,#ff8a8d)}.kesR .ek b{color:#7be39a}
+.kesR .ara span,.kesR .ara b{color:var(--ink);font-weight:800}
+.kesR p{margin:10px 0 0;font-size:12px;color:var(--mut);line-height:1.45}
+:root[data-eka=light] .kesR .ek b{color:#1d8a45}:root[data-eka=light] .kesR .kes b{color:#c62828}
+
 .pnote{font-size:13px;color:var(--mut);margin:12px 2px 0}
 </style>
 <div class="pay">
@@ -275,8 +289,8 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <button class="calcBtn" id="calcBtn">Hesapla</button>
 <div class="res" id="res"></div>
 <div class="tot" id="tot"></div>
-<p class="hint full" id="vergiNot">Vergi: 2026 tarifesi ve asgari ücret istisnasıyla, Ocak'tan beri aynı maaşla çalıştığın varsayılarak tahmini hesaplanır.</p>
-<p class="pnote">Tahmini hesaptır. Fazla mesai: haftada 45, günde 11 saati aşan çalışma.</p>
+<details class="kesD" id="kesD" hidden><summary>Ekler ve kesintiler</summary><div class="kesR" id="kesR"></div></details>
+<p class="pnote">Tahmini hesaptır. Kesin tutar için bordronu kontrol et.</p>
 </div>
 </div>
 <div id="lv-alarm" hidden>
@@ -760,44 +774,67 @@ const ASG_B=33030,ASG_M=28075.5;
 const dilim=c=>{for(const[hi,r]of TRF)if(c<hi)return r;return .4};
 const brutNet=(G,mo)=>{const mat=G*.85,prev=mat*(mo-1);const ex=gvT(ASG_M*mo)-gvT(ASG_M*(mo-1));const gv=Math.max(0,gvT(prev+mat)-gvT(prev)-ex);const dv=Math.max(0,G-ASG_B)*.00759;return{sgk:G*.15,gv,dv,net:G-G*.15-gv-dv,dl:dilim(prev+mat)}};
 const netBrut=N=>{let lo=N,hi=N*2;for(let i=0;i<60;i++){const md=(lo+hi)/2;if(brutNet(md,1).net<N)lo=md;else hi=md}return(lo+hi)/2};
+/* Yasal ara dinlenme (İş K. m.68): 4 saate kadar 15 dk, 7,5 saate kadar 30 dk, üstü 1 saat; 11 saati aşan nöbetlerde 1,5 saat */
+/* Pazartesi–Cuma gibi haftalık düzenlerde tam gün resmî tatil izin sayılır (takvimden elle değiştirilmediyse) */
+const shE=s=>{const x=sh(s);if(plan.wk&&!plan.s[s]&&(x.k==='G'||x.k==='N')){const h=hol(s);if(h&&!h.h)return{...x,k:'T'}}return x};
+const molaH=H=>H>11?1.5:H>7.5?1:H>4?.5:H>0?.25:0;
 const calc=()=>{
  $('payMon').textContent=AY[vm]+yr(vy);
  $('w-yol').hidden=pay.yolT==='yok';$('w-yemek').hidden=pay.yemekT==='yok';
  $('l-yol').textContent={ek:'Aylık yol (TL)',gunluk:'Günlük yol (TL)',icinde:'Maaştaki yol payı (TL)'}[pay.yolT]||'';
  $('l-yemek').textContent={kart:'Aylık kart tutarı (TL)',kartG:'Günlük kart tutarı (TL)',ek:'Aylık yemek (TL)',icinde:'Maaştaki yemek payı (TL)'}[pay.yemekT]||'';
- const M=1.5;
  $('durInfo').textContent='Vardiya saatleri: '+['G','N'].filter(k=>plan.hrs[k]&&(plan.wk||plan.cy).includes(k)).map(k=>NM[k]+' '+fmtH(dur(k))+' saat').join(', ')+'. Değiştirmek için: Takvim › Vardiya düzenim.';
- const day=s=>{const x=sh(s);if(x.k==='T'||x.k==='X')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-M);const f=Math.max(W-11,0,0);return{w:W,f,k:x.k,h:H}};
+ const day=s=>{const x=shE(s);if(x.k!=='G'&&x.k!=='N')return{w:0,f:0,k:'T',h:0};const H=dur(x.k),W=Math.max(0,H-molaH(H));return{w:W,f:Math.max(W-11,0),k:x.k,h:H}};
  const first=ds(vy,vm,1),len=new Date(Date.UTC(vy,vm+1,0)).getUTCDate(),last=ds(vy,vm,len);
- let g=0,n=0,fm=0,TH=0,TW=0;
- for(let d=1;d<=len;d++){const x=day(ds(vy,vm,d));if(x.k==='G')g++;if(x.k==='N')n++;TH+=x.h;TW+=x.w}
- let ws=add(first,-((new Date(Date.UTC(vy,vm,1)).getUTCDay()+6)%7));
- while(ws<=last){let tot=0,dfm=0,inW=0;
-  for(let i=0;i<7;i++){const s=add(ws,i),x=day(s);tot+=x.w;dfm+=x.f;if(s>=first&&s<=last)inW+=x.w}
-  const wf=dfm+Math.max(0,tot-dfm-45);if(tot>0)fm+=wf*inW/tot;ws=add(ws,7)}
- if(pay.fmYon==='195'||pay.fmYon==='225')fm=Math.max(0,TW-num(pay.fmYon));
- fm+=num(pay.ek);
- const days=g+n,maas=num(pay.maas),hr=maas/225,fmPay=fm*hr*num(pay.kat);
+ let g=0,n=0,fm=0,TH=0,TW=0,D11=0;
+ for(let d=1;d<=len;d++){const x=day(ds(vy,vm,d));if(x.k==='G')g++;if(x.k==='N')n++;TH+=x.h;TW+=x.w;D11+=x.f}
+ const yon=pay.fmYon==='195'||pay.fmYon==='225'?pay.fmYon:'hafta';
+ if(yon==='hafta'){let ws=add(first,-((new Date(Date.UTC(vy,vm,1)).getUTCDay()+6)%7));
+  while(ws<=last){let tot=0,dfm=0,inW=0;
+   for(let i=0;i<7;i++){const s=add(ws,i),x=day(s);tot+=x.w;dfm+=x.f;if(s>=first&&s<=last)inW+=x.w}
+   const wf=dfm+Math.max(0,tot-dfm-45);if(tot>0)fm+=wf*inW/tot;ws=add(ws,7)}}
+ else fm=D11+Math.max(0,TW-D11-num(yon));
+ const ekS=num(pay.ek);fm+=ekS;
+ /* Resmî tatilde çalışılan günler (İş K. m.47): çalışılan her tatil günü için 1 günlük ek ücret; arife (13:00 sonrası) yarım gün */
+ let tat=0;const tatL=[];
+ for(let d=1;d<=len;d++){const H=ds(vy,vm,d),h=hol(H);if(!h)continue;
+  const hs=dn(H)*1440+(h.h?780:0),he=dn(H)*1440+1440;let w=false;
+  for(const s of [add(H,-1),H]){const x=shE(s);if(plan.wk&&!plan.s[s])continue;if(x.k!=='G'&&x.k!=='N')continue;const hr0=plan.hrs[x.k];if(!hr0)continue;const st=dn(s)*1440+mins(hr0.s),en=st+dur(x.k)*60;if(st<he&&en>hs){w=true;break}}
+  if(w){tat+=h.h?.5:1;tatL.push(pr(H)[2]+' '+AY[vm].slice(0,3)+(h.h?' (yarım)':''))}}
+ const days=g+n,maas=num(pay.maas);
  const yv=num(pay.yol),mv=num(pay.yemek);
  const yol=pay.yolT==='ek'?yv:pay.yolT==='gunluk'?yv*days:0;
  const yem=pay.yemekT==='ek'?mv:0,kart=pay.yemekT==='kart'?mv:pay.yemekT==='kartG'?mv*days:0;
- const m=v=>maas?tl(v):'—';
- let vRows=[],bankBase=maas+fmPay;
- if(maas){const mo=vm+1,isN=pay.tur==='net';const G0=isN?netBrut(maas):maas,G=G0+fm*(G0/225)*num(pay.kat);
-  const r=brutNet(G,mo);let yil=0;for(let k=1;k<=12;k++){const q=brutNet(G,k);yil+=q.gv+q.dv}
-  const pc='%'+Math.round(r.dl*100);
-  if(isN){const kes=Math.max(0,maas+fmPay-r.net);bankBase=maas+fmPay-kes;
-   vRows=[['Vergi dilimi',pc],['Vergi kesintisi (bu ay)',kes>0.5?'− '+tl(kes):'Yok','vk'],['Yıllık vergi (tahmini)',tl(yil)]]}
-  else{bankBase=r.net;
-   vRows=[['SGK + işsizlik (%15)','− '+tl(r.sgk)],['Vergi dilimi',pc],['Vergi kesintisi (bu ay)',(r.gv+r.dv)>0.5?'− '+tl(r.gv+r.dv):'Yok','vk'],['Yıllık vergi (tahmini)',tl(yil)]]}}
- const rows=[['Çalışılan gün',`${days} gün (${g} gündüz, ${n} gece)`],['Fiili çalışma',sa(TW)+(M?` (mola ${sa(TH-TW)} düşüldü)`:'')],['Fazla mesai'+(pay.fmYon==='195'||pay.fmYon==='225'?' (aylık '+pay.fmYon+' saat üstü)':' (haftalık 45 saat üstü)'),sa(fm),'fm'],['Saatlik ücret (maaş ÷ 225)',maas?hr.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL':'—'],
-  ['Maaş ('+(pay.tur==='net'?'net':'brüt')+')',m(maas)],['Fazla mesai ücreti',m(fmPay),'fm'],
-  ...(maas?vRows:[]),
-  ['Yol parası',pay.yolT==='yok'?'Yok':pay.yolT==='icinde'?'Maaşın içinde'+(yv?' ('+tl(yv)+')':''):'+ '+tl(yol)],
-  ['Yemek',pay.yemekT==='yok'?'Yok':pay.yemekT==='icinde'?'Maaşın içinde'+(mv?' ('+tl(mv)+')':''):pay.yemekT==='ek'?'+ '+tl(yem):'Kart: '+tl(kart)]];
+ const yonT=yon==='hafta'?'haftalık 45 saat üstü':'aylık '+yon+' saat üstü';
+ const rows=[['Çalışılan gün',`${days} gün (${g} gündüz, ${n} gece)`],['Fiili çalışma',sa(TW)+(TH>TW?` (mola ${sa(TH-TW)} düşüldü)`:'')],['Fazla mesai',sa(fm)+' <small>('+yonT+')</small>','fm']];
+ if(tat)rows.push(['Resmî tatilde çalışma',String(tat).replace('.',',')+' gün <small>('+tatL.join(', ')+')</small>','fm']);
  $('res').innerHTML=rows.map(r=>`<div${r[2]?' class="'+r[2]+'"':''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- const bank=bankBase+yol+yem;
- $('tot').innerHTML=maas?`<small>${AY[vm]} ayı · bankaya yatacak (tahmini)</small><strong>${tl(bank)}</strong>${kart?`<div class="row"><span>Yemek kartına</span><b>${tl(kart)}</b></div><div class="row"><span>Toplam (kart dahil)</span><b>${tl(bank+kart)}</b></div>`:''}`:`<small>Toplamı görmek için yukarıya aylık maaşını yaz.</small>`};
+ const kd=$('kesD');
+ if(!maas){$('tot').innerHTML=`<small>Toplamı görmek için yukarıya aylık maaşını yaz.</small>`;kd.hidden=true;return}
+ const mo=vm+1,isN=pay.tur==='net';
+ const G0=isN?netBrut(maas):maas,hr=G0/225,kat=num(pay.kat)||1.5;
+ const fmG=fm*hr*kat,tatG=tat*G0/30,GT=G0+fmG+tatG;
+ const r=brutNet(GT,mo);let yil=0;for(let k=1;k<=12;k++){const q=brutNet(GT,k);yil+=q.gv+q.dv}
+ const bank=r.net+yol+yem;
+ $('tot').innerHTML=`<small>${AY[vm]} ayı · eline geçecek (net)</small><strong>${tl(bank)}</strong>${kart?`<div class="row"><span>Yemek kartına</span><b>${tl(kart)}</b></div><div class="row"><span>Toplam (kart dahil)</span><b>${tl(bank+kart)}</b></div>`:''}`;
+ const f2=v=>v.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
+ const K=[['Brüt maaş'+(isN?' (netinin karşılığı)':''),tl(G0)]];
+ if(fmG>0.5)K.push(['+ Fazla mesai ('+fmtH(fm)+' saat × '+String(kat).replace('.',',')+' kat)',tl(fmG),'ek']);
+ if(tatG>0.5)K.push(['+ Resmî tatil ücreti ('+String(tat).replace('.',',')+' gün)',tl(tatG),'ek']);
+ K.push(['Toplam brüt',tl(GT),'ara']);
+ K.push(['− SGK + işsizlik (%15)',tl(r.sgk),'kes']);
+ K.push(['− Gelir vergisi (dilim %'+Math.round(r.dl*100)+')',r.gv>0.5?tl(r.gv):'0 TL','kes']);
+ K.push(['− Damga vergisi',r.dv>0.5?tl(r.dv):'0 TL','kes']);
+ K.push(['Net maaş',tl(r.net),'ara']);
+ if(yol)K.push(['+ Yol',tl(yol),'ek']);else if(pay.yolT==='icinde')K.push(['Yol','Maaşın içinde']);
+ if(yem)K.push(['+ Yemek',tl(yem),'ek']);else if(pay.yemekT==='icinde')K.push(['Yemek','Maaşın içinde']);
+ K.push(['Bankaya yatacak',tl(bank),'ara']);
+ if(kart)K.push(['Yemek kartı (ayrı)',tl(kart)]);
+ K.push(['Saatlik brüt ücret (brüt ÷ 225)',f2(hr)]);
+ K.push(['Yıllık vergi (tahmini)',tl(yil)]);
+ $('kesR').innerHTML=K.map(x=>`<div${x[2]?' class="'+x[2]+'"':''}><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')+
+  `<p>Hesap brüt üzerinden yapılır. Vergi 2026 tarifesi ve asgari ücret istisnasıyla, yıl başından beri aynı kazançla çalıştığın varsayılarak tahminidir. Resmî tatilde çalışılan her gün için bir günlük ek ücret (arifede yarım gün) eklenir.</p>`;
+ kd.hidden=false};
 let pref=null,pt=null;
 $('calcBtn').addEventListener('click',()=>{calc();const t=$('tot');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');t.scrollIntoView({behavior:'smooth',block:'center'})});
 const savePay=()=>{try{localStorage.setItem('eka-maas',JSON.stringify(pay))}catch(e){}clearTimeout(pt);if(pref)pt=setTimeout(()=>{pref.set({...pay,t:Date.now()}).catch(()=>{})},700)};
