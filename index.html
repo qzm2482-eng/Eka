@@ -258,6 +258,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <label>Günlük mola (saat)<select id="f-mola"><option value="0">0</option><option value="0.5">0,5</option><option value="1">1</option><option value="1.5">1,5</option><option value="2">2</option></select></label>
 <label class="chk"><input type="checkbox" id="f-molaCalis"> Molada da çalışıyorum, mola düşülmesin</label>
 <label class="chk"><input type="checkbox" id="f-gece"> Gece 7,5 saati aşan kısım fazla mesai sayılsın</label>
+<label class="chk"><input type="checkbox" id="f-ay225"> Aylık 225 saat üstünü fazla mesai say</label>
 <label>Fazla mesai<select id="f-kat"><option value="1.5">1,5 kat (%50 zamlı)</option><option value="1.25">1,25 kat</option><option value="2">2 kat</option><option value="1">Zamsız</option></select></label>
 <label>Ek mesai (saat)<input id="f-ek" type="number" inputmode="decimal" step="0.5" placeholder="0"></label>
 </div>
@@ -722,7 +723,7 @@ aRender();
  $('hlist').innerHTML=hl.length?'<h4>Bu ayın resmi tatilleri</h4><ul>'+hl.join('')+'</ul>':'';
  calc()};
 /* ---- Maaş ---- */
-const DEF={maas:'',tur:'net',mola:1.5,molaCalis:false,gece:false,kat:1.5,ek:'',yolT:'ek',yol:'',yemekT:'kart',yemek:''};
+const DEF={maas:'',tur:'net',mola:1.5,molaCalis:false,gece:false,ay225:false,kat:1.5,ek:'',yolT:'ek',yol:'',yemekT:'kart',yemek:''};
 let pay={...DEF};
 const mig=c=>{const o={...DEF,...c};if(c.yolMod&&!c.yolT)o.yolT={dahil:'icinde',gunluk:'gunluk',yok:'yok'}[c.yolMod]||'ek';if(c.yemekMod&&!c.yemekT)o.yemekT={kart:'kartG',dahil:'icinde',nakit:'ek',yok:'yok'}[c.yemekMod]||'kart';delete o.yolMod;delete o.yemekMod;return o};
 try{const c=JSON.parse(localStorage.getItem('eka-maas')||'null');if(c)pay=mig(c)}catch(e){}
@@ -746,13 +747,14 @@ const calc=()=>{
  while(ws<=last){let tot=0,dfm=0,inW=0;
   for(let i=0;i<7;i++){const s=add(ws,i),x=day(s);tot+=x.w;dfm+=x.f;if(s>=first&&s<=last)inW+=x.w}
   const wf=dfm+Math.max(0,tot-dfm-45);if(tot>0)fm+=wf*inW/tot;ws=add(ws,7)}
+ if(pay.ay225)fm=Math.max(0,TW-225);
  fm+=num(pay.ek);
  const days=g+n,maas=num(pay.maas),hr=maas/225,fmPay=fm*hr*num(pay.kat);
  const yv=num(pay.yol),mv=num(pay.yemek);
  const yol=pay.yolT==='ek'?yv:pay.yolT==='gunluk'?yv*days:0;
  const yem=pay.yemekT==='ek'?mv:0,kart=pay.yemekT==='kart'?mv:pay.yemekT==='kartG'?mv*days:0;
  const m=v=>maas?tl(v):'—';
- const rows=[['Çalışılan gün',`${days} gün (${g} gündüz, ${n} gece)`],['Fiili çalışma',sa(TW)+(M?` (mola ${sa(TH-TW)} düşüldü)`:'')],['Fazla mesai',sa(fm),'fm'],['Saatlik ücret (maaş ÷ 225)',maas?hr.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL':'—'],
+ const rows=[['Çalışılan gün',`${days} gün (${g} gündüz, ${n} gece)`],['Fiili çalışma',sa(TW)+(M?` (mola ${sa(TH-TW)} düşüldü)`:'')],['Fazla mesai'+(pay.ay225?' (aylık 225 saat üstü)':''),sa(fm),'fm'],['Saatlik ücret (maaş ÷ 225)',maas?hr.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL':'—'],
   ['Maaş ('+(pay.tur==='net'?'net':'brüt')+')',m(maas)],['Fazla mesai ücreti',m(fmPay),'fm'],
   ['Yol parası',pay.yolT==='yok'?'Yok':pay.yolT==='icinde'?'Maaşın içinde'+(yv?' ('+tl(yv)+')':''):'+ '+tl(yol)],
   ['Yemek',pay.yemekT==='yok'?'Yok':pay.yemekT==='icinde'?'Maaşın içinde'+(mv?' ('+tl(mv)+')':''):pay.yemekT==='ek'?'+ '+tl(yem):'Kart: '+tl(kart)]];
