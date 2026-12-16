@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="6710f78c81",shown=0;
+(function(){var B="f223cad97c",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -246,6 +246,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .res div span{color:var(--mut)}
 .res div b{text-align:right}
 .res .fm b{color:var(--acc)}
+.res .vk b{color:var(--rtx,#ff8a8d)}
 .tot{margin-top:14px;background:var(--ab);border-radius:16px;padding:14px 16px}
 .tot small{color:var(--mut);font-weight:700}
 .tot strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(34px,10vw,46px);color:var(--acc);line-height:1.1}
@@ -274,6 +275,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <button class="calcBtn" id="calcBtn">Hesapla</button>
 <div class="res" id="res"></div>
 <div class="tot" id="tot"></div>
+<p class="hint full" id="vergiNot">Vergi: 2026 tarifesi ve asgari ücret istisnasıyla, Ocak'tan beri aynı maaşla çalıştığın varsayılarak tahmini hesaplanır.</p>
 <p class="pnote">Tahmini hesaptır. Fazla mesai: haftada 45, günde 11 saati aşan çalışma.</p>
 </div>
 </div>
@@ -743,6 +745,13 @@ const fill=()=>{for(const k of F){const el=$('f-'+k);if(!el||el===document.activ
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
 const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const sa=n=>(Math.round(n*10)/10).toLocaleString('tr-TR')+' saat';
+/* 2026 ücretli gelir vergisi tarifesi + asgari ücret istisnası */
+const TRF=[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[Infinity,.40]];
+const gvT=x=>{let t=0,lo=0;for(const[hi,r]of TRF){if(x<=lo)break;t+=(Math.min(x,hi)-lo)*r;lo=hi}return t};
+const ASG_B=33030,ASG_M=28075.5;
+const dilim=c=>{for(const[hi,r]of TRF)if(c<hi)return r;return .4};
+const brutNet=(G,mo)=>{const mat=G*.85,prev=mat*(mo-1);const ex=gvT(ASG_M*mo)-gvT(ASG_M*(mo-1));const gv=Math.max(0,gvT(prev+mat)-gvT(prev)-ex);const dv=Math.max(0,G-ASG_B)*.00759;return{sgk:G*.15,gv,dv,net:G-G*.15-gv-dv,dl:dilim(prev+mat)}};
+const netBrut=N=>{let lo=N,hi=N*2;for(let i=0;i<60;i++){const md=(lo+hi)/2;if(brutNet(md,1).net<N)lo=md;else hi=md}return(lo+hi)/2};
 const calc=()=>{
  $('payMon').textContent=AY[vm]+yr(vy);
  $('w-yol').hidden=pay.yolT==='yok';$('w-yemek').hidden=pay.yemekT==='yok';
@@ -765,12 +774,21 @@ const calc=()=>{
  const yol=pay.yolT==='ek'?yv:pay.yolT==='gunluk'?yv*days:0;
  const yem=pay.yemekT==='ek'?mv:0,kart=pay.yemekT==='kart'?mv:pay.yemekT==='kartG'?mv*days:0;
  const m=v=>maas?tl(v):'—';
+ let vRows=[],bankBase=maas+fmPay;
+ if(maas){const mo=vm+1,isN=pay.tur==='net';const G0=isN?netBrut(maas):maas,G=G0+fm*(G0/225)*num(pay.kat);
+  const r=brutNet(G,mo);let yil=0;for(let k=1;k<=12;k++){const q=brutNet(G,k);yil+=q.gv+q.dv}
+  const pc='%'+Math.round(r.dl*100);
+  if(isN){const kes=Math.max(0,maas+fmPay-r.net);bankBase=maas+fmPay-kes;
+   vRows=[['Vergi dilimi',pc],['Vergi kesintisi (bu ay)',kes>0.5?'− '+tl(kes):'Yok','vk'],['Yıllık vergi (tahmini)',tl(yil)]]}
+  else{bankBase=r.net;
+   vRows=[['SGK + işsizlik (%15)','− '+tl(r.sgk)],['Vergi dilimi',pc],['Vergi kesintisi (bu ay)',(r.gv+r.dv)>0.5?'− '+tl(r.gv+r.dv):'Yok','vk'],['Yıllık vergi (tahmini)',tl(yil)]]}}
  const rows=[['Çalışılan gün',`${days} gün (${g} gündüz, ${n} gece)`],['Fiili çalışma',sa(TW)+(M?` (mola ${sa(TH-TW)} düşüldü)`:'')],['Fazla mesai'+(pay.ay225?' (aylık 225 saat üstü)':''),sa(fm),'fm'],['Saatlik ücret (maaş ÷ 225)',maas?hr.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL':'—'],
   ['Maaş ('+(pay.tur==='net'?'net':'brüt')+')',m(maas)],['Fazla mesai ücreti',m(fmPay),'fm'],
+  ...(maas?vRows:[]),
   ['Yol parası',pay.yolT==='yok'?'Yok':pay.yolT==='icinde'?'Maaşın içinde'+(yv?' ('+tl(yv)+')':''):'+ '+tl(yol)],
   ['Yemek',pay.yemekT==='yok'?'Yok':pay.yemekT==='icinde'?'Maaşın içinde'+(mv?' ('+tl(mv)+')':''):pay.yemekT==='ek'?'+ '+tl(yem):'Kart: '+tl(kart)]];
  $('res').innerHTML=rows.map(r=>`<div${r[2]?' class="'+r[2]+'"':''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- const bank=maas+fmPay+yol+yem;
+ const bank=bankBase+yol+yem;
  $('tot').innerHTML=maas?`<small>${AY[vm]} ayı · bankaya yatacak (tahmini)</small><strong>${tl(bank)}</strong>${kart?`<div class="row"><span>Yemek kartına</span><b>${tl(kart)}</b></div><div class="row"><span>Toplam (kart dahil)</span><b>${tl(bank+kart)}</b></div>`:''}`:`<small>Toplamı görmek için yukarıya aylık maaşını yaz.</small>`};
 let pref=null,pt=null;
 $('calcBtn').addEventListener('click',()=>{calc();const t=$('tot');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');t.scrollIntoView({behavior:'smooth',block:'center'})});
