@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="c8f7b2615e";function chk(){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.replace(location.pathname+"?v="+v.b)}).catch(function(){})}catch(e){}}
-chk();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});window.addEventListener("pageshow",function(e){if(e.persisted)chk()});})();
+(function(){var B="c8f7b2615e",shown=0;
+function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
+function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
+w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
+(document.body||document.documentElement).appendChild(w);document.getElementById("ekaUpdOk").onclick=function(){this.textContent="Yükleniyor…";go(b)};document.getElementById("ekaUpdNo").onclick=function(){w.remove()}}
+function chk(open){try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(!v||!v.b||v.b===B)return;
+if(v.ask){if(document.body)ask(v.b);else document.addEventListener("DOMContentLoaded",function(){ask(v.b)});return}
+if(!open)return;var k="eka-upd-"+v.b;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}go(v.b)}).catch(function(){})}catch(e){}}
+chk(1);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk(1)});window.addEventListener("pageshow",function(e){if(e.persisted)chk(1)});setInterval(function(){if(document.visibilityState==="visible")chk(0)},120000);})();
 </script>
 
 <link rel="manifest" href="manifest.json">
