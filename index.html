@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="9d0bf230c5",shown=0;
+(function(){var B="31f44a323b",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -358,7 +358,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .adm::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#ff7a3d,#ffd54a,#ff7a3d 50%,#ffd54a,#ff7a3d);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:admR 2.4s linear infinite;pointer-events:none}
 .adm::after{content:'';position:absolute;left:50%;top:-13px;width:18px;height:13px;margin-left:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 15 L1 4 L7 9 L12 1 L17 9 L23 4 L22 15 Z' fill='%23ffd54a' stroke='%23b8860b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:admP 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes admR{to{transform:rotate(360deg)}}@keyframes admP{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(-1px)}}
-@media (prefers-reduced-motion:reduce){.adm::before,.adm::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.adm::before,.adm::after,.rk.admRow,.rk.admRow::before{animation:none}}
 .msg .av2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;color:#fff;flex:none;font-size:15px}
 .bub{background:var(--c2);border-radius:14px;padding:7px 11px}
 .msg.me .bub{background:var(--ab);border:1px solid #ff7a3d55}
@@ -476,6 +476,13 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 .myrank .rk{border-bottom:0;margin:0;background:transparent}
 .pname{display:block;font-family:Oswald,sans-serif;font-size:24px;letter-spacing:.02em}
 .rk:last-child{border-bottom:0}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.rk.admRow{position:relative;margin:4px 6px;border-radius:12px;border:2px solid transparent;background:linear-gradient(90deg,#ff7a3d26,transparent 70%);animation:admG 2s ease-in-out infinite}
+.rk.admRow::before{content:'';position:absolute;inset:-2px;border-radius:12px;padding:2px;background:conic-gradient(from var(--ang),#ff7a3d,#ffd54a,#fff3c4,#ffd54a,#ff7a3d,#ff7a3d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:admA 3s linear infinite;pointer-events:none}
+.rk.admRow .no{background:#ffd54a;color:#1a1a1a;border-radius:50%;display:grid;place-items:center;width:26px;height:26px}
+@keyframes admA{to{--ang:360deg}}
+@keyframes admG{0%,100%{box-shadow:0 0 6px #ff7a3d55}50%{box-shadow:0 0 16px #ffd54a99}}
+.myrank .rk.admRow{margin:0}
 .rk.me{background:var(--ab)}
 .rk .no{font-family:Oswald,sans-serif;font-size:15px;width:26px;flex:none;text-align:center;color:var(--mut)}
 .rk .av3{width:28px;height:28px;font-size:13px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none}
@@ -998,7 +1005,7 @@ const isOn=p=>p&&Date.now()-(p.on||0)<390000;
 const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
- const row=(x,i)=>{const t=lvU(x.id,x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}"><span class="no">${i+1}</span><span class="av3 ${ADMS.has(x.id)?'adm':'fr'+t}" style="${avSt(x.id,x.ad,t)}">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
+ const row=(x,i)=>{const t=lvU(x.id,x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}${ADMS.has(x.id)?' admRow':''}"><span class="no">${i+1}</span><span class="av3 ${ADMS.has(x.id)?'adm':'fr'+t}" style="${avSt(x.id,x.ad,t)}">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
  let html=show.map(row).join('');
  const mr=$('myRank');if(mr){if(myI>=0){mr.hidden=false;mr.innerHTML=`<small>Senin sıran · ${L.length} kişi içinde</small>`+row(L[myI],myI)}else mr.hidden=true}
  if($('rank'))$('rank').innerHTML=html||'<p class="pmsg" style="padding:10px 12px;margin:0">Henüz kimse yok.</p>'};
