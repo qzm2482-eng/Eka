@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="d8dd7017fb",shown=0;
+(function(){var B="9d0bf230c5",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -354,6 +354,11 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .msg.me{align-self:flex-end;flex-direction:row-reverse}
 .msg .av2,.rk .av3{border:3px solid transparent}
 .fr7,.fr8,.fr9,.fr10,.fr11{box-shadow:0 0 10px var(--frc)}
+.adm{position:relative;isolation:isolate;overflow:visible!important}
+.adm::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#ff7a3d,#ffd54a,#ff7a3d 50%,#ffd54a,#ff7a3d);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:admR 2.4s linear infinite;pointer-events:none}
+.adm::after{content:'';position:absolute;left:50%;top:-13px;width:18px;height:13px;margin-left:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 18'%3E%3Cpath d='M2 15 L1 4 L7 9 L12 1 L17 9 L23 4 L22 15 Z' fill='%23ffd54a' stroke='%23b8860b' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:admP 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes admR{to{transform:rotate(360deg)}}@keyframes admP{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.adm::before,.adm::after{animation:none}}
 .msg .av2{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Oswald,sans-serif;font-weight:700;color:#fff;flex:none;font-size:15px}
 .bub{background:var(--c2);border-radius:14px;padding:7px 11px}
 .msg.me .bub{background:var(--ab);border:1px solid #ff7a3d55}
@@ -695,6 +700,7 @@ const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos',
 const GN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
 const GUN=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const H12={G:{s:'08:00',e:'20:00'},N:{s:'20:00',e:'08:00'}};
+const ADMS=new Set(['hp7PSdzYE2bJFRv0wO4y4J0iCTV2']);
 const PRE=[
  {id:'222',n:'2 Gündüz · 2 Gece · 2 İzin',cy:'GGNNTT',hrs:H12},
  {id:'333',n:'3 Gündüz · 3 Gece · 3 İzin',cy:'GGGNNNTTT',hrs:H12},
@@ -918,7 +924,7 @@ const pRender=()=>{
  $('pAv').textContent=(prof.ad||'?').trim().charAt(0).toLocaleUpperCase('tr-TR')||'?';
  $('pJoin').textContent=prof.katilis?'Katılış: '+shortDate(prof.katilis):'';
  $('pKat').textContent=shortDate(prof.katilis);
- const g=prof.xp||0;let i=0;for(let k=0;k<LV.length;k++)if(g>=LV[k][1])i=k;
+ const g=prof.xp||0;let i=0;for(let k=0;k<LV.length;k++)if(g>=LV[k][1])i=k;if(ADMS.has(me))i=LV.length-1;
  try{rRender()}catch(e){}
  const nx=LV[i+1],pc=nx?Math.min(100,(g-LV[i][1])/(nx[1]-LV[i][1])*100):100;
  $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];$('pLvl').innerHTML=`<small>Seviyen</small><h3>${LV[i][0]}</h3>`;
@@ -992,13 +998,15 @@ const isOn=p=>p&&Date.now()-(p.on||0)<390000;
 const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
- const row=(x,i)=>{const t=lvOf(x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}"><span class="no">${i+1}</span><span class="av3 fr${t}" style="--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(x.ad)} 55% 42%),hsl(${hue(x.ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
+ const row=(x,i)=>{const t=lvU(x.id,x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}"><span class="no">${i+1}</span><span class="av3 ${ADMS.has(x.id)?'adm':'fr'+t}" style="${avSt(x.id,x.ad,t)}">${esc(x.ad.charAt(0).toLocaleUpperCase('tr-TR'))}</span><span class="nm">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
  let html=show.map(row).join('');
  const mr=$('myRank');if(mr){if(myI>=0){mr.hidden=false;mr.innerHTML=`<small>Senin sıran · ${L.length} kişi içinde</small>`+row(L[myI],myI)}else mr.hidden=true}
  if($('rank'))$('rank').innerHTML=html||'<p class="pmsg" style="padding:10px 12px;margin:0">Henüz kimse yok.</p>'};
 $('cAdSave').addEventListener('click',()=>setName($('cAd').value,$('cAdMsg')));
 /* Sohbet */
 const lvOf=g=>{let i=0;for(let k=0;k<LV.length;k++)if((g||0)>=LV[k][1])i=k;return i};
+const lvU=(id,g)=>ADMS.has(id)?LV.length-1:lvOf(g);
+const avSt=(id,ad,t)=>ADMS.has(id)?`background:hsl(${hue(ad)} 55% 42%) padding-box;border:3px solid transparent`:`--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(ad)} 55% 42%),hsl(${hue(ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent`;
 const LVC=LV.map(x=>x[2]);
 const hue=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))%360;return x};
 let msgs=[],lastSend=0,lastTxt='',chatSub=null,profs={},lists={},myRx={};
@@ -1011,8 +1019,8 @@ const rxOf=id=>{const r=rx[id]||{like:[],ok:[],heart:[]},m=msgs.find(x=>x.id===i
 const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<60;
  for(const m of msgs){const P=profs[m.uid]||{};m.ad=P.ad||'Kullanıcı';m.g=P.g||0}
  const cut=Date.now()-3*864e5,list=msgs.filter(m=>m.t>cut);
- box.innerHTML=list.length?list.map(m=>{const mine=m.uid===me,i=lvOf(m.g),r=rxOf(m.id);const chips=['like','ok','heart'].filter(k=>r[k].length).map(k=>`<span class="${r[k].includes(me)?'mine':''}">${IC[k]}${r[k].length}</span>`).join('');
-  return `<div class="msg${mine?' me':''}" data-id="${esc(m.id)}"><div class="av2 fr${i}" style="--frc:${LV[i][3]};background:linear-gradient(hsl(${hue(m.ad)} 55% 42%),hsl(${hue(m.ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[i][2]},${LV[i][3]}) border-box;border:3px solid transparent">${esc((m.ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</div><div><div class="bub"><div class="mh"><b>${esc(m.ad)}</b><span class="rz" style="background:${LVC[i]}">${LV[i][0]}</span><span>${tfmt(m.t)}</span></div><p>${esc(m.m)}</p></div>${chips?`<div class="rx">${chips}</div>`:''}</div></div>`}).join(''):'<p class="empty">Henüz mesaj yok. İlk selamı sen ver.</p>';
+ box.innerHTML=list.length?list.map(m=>{const mine=m.uid===me,i=lvU(m.uid,m.g),r=rxOf(m.id);const chips=['like','ok','heart'].filter(k=>r[k].length).map(k=>`<span class="${r[k].includes(me)?'mine':''}">${IC[k]}${r[k].length}</span>`).join('');
+  return `<div class="msg${mine?' me':''}" data-id="${esc(m.id)}"><div class="av2 ${ADMS.has(m.uid)?'adm':'fr'+i}" style="${avSt(m.uid,m.ad,i)}">${esc((m.ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))}</div><div><div class="bub"><div class="mh"><b>${esc(m.ad)}</b><span class="rz" style="background:${LVC[i]}">${LV[i][0]}</span><span>${tfmt(m.t)}</span></div><p>${esc(m.m)}</p></div>${chips?`<div class="rx">${chips}</div>`:''}</div></div>`}).join(''):'<p class="empty">Henüz mesaj yok. İlk selamı sen ver.</p>';
  if(atEnd||!drawMsgs.done){box.scrollTop=box.scrollHeight;if(box.clientHeight>0)drawMsgs.done=1}};
 const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
@@ -1082,7 +1090,7 @@ const yStart=()=>{if(ySub||!db||!isAdmin)return;ySub=1;
 let yCz=[];
 const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;return d?d+' gün '+hh+' sa':hh?hh+' sa '+m+' dk':p2(m)+':'+p2(sec)};
 const usDraw=()=>{if(!isAdmin||!$('yUs'))return;const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
- $('yUs').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${isOn(x)?'Çevrimiçi':'Son: '+(x.on?tfmt(x.on):'—')}${x.id===me?' · sen':''}</small><p><b>${esc(x.ad)}</b> · ${LV[lvOf(x.g)][0]}</p>${x.id===me?'':`<div class="act"><button class="dz" data-free="${esc(x.id)}">Adı serbest bırak</button></div>`}</div>`).join(''):'<p class="pmsg">Kullanıcı yok.</p>'};
+ $('yUs').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${isOn(x)?'Çevrimiçi':'Son: '+(x.on?tfmt(x.on):'—')}${x.id===me?' · sen':''}</small><p><b>${esc(x.ad)}</b> · ${LV[lvU(x.id,x.g)][0]}</p>${x.id===me?'':`<div class="act"><button class="dz" data-free="${esc(x.id)}">Adı serbest bırak</button></div>`}</div>`).join(''):'<p class="pmsg">Kullanıcı yok.</p>'};
 $('pp-yon').addEventListener('click',async e=>{const f=e.target.closest('[data-free]');if(!f||!db||!isAdmin)return;if(f.dataset.arm!=='1'){f.dataset.arm='1';f.textContent='Emin misin?';setTimeout(()=>{f.dataset.arm='';f.textContent='Adı serbest bırak'},4000);return}
  try{await db.doc('profiller/'+f.dataset.free).delete();toast('Ad serbest bırakıldı')}catch(e){toast('İşlem yapılamadı')}});
 const czDraw=()=>{const now=Date.now(),L=yCz.filter(x=>x.ban||x.mute>now);if(!$('yCz'))return;
@@ -1181,7 +1189,7 @@ if(window.EKA&&EKA.use){
  EKA.use('db').then(async d=>{
   if(!d){clearTimeout(tm);$('sync').textContent='Bu cihazda tutuluyor.';prof=visit(prof);profSave();pRender();obShow();return}
   db=d;let u=null;try{u=await EKA.use('user')}catch(e){}try{auth=await EKA.use('auth')}catch(e){auth=null}
-  try{me=u?await u.id():null}catch(e){me=null}try{isAdmin=u?!!(await u.isOwner()):false}catch(e){isAdmin=false}adminUI();
+  try{me=u?await u.id():null}catch(e){me=null}try{isAdmin=u?!!(await u.isOwner()):false}catch(e){isAdmin=false}if(isAdmin&&me)ADMS.add(me);adminUI();
   if(!me){clearTimeout(tm);db=null;$('sync').textContent='Bu cihazda tutuluyor.';prof=visit(prof);profSave();pRender();obShow();return}
   prof.uid=me;const B='data/users/'+me+'/';
   if(isAdmin)for(const n of ['plan','maas','profil'])try{const s=await db.doc(B+n).get();if(!s.exists){const o=await db.doc('vardiya/'+n).get();if(o.exists)await db.doc(B+n).set({...o.data()})}}catch(e){}
