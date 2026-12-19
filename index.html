@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="450f3b96b5",shown=0;
+(function(){var B="a50e47720c",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -480,8 +480,8 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div id="gList">
 <div class="gl">
 <div class="gc"><div class="ic" style="background:#3b2a6b">🧩</div><div><h3>Blok yerleştirme</h3><p>Blokları yerleştir, satırları patlat</p></div><button data-g="blok">Oyna</button></div>
-<div class="gc"><div class="ic" style="background:#5a4410">💰</div><div><h3>Milyoner</h3><p>12 soru, jokerler, büyük ödül</p></div><button data-g="mil" disabled>Yakında</button></div>
-<div class="gc"><div class="ic" style="background:#163f5a">🏃</div><div><h3>Devriye koşusu</h3><p>Zıpla, engelleri aş, hırsızı yakala</p></div><button data-g="kos" disabled>Yakında</button></div>
+<div class="gc"><div class="ic" style="background:#5a4410">💰</div><div><h3>Milyoner</h3><p>12 soru, jokerler, büyük ödül</p></div><button data-g="mil">Oyna</button></div>
+<div class="gc"><div class="ic" style="background:#163f5a">🏃</div><div><h3>Devriye koşusu</h3><p>Zıpla, engelleri aş, hırsızı yakala</p></div><button data-g="kos">Oyna</button></div>
 </div>
 <div class="rek" id="gRek"></div>
 <p class="pnote">Oyunlardan kazandığın puan kadar seviye puanı ve jeton alırsın. Günlük sınır 500 puan.</p>
@@ -1269,7 +1269,7 @@ const gRek=()=>{const e=$('gRek');if(!e)return;const all=Object.entries(profs).m
  let h='';for(const k of ['blok','mil','kos']){const L=all.filter(x=>x.r&&x.r[k]>0).sort((a,b)=>b.r[k]-a.r[k]).slice(0,5);if(!L.length)continue;
   h+=`<h4>🏆 ${GN2[k]} rekorları</h4>`+L.map((x,i)=>`<div><span>${i+1}</span><span>${esc(x.ad)}${x.id===me?' (sen)':''}</span><span>${nf(x.r[k])}</span></div>`).join('')}
  e.innerHTML=h||'<h4>🏆 Rekorlar</h4><div><span></span><span>Henüz rekor yok. İlk sen ol!</span><span></span></div>'};
-const gOpen=g=>{$('gList').hidden=true;$('gArea').hidden=false;$('gHead').hidden=true;$('p-oyun').querySelector('.sub').hidden=true;requestAnimationFrame(()=>{const t=document.querySelector('.tabs');window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-4)})});if(g==='blok')blokStart()};
+const gOpen=g=>{$('gList').hidden=true;$('gArea').hidden=false;$('gHead').hidden=true;$('p-oyun').querySelector('.sub').hidden=true;requestAnimationFrame(()=>{const t=document.querySelector('.tabs');window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+window.scrollY-4)})});if(g==='blok')blokStart();if(g==='mil')milStart();if(g==='kos')kosStart()};
 const gClose=()=>{$('gArea').hidden=true;$('gArea').innerHTML='';$('gList').hidden=false;$('gHead').hidden=false;$('p-oyun').querySelector('.sub').hidden=false;gRek();gHead()};
 $('gList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b&&!b.disabled)gOpen(b.dataset.g)});
 const gOver=(title,score,game,ptsDiv,extra)=>{const r=earn(score/ptsDiv,game,score);const best=(prof.rec||{})[game]||0;
@@ -1331,6 +1331,185 @@ const bPlace=(i,r,c)=>{const p=B.p[i];let n=0;for(let y=0;y<p.s.length;y++)for(l
 const bAfter=()=>{if(B.p.every(p=>p.u))B.p=[bNew(),bNew(),bNew()];bTray();$('bSc').textContent=nf(B.sc);
  const left=B.p.filter(p=>!p.u);if(!left.some(p=>bAny(p.s))){B.over=true;setTimeout(()=>{if($('gArea').dataset.g!=='blok')return;$('gArea').appendChild(gOver('Oyun bitti',B.sc,'blok',10));$('gArea').lastChild.scrollIntoView({behavior:'smooth',block:'center'})},500)}};
 gHead();gRek();
+/* Milyoner soruları: [soru,[doğru,yanlış,yanlış,yanlış]] — seçenekler oyunda karıştırılır */
+const MQ=[[
+['Türkiye\'nin başkenti neresidir?',['Ankara','İstanbul','İzmir','Bursa']],
+['Bir yılda kaç ay vardır?',['12','10','11','13']],
+['Acil durumlarda aranan tek numara hangisidir?',['112','155','110','156']],
+['Gökkuşağında kaç renk vardır?',['7','5','6','8']],
+['Hangisi bir meyve değildir?',['Patates','Elma','Armut','Kiraz']],
+['Pamukkale travertenleri hangi ilimizdedir?',['Denizli','Muğla','Aydın','Afyonkarahisar']],
+['Futbolda bir takım sahaya kaç oyuncuyla çıkar?',['11','10','9','12']],
+['Suyun deniz seviyesindeki kaynama sıcaklığı kaç derecedir?',['100','90','80','120']],
+['Hangisi bir gezegen değildir?',['Ay','Mars','Venüs','Jüpiter']],
+['Trafik ışığında "dur" anlamına gelen renk hangisidir?',['Kırmızı','Sarı','Yeşil','Mavi']],
+['Bir haftada kaç gün vardır?',['7','5','6','8']],
+['Türk bayrağında hangi renkler vardır?',['Kırmızı ve beyaz','Mavi ve beyaz','Kırmızı ve sarı','Yeşil ve beyaz']],
+['Hangisi bir deniz değildir?',['Van','Karadeniz','Ege','Akdeniz']],
+['Elektrik yangınına hangisiyle müdahale edilmez?',['Su','Karbondioksitli tüp','Kuru kimyevi tozlu tüp','Yangın battaniyesi']],
+['Kediler genellikle hangi sesi çıkarır?',['Miyav','Hav','Mö','Me']],
+['Arıların yaptığı yiyecek hangisidir?',['Bal','Peynir','Pekmez','Reçel']],
+['İstanbul Boğazı hangi iki denizi bağlar?',['Karadeniz ve Marmara','Ege ve Akdeniz','Marmara ve Ege','Karadeniz ve Ege']],
+['Hangisi bir taşıt değildir?',['Masa','Otobüs','Tren','Uçak']],
+['Bir saat kaç dakikadır?',['60','100','30','90']],
+['Türkiye Cumhuriyeti hangi yıl ilan edildi?',['1923','1920','1919','1938']],
+['Hangisi kış mevsiminin bir ayıdır?',['Ocak','Nisan','Temmuz','Ekim']],
+['Yangın ihbarı için de kullanılan acil çağrı numarası hangisidir?',['112','177','122','188']],
+['Satrançta tahtada kaç kare vardır?',['64','49','81','100']],
+['Hangisi bir renk değildir?',['Kare','Mor','Turuncu','Lacivert']],
+['Dünya\'nın uydusu hangisidir?',['Ay','Güneş','Mars','Venüs']],
+],[
+['Özel güvenlik hizmetlerini düzenleyen kanunun numarası hangisidir?',['5188','5237','2559','3713']],
+['Özel güvenlik kimlik kartı kaç yıl geçerlidir?',['5','3','2','10']],
+['Özel güvenlik görevlisi olabilmek için en az kaç yaşını doldurmak gerekir?',['18','16','20','25']],
+['Katı maddelerin (odun, kâğıt, kumaş) yanması hangi yangın sınıfıdır?',['A','B','C','D']],
+['Benzin, mazot gibi sıvıların yanması hangi yangın sınıfıdır?',['B','A','C','D']],
+['Yetişkinde kalp masajı dakikada kaç bası hızında yapılır?',['100–120','40–60','60–80','150–180']],
+['Türkiye\'nin en uzun nehri hangisidir?',['Kızılırmak','Fırat','Sakarya','Yeşilırmak']],
+['Türkiye\'nin en yüksek dağı hangisidir?',['Ağrı Dağı','Erciyes','Uludağ','Süphan']],
+['İstiklal Marşı\'nın yazarı kimdir?',['Mehmet Akif Ersoy','Namık Kemal','Ziya Gökalp','Yahya Kemal']],
+['Malazgirt Meydan Muharebesi hangi yıl yapıldı?',['1071','1453','1299','1176']],
+['İstanbul hangi yıl fethedildi?',['1453','1071','1517','1299']],
+['Türkiye kaç ile sahiptir?',['81','80','82','79']],
+['Su molekülünün kimyasal formülü nedir?',['H₂O','CO₂','O₂','NaCl']],
+['İnsan vücudundaki en büyük organ hangisidir?',['Deri','Karaciğer','Akciğer','Beyin']],
+['Ses hangi ortamda yayılamaz?',['Boşluk','Su','Hava','Demir']],
+['TBMM hangi tarihte açıldı?',['23 Nisan 1920','29 Ekim 1923','19 Mayıs 1919','30 Ağustos 1922']],
+['Atatürk Samsun\'a hangi tarihte çıktı?',['19 Mayıs 1919','23 Nisan 1920','30 Ağustos 1922','29 Ekim 1923']],
+['Kurtuluş Savaşı\'ndaki Büyük Taarruz hangi tarihte zaferle sonuçlandı?',['30 Ağustos 1922','9 Eylül 1922','23 Nisan 1920','19 Mayıs 1919']],
+['Dünya\'nın en büyük okyanusu hangisidir?',['Büyük Okyanus','Atlas Okyanusu','Hint Okyanusu','Arktik Okyanusu']],
+['Japonya\'nın başkenti neresidir?',['Tokyo','Kyoto','Osaka','Seul']],
+['Basketbolda bir takım sahada kaç oyuncuyla oynar?',['5','6','7','4']],
+['Bir futbol maçının normal süresi kaç dakikadır?',['90','80','100','120']],
+['Işık hızı saniyede yaklaşık kaç kilometredir?',['300.000','30.000','3.000','3.000.000']],
+['Mona Lisa tablosunun ressamı kimdir?',['Leonardo da Vinci','Picasso','Van Gogh','Michelangelo']],
+['Hangi gezegen "Kızıl Gezegen" olarak bilinir?',['Mars','Venüs','Jüpiter','Merkür']],
+['Bir üçgenin iç açıları toplamı kaç derecedir?',['180','360','90','270']],
+['Ankara hangi yıl başkent oldu?',['1923','1920','1919','1925']],
+['Türkiye\'nin en büyük gölü hangisidir?',['Van Gölü','Tuz Gölü','Beyşehir Gölü','Eğirdir Gölü']],
+['Kapadokya bölgesi en çok hangi ilimizle bilinir?',['Nevşehir','Kayseri','Konya','Aksaray']],
+['Denizli\'nin simgesi olan hayvan hangisidir?',['Horoz','Kartal','At','Aslan']],
+],[
+['Silahlı özel güvenlik görevlisi olabilmek için en az kaç yaşını doldurmak gerekir?',['21','18','23','25']],
+['Özel güvenlik izni hangi makam tarafından verilir?',['Valilik','Kaymakamlık','Belediye','Emniyet Genel Müdürlüğü']],
+['Bir suçun işlendiği sırada görülen kişiyi "suçüstü" yakalama yetkisi kime aittir?',['Herkese','Sadece polise','Sadece jandarmaya','Sadece savcıya']],
+['Gaz (doğalgaz, LPG) yangınları hangi yangın sınıfıdır?',['C','A','B','D']],
+['Metal yangınları (magnezyum, sodyum) hangi yangın sınıfıdır?',['D','A','B','C']],
+['Osmanlı Devleti hangi yıl kuruldu?',['1299','1071','1453','1326']],
+['Lozan Barış Antlaşması hangi yıl imzalandı?',['1923','1920','1922','1924']],
+['Soyadı Kanunu hangi yıl kabul edildi?',['1934','1928','1923','1938']],
+['Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl tanındı?',['1934','1930','1923','1946']],
+['Harf İnkılabı (yeni Türk alfabesi) hangi yıl kabul edildi?',['1928','1925','1923','1934']],
+['Periyodik tabloda "Fe" hangi elementin simgesidir?',['Demir','Flor','Fosfor','Fermiyum']],
+['Periyodik tabloda "Au" hangi elementin simgesidir?',['Altın','Gümüş','Alüminyum','Argon']],
+['Bir insanın vücudunda yaklaşık kaç kemik bulunur (yetişkin)?',['206','186','226','306']],
+['Güneş Sistemi\'nin en büyük gezegeni hangisidir?',['Jüpiter','Satürn','Neptün','Uranüs']],
+['Avustralya\'nın başkenti neresidir?',['Kanberra','Sidney','Melbourne','Perth']],
+['Kanada\'nın başkenti neresidir?',['Ottawa','Toronto','Vancouver','Montreal']],
+['"Suç ve Ceza" romanının yazarı kimdir?',['Dostoyevski','Tolstoy','Çehov','Gogol']],
+['"Çalıkuşu" romanının yazarı kimdir?',['Reşat Nuri Güntekin','Halide Edib Adıvar','Yakup Kadri','Sabahattin Ali']],
+['Nobel Edebiyat Ödülü\'nü kazanan ilk Türk yazar kimdir?',['Orhan Pamuk','Yaşar Kemal','Nazım Hikmet','Aziz Nesin']],
+['Türkiye\'nin yüzölçümü en büyük ili hangisidir?',['Konya','Sivas','Ankara','Erzurum']],
+['Türkiye\'nin yüzölçümü en küçük ili hangisidir?',['Yalova','Kilis','Bartın','Bayburt']],
+['Pamukkale UNESCO Dünya Mirası Listesi\'ne hangi yıl girdi?',['1988','1995','2000','1975']],
+['Dünyanın en uzun nehri olarak genellikle hangisi kabul edilir?',['Nil','Amazon','Mississippi','Yangtze']],
+['Everest Dağı hangi iki ülkenin sınırındadır?',['Nepal ve Çin','Hindistan ve Nepal','Çin ve Pakistan','Butan ve Hindistan']],
+['Bir FIFA Dünya Kupası kaç yılda bir düzenlenir?',['4','2','3','5']],
+['Türkiye A Milli Futbol Takımı Dünya Kupası\'nda üçüncülüğü hangi yıl elde etti?',['2002','1954','2008','1996']],
+['Mimar Sinan\'ın "ustalık eserim" dediği cami hangisidir?',['Selimiye Camii','Süleymaniye Camii','Şehzade Camii','Sultanahmet Camii']],
+['Kanuni Sultan Süleyman kaçıncı Osmanlı padişahıdır?',['10.','9.','11.','8.']],
+['DNA\'nın açılımındaki "N" harfi neyi ifade eder?',['Nükleik','Nötron','Nitrojen','Nöron']],
+['Bir yılın 365 yerine 366 gün olduğu yıla ne ad verilir?',['Artık yıl','Kamerî yıl','Güneş yılı','Tam yıl']],
+]];
+/* ==== Milyoner ==== */
+const MLAD=[10,20,30,50,75,100,150,200,250,300,400,500],MBAR=[3,7];
+let M=null;
+const mShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const milStart=()=>{const A=$('gArea');A.dataset.g='mil';
+ const pick=(L,n)=>mShuf(L).slice(0,n);
+ const qs=[...pick(MQ[0],4),...pick(MQ[1],4),...pick(MQ[2],4)].map(q=>{const o=mShuf(q[1].map((t,i)=>({t,ok:i===0})));return{q:q[0],o}});
+ M={qs,i:0,j50:true,jsey:true,lock:false,over:false};
+ A.innerHTML=`<div class="gtop"><button data-back>‹ Çık</button><div class="sc"><b id="mSc">0</b><small>Rekor: ${nf((prof.rec||{}).mil)}</small></div></div><div id="mBox"></div>`;mDraw()};
+const mWon=()=>M.i>0?MLAD[M.i-1]:0;
+const mSafe=()=>{let v=0;for(const b of MBAR)if(M.i>b)v=MLAD[b];return v};
+const mDraw=()=>{const q=M.qs[M.i];$('mSc').textContent=nf(mWon());
+ $('mBox').innerHTML=`<style>
+.mq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px}
+.mq small{color:var(--acc);font-weight:800}.mq h3{margin:6px 0 0;font-size:19px;line-height:1.35;text-transform:none;font-family:inherit}
+.mo{display:grid;gap:8px}.mo button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 14px;font-weight:700;font-size:16px;min-height:52px}
+.mo button b{color:var(--acc);margin-right:8px}.mo button.ok{background:#1f9d5c;color:#fff;border-color:#1f9d5c}.mo button.no{background:#c62828;color:#fff;border-color:#c62828}.mo button.sel{background:#e0a91b;color:#1a1a1a}
+.mo button.gone{visibility:hidden}
+.mj{display:flex;gap:8px;margin:10px 0}.mj button{flex:1;border:0;border-radius:12px;background:var(--c2);color:var(--ink);font-weight:800;padding:11px 6px;font-size:14px}.mj button:disabled{opacity:.35}
+.mlad{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.mlad span{font-size:11px;font-weight:800;padding:3px 6px;border-radius:6px;background:var(--c2);color:var(--mut)}.mlad span.on{background:var(--acc);color:#1a0d05}.mlad span.bar{outline:1px solid #ffd54a}.mlad span.done{color:var(--ink)}
+.msey{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end;height:90px;margin:8px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}.msey div{text-align:center;font-size:12px;font-weight:800}.msey i{display:block;background:var(--acc);border-radius:4px 4px 0 0;margin:2px auto 0;width:60%}
+</style>
+<div class="mq"><small>Soru ${M.i+1} / 12 · ${nf(MLAD[M.i])} puan</small><h3>${esc(q.q)}</h3></div>
+<div class="mo" id="mOpts">${q.o.map((o,k)=>`<button data-o="${k}"><b>${'ABCD'[k]}</b>${esc(o.t)}</button>`).join('')}</div>
+<div id="mSey"></div>
+<div class="mj"><button id="mJ50" ${M.j50?'':'disabled'}>%50 jokeri</button><button id="mJS" ${M.jsey?'':'disabled'}>Seyirci jokeri</button><button id="mCek" ${M.i?'':'disabled'}>Çekil (${nf(mWon())})</button></div>
+<div class="mlad">${MLAD.map((v,k)=>`<span class="${k===M.i?'on':k<M.i?'done':''}${MBAR.includes(k)?' bar':''}">${k+1}. ${nf(v)}</span>`).join('')}</div>
+<p class="pnote">Sarı çerçeveli basamaklar baraj: yanlışta oraya kadar kazandığın puan kalır.</p>`};
+$('gArea').addEventListener('click',e=>{if(!M||M.over||$('gArea').dataset.g!=='mil')return;
+ if(e.target.closest('#mJ50')&&M.j50){M.j50=false;const q=M.qs[M.i];const wr=q.o.map((o,k)=>o.ok?-1:k).filter(k=>k>=0);for(const k of mShuf(wr).slice(0,2)){q.o[k].gone=true;$('mOpts').children[k].classList.add('gone')}e.target.closest('#mJ50').disabled=true;return}
+ if(e.target.closest('#mJS')&&M.jsey){M.jsey=false;e.target.closest('#mJS').disabled=true;const q=M.qs[M.i];const lvl=M.i<4?0:M.i<8?1:2;const okP=[70,55,42][lvl]+Math.floor(Math.random()*15);
+  const live=q.o.map((o,k)=>k).filter(k=>!q.o[k].gone);let rest=100-okP;const P=q.o.map(()=>0);const wr=live.filter(k=>!q.o[k].ok);
+  wr.forEach((k,n)=>{const v=n===wr.length-1?rest:Math.floor(Math.random()*(rest+1));P[k]=v;rest-=v});P[q.o.findIndex(o=>o.ok)]=okP;
+  $('mSey').innerHTML=`<div class="msey">${P.map((v,k)=>`<div>${v}%<i style="height:${Math.max(2,v*0.55)}px"></i>${'ABCD'[k]}</div>`).join('')}</div>`;return}
+ if(e.target.closest('#mCek')&&M.i){mEnd('Çekildin',mWon());return}
+ const b=e.target.closest('[data-o]');if(!b||M.lock)return;M.lock=true;const k=+b.dataset.o,q=M.qs[M.i];b.classList.add('sel');
+ setTimeout(()=>{const okK=q.o.findIndex(o=>o.ok);$('mOpts').children[okK].classList.add('ok');if(k!==okK)b.classList.add('no');
+  setTimeout(()=>{M.lock=false;if(k!==okK){mEnd('Yanlış cevap',mSafe())}else{M.i++;if(M.i>=12)mEnd('🏆 Milyoner oldun!',MLAD[11]);else mDraw()}},1300)},900)});
+const mEnd=(t,score)=>{M.over=true;const A=$('gArea');const d=gOver(t,score,'mil',1,`<p>${M.i}/12 soru bildin</p>`);A.appendChild(d);d.scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* ==== Devriye koşusu ==== */
+let K=null;
+const kosStart=()=>{const A=$('gArea');A.dataset.g='kos';
+ A.innerHTML=`<div class="gtop"><button data-back>‹ Çık</button><div class="sc"><b id="kSc">0</b><small>Rekor: ${nf((prof.rec||{}).kos)}</small></div></div>
+<canvas id="kCv" style="display:block;width:100%;max-width:420px;margin:0 auto;border-radius:16px;background:#101820;touch-action:manipulation;user-select:none;-webkit-user-select:none"></canvas>
+<p class="pnote" id="kHint">Ekrana dokun: zıpla. Uzun bas: daha yükseğe zıpla. Hırsızlara değ: +50 puan.</p>`;
+ const cv=$('kCv'),W=Math.min(A.clientWidth||360,420),H=Math.round(W*0.78),dpr=Math.min(2,window.devicePixelRatio||1);
+ cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ K={cv,x,W,H,gy:H-34,py:0,vy:0,on:true,hold:false,sp:4.2,d:0,sc:0,th:0,ob:[],it:[],nx:60,t:0,over:false,run:true,stars:Array.from({length:30},()=>[Math.random()*W,Math.random()*(H-60),Math.random()*1.5+.3])};
+ K.py=K.gy;
+ const jump=()=>{if(K.over)return;if(K.on){K.vy=-10.2;K.on=false;K.hold=true}};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+ const rel=()=>{if(K)K.hold=false};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);cv.addEventListener('pointerleave',rel);
+ K.key=e=>{if($('gArea').dataset.g!=='kos')return;if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(e.type==='keydown'&&!e.repeat)jump();if(e.type==='keyup')rel()}};
+ window.addEventListener('keydown',K.key);window.addEventListener('keyup',K.key);
+ requestAnimationFrame(kLoop)};
+const kDie=()=>{K.over=true;window.removeEventListener('keydown',K.key);window.removeEventListener('keyup',K.key);
+ const s=Math.round(K.sc);const d=gOver('Yakalandın!',s,'kos',10,`<p>${Math.round(K.d/10)} m koştun · ${K.th} hırsız yakaladın</p>`);$('gArea').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'center'})};
+const kLoop=()=>{if(!K||K.over||!document.body.contains(K.cv))return;const {x,W,H,gy}=K;const px=56,pw=22,ph=40;K.t++;
+ if(!document.hidden){
+ K.sp=Math.min(11,4.2+K.d/2500);K.d+=K.sp;K.sc+=K.sp/10;
+ K.vy+=K.hold&&K.vy<0?0.38:0.75;K.py+=K.vy;if(K.py>=gy){K.py=gy;K.vy=0;K.on=true}
+ if(--K.nx<=0){const r=Math.random();if(r<0.72){const tp=Math.random()<.5?'koni':Math.random()<.6?'kutu':'bariyer';const w=tp==='bariyer'?34:tp==='kutu'?26:20,h=tp==='bariyer'?30:tp==='kutu'?26:30;K.ob.push({x:W+10,w,h,tp})}
+  else K.it.push({x:W+10,y:gy-(Math.random()<.5?0:70),fz:Math.random()*6});
+  K.nx=Math.max(38,Math.round((70+Math.random()*70)*(4.2/K.sp)*1.4))}
+ for(const o of K.ob)o.x-=K.sp;for(const o of K.it)o.x-=K.sp*0.8;K.ob=K.ob.filter(o=>o.x>-50);K.it=K.it.filter(o=>o.x>-40&&!o.got);
+ const top=K.py-ph;
+ for(const o of K.ob){if(px+pw-4>o.x&&px+4<o.x+o.w&&K.py>gy-o.h+4){draw();kDie();return}}
+ for(const o of K.it){if(!o.got&&px+pw>o.x&&px<o.x+20&&top<o.y&&K.py>o.y-36){o.got=true;K.th++;K.sc+=50;kFx('+50',px,top)}}
+ }
+ draw();$('kSc').textContent=nf(Math.round(K.sc));requestAnimationFrame(kLoop);
+ function draw(){x.fillStyle='#0d1620';x.fillRect(0,0,W,H);
+  x.fillStyle='#ffffff';for(const s of K.stars){s[0]-=K.sp*0.05;if(s[0]<0)s[0]=W;x.globalAlpha=.6;x.fillRect(s[0],s[1],s[2],s[2])}x.globalAlpha=1;
+  x.fillStyle='#f5f0c8';x.beginPath();x.arc(W-50,34,14,0,7);x.fill();
+  x.fillStyle='#1a2833';for(let i=0;i<6;i++){const bx=((i*90-K.d*0.3)%(W+90)+W+90)%(W+90)-90;x.fillRect(bx,gy-70-(i%3)*18,60,70+(i%3)*18)}
+  x.fillStyle='#ffd54a';for(let i=0;i<6;i++){const bx=((i*90-K.d*0.3)%(W+90)+W+90)%(W+90)-90;for(let w=0;w<3;w++)if((i+w)%2)x.fillRect(bx+10+w*16,gy-58-(i%3)*18,6,8)}
+  x.fillStyle='#2a3a44';x.fillRect(0,gy,W,H-gy);x.fillStyle='#3d5260';for(let i=0;i<W/30+2;i++){x.fillRect(((i*30-K.d)%30+30)%30+i*30-30,gy+12,16,3)}
+  for(const o of K.ob){if(o.tp==='koni'){x.fillStyle='#ff7a3d';x.beginPath();x.moveTo(o.x,gy);x.lineTo(o.x+o.w/2,gy-o.h);x.lineTo(o.x+o.w,gy);x.fill();x.fillStyle='#fff';x.fillRect(o.x+5,gy-14,o.w-10,4)}
+   else if(o.tp==='kutu'){x.fillStyle='#a0703c';x.fillRect(o.x,gy-o.h,o.w,o.h);x.strokeStyle='#6b4a26';x.lineWidth=2;x.strokeRect(o.x+1,gy-o.h+1,o.w-2,o.h-2);x.beginPath();x.moveTo(o.x,gy-o.h);x.lineTo(o.x+o.w,gy);x.stroke()}
+   else{x.fillStyle='#e8e8e8';x.fillRect(o.x,gy-o.h,o.w,8);x.fillStyle='#d32f2f';for(let s=0;s<o.w;s+=12)x.fillRect(o.x+s,gy-o.h,6,8);x.fillStyle='#888';x.fillRect(o.x+3,gy-o.h+8,4,o.h-8);x.fillRect(o.x+o.w-7,gy-o.h+8,4,o.h-8)}}
+  for(const o of K.it){if(o.y<gy){x.fillStyle='#5b6b75';x.fillRect(o.x-6,o.y,32,6)}const yy=o.y;x.fillStyle='#222';x.fillRect(o.x+4,yy-30,12,18);x.fillStyle='#e8c39e';x.beginPath();x.arc(o.x+10,yy-34,6,0,7);x.fill();x.fillStyle='#111';x.fillRect(o.x+4,yy-37,12,4);x.fillStyle='#555';x.fillRect(o.x+5,yy-12,4,12);x.fillRect(o.x+11,yy-12,4,12);x.fillStyle='#ffd54a';x.font='bold 11px sans-serif';x.fillText('₺',o.x+15,yy-20)}
+  const run=K.on?Math.floor(K.t/5)%2:0;const y0=K.py;
+  x.fillStyle='#1b2a4a';x.fillRect(px+4,y0-28,14,18);
+  x.fillStyle='#ffd54a';x.fillRect(px+4,y0-24,14,3);
+  x.fillStyle='#e8c39e';x.beginPath();x.arc(px+11,y0-33,6,0,7);x.fill();
+  x.fillStyle='#0f1a30';x.fillRect(px+3,y0-41,16,5);x.fillRect(px+12,y0-37,9,2);
+  x.fillStyle='#1b2a4a';if(K.on){x.fillRect(px+5,y0-10,4,10-run*3);x.fillRect(px+13,y0-10,4,7+run*3)}else{x.fillRect(px+4,y0-10,4,7);x.fillRect(px+14,y0-10,4,7)}
+  x.fillStyle='#e8c39e';x.fillRect(px+(run?17:1),y0-26,4,9)}};
+const kFx=(t,px,py)=>{const r=K.cv.getBoundingClientRect();const d=document.createElement('div');d.className='bfx';d.style.fontSize='22px';d.textContent=t;d.style.left=(r.left+px)+'px';d.style.top=(r.top+py-20)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)};
 
 if(window.EKA&&EKA.use){
  const tm=setTimeout(()=>{$('sync').textContent='Bu cihazda tutuluyor.'},10000);
