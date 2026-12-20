@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="bcc425225b",shown=0;
+(function(){var B="562edf7ea5",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -234,7 +234,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .srow button:disabled{opacity:.4}
 </style>
 <section id="p-vardiya" hidden>
-<div class="sub"><button id="v-takvim" aria-pressed="true">Takvim</button><button id="v-maas" aria-pressed="false">Maaş</button></div>
+<div class="sub"><button id="v-takvim" aria-pressed="true">Takvim</button><button id="v-maas" aria-pressed="false">Maaş</button><button id="v-tut" aria-pressed="false">Tutanak</button></div>
 <div id="lv-takvim">
 <button class="setup" id="setupBtn"><span>Vardiya düzenim</span><b id="patName"></b><em>Değiştir</em></button>
 <div class="now" id="now"></div>
@@ -317,6 +317,69 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <div class="tot" id="tot"></div>
 <details class="kesD" id="kesD" hidden><summary>Ekler ve kesintiler</summary><div class="kesR" id="kesR"></div></details>
 <p class="pnote">Tahmini hesaptır. Kesin tutar için bordronu kontrol et.</p>
+</div>
+</div>
+<div id="lv-tut" hidden>
+<style>
+.tt .fields textarea{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--c0);border:2px solid var(--bd);border-radius:12px;padding:10px 12px;width:100%;min-height:96px;resize:vertical;line-height:1.45}
+.tt .fields textarea:focus{outline:none;border-color:var(--acc)}
+.tt .full{grid-column:1/-1}
+.tt .tnow{grid-column:1/-1;justify-self:start;border:0;border-radius:10px;background:var(--c2);color:var(--ink);font-weight:800;font-size:14px;min-height:38px;padding:0 14px;margin-top:-4px}
+.tt .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.tt .chips label{flex-direction:row;align-items:center;gap:8px;background:var(--c0);border:2px solid var(--bd);border-radius:99px;padding:7px 12px;color:var(--ink);font-size:14px;font-weight:700;min-height:0}
+.tt .chips label:has(input:checked){border-color:var(--acc);background:var(--ab)}
+.tt .chips input{width:18px;height:18px;min-height:0;accent-color:var(--acc);padding:0}
+.tt .kis{grid-column:1/-1;display:grid;gap:10px}
+.tt .kp{background:var(--c0);border:1px solid var(--bd);border-radius:14px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.tt .kp select,.tt .kp input[type=text]{min-height:42px;font-size:15px}
+.tt .kp .kx{border:0;background:none;color:var(--mut);font-weight:800;font-size:14px;min-height:36px;justify-self:end}
+.tt .kp .chk{min-height:32px;font-size:13px}
+.tt .kadd{grid-column:1/-1;border:2px dashed var(--bd);background:transparent;color:var(--ink);border-radius:12px;min-height:46px;font-weight:800;font-size:15px}
+.tt .tgo{width:100%;border:0;border-radius:14px;background:var(--acc);color:#1a0d05;font-weight:800;font-size:17px;min-height:52px;margin-top:16px}
+.tt .tclr{width:100%;border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;min-height:40px;margin-top:4px}
+.tt .tout{margin-top:16px;scroll-margin-top:90px}.tt .tdoc .tb{display:block;text-align:center;font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.tt .tdoc{background:#fff;color:#111;border-radius:12px;padding:16px 14px;font-family:Georgia,'Times New Roman',serif;font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.tt .tbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tt .tbtn button{border:0;border-radius:12px;background:var(--c2);color:var(--ink);font-weight:800;font-size:14px;min-height:46px}
+.tt .tmsg{min-height:20px;margin:6px 0 0;color:var(--acc);font-weight:700;font-size:13px}
+.tt .tnote{color:var(--mut);font-size:13px;margin:10px 0 0}
+#tPrint{display:none}
+@media print{body>*:not(#tPrint){display:none!important}#tPrint{display:block!important;color:#000;background:#fff;font-family:Georgia,'Times New Roman',serif;font-size:12pt;line-height:1.6;padding:12mm}#tPrint h1{text-align:center;font-size:15pt;margin:0 0 14pt;letter-spacing:.05em}#tPrint p{margin:0 0 9pt;text-align:justify}#tPrint .ust{margin-bottom:12pt}#tPrint .imz{display:grid;grid-template-columns:repeat(3,1fr);gap:18pt 12pt;margin-top:26pt}#tPrint .imz div{min-height:70pt}}
+</style>
+<div class="pay tt">
+<h3>Tutanak <span>yaz</span></h3>
+<p class="sub2">Boşlukları doldur, tutanak metni hazırlansın. Bilgiler sadece bu telefonda kalır.</p>
+<div class="fields">
+<label class="full">Tutanak türü<select id="tTur"></select></label>
+<label>Tarih<input type="date" id="tTar"></label>
+<label>Saat<input type="time" id="tSaat"></label>
+<button class="tnow" id="tNow" type="button">Şimdi</button>
+<label class="full">Görev yeri<input type="text" id="tGy" placeholder="Örn: kurum / işyeri adı"></label>
+<label class="full">Olay noktası<input type="text" id="tNok" placeholder="Örn: arka kapı, 2. kat koridor, otopark girişi"></label>
+<div class="grp">Ne oldu?</div>
+<label class="full"><textarea id="tNe"></textarea></label>
+<label class="full">Nasıl / neden? (isteğe bağlı)<textarea id="tNas" style="min-height:70px" placeholder="Olayın gelişimi, sebebi biliniyorsa"></textarea></label>
+<div class="grp">Ne yapıldı?</div>
+<div class="chips" id="tYap"></div>
+<label class="full">Diğer yapılanlar (isteğe bağlı)<input type="text" id="tDig" placeholder="Örn: Kapı kilitlendi."></label>
+<div class="grp">Kişiler (isteğe bağlı)</div>
+<div class="kis" id="tKis"></div>
+<button class="kadd" id="tKadd" type="button">+ Kişi ekle</button>
+<div class="grp">Tutanağı tutan</div>
+<label>Ad soyad<input type="text" id="tBen" autocomplete="name"></label>
+<label>ÖGG kimlik no<input type="text" id="tBno" inputmode="numeric"></label>
+<label>2. görevli (isteğe bağlı)<input type="text" id="tB2"></label>
+<label>2. görevli kimlik no<input type="text" id="tB2no" inputmode="numeric"></label>
+<label class="chk"><input type="checkbox" id="tHat" checked>Adımı, kimlik numaramı ve görev yerimi hatırla</label>
+</div>
+<button class="tgo" id="tGo" type="button">Tutanağı hazırla</button>
+<button class="tclr" id="tClr" type="button">Formu temizle</button>
+<div class="tout" id="tOut" hidden>
+<div class="tdoc" id="tDoc"></div>
+<div class="tbtn"><button id="tKop" type="button">Kopyala</button><button id="tWa" type="button">WhatsApp</button><button id="tYaz" type="button">Yazdır / PDF</button></div>
+<p class="tmsg" id="tMsg"></p>
+<p class="tnote">Göndermeden önce metni oku. Gerekirse kopyalayıp düzenleyebilirsin.</p>
+</div>
 </div>
 </div>
 </section>
@@ -732,9 +795,9 @@ for(const g of ['nobet','bel','guc'])document.getElementById('g-'+g).innerHTML=X
 const $=id=>document.getElementById(id);
 let sub='nobet';
 const setSub=s=>{sub=s;for(const u of ['nobet','ev']){$('s-'+u).setAttribute('aria-pressed',u===s);$('l-'+u).hidden=u!==s};try{localStorage.setItem('eka-sub',s)}catch(e){}};
-const setV=s=>{for(const u of ['takvim','maas']){$('v-'+u).setAttribute('aria-pressed',u===s);$('lv-'+u).hidden=u!==s}try{localStorage.setItem('eka-vsub',s)}catch(e){}};
-$('v-takvim').addEventListener('click',()=>setV('takvim'));$('v-maas').addEventListener('click',()=>setV('maas'));
-try{const v=localStorage.getItem('eka-vsub');if(v==='maas')setV(v)}catch(e){}
+const setV=s=>{for(const u of ['takvim','maas','tut']){$('v-'+u).setAttribute('aria-pressed',u===s);$('lv-'+u).hidden=u!==s}try{localStorage.setItem('eka-vsub',s)}catch(e){}};
+$('v-takvim').addEventListener('click',()=>setV('takvim'));$('v-maas').addEventListener('click',()=>setV('maas'));$('v-tut').addEventListener('click',()=>setV('tut'));
+try{const v=localStorage.getItem('eka-vsub');if(v==='maas'||v==='tut')setV(v)}catch(e){}
 $('warnBtn').addEventListener('click',()=>{const t=$('wtxt'),o=t.hidden;t.hidden=!o;$('warnBtn').setAttribute('aria-expanded',o)});
 $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventListener('click',()=>setSub('ev'));
 const tabs=['spor','vardiya','sohbet'];
@@ -742,6 +805,99 @@ const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAni
 for(const t of tabs)$('t-'+t).addEventListener('click',()=>{show(t);window.scrollTo({top:0})});
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';show('spor');window.scrollTo(0,0);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
 setSub(sub);
+/* ---- Tutanak ---- */
+(()=>{
+const TT=[
+ ['olay','Olay tutanağı','OLAY TUTANAĞIDIR','Ne oldu? Kısaca yaz. Örn: İki kişi arasında tartışma çıktı, arbede yaşandı.'],
+ ['tespit','Durum tespit / bilgi notu','DURUM TESPİT TUTANAĞIDIR','Ne tespit edildi? Örn: Kapının kilitsiz ve aralık olduğu görüldü.'],
+ ['devriye','Devriye tespiti','DEVRİYE TESPİT TUTANAĞIDIR','Devriyede ne görüldü? Örn: Açık kapı, yanık ışık, su kaçağı.'],
+ ['ariza','Arıza / hasar','ARIZA VE HASAR TESPİT TUTANAĞIDIR','Ne arızalandı ya da hasar gördü? Hasarın durumu nedir?'],
+ ['kesinti','Elektrik / sistem kesintisi','KESİNTİ TESPİT TUTANAĞIDIR','Hangi sistem kesildi, ne kadar sürdü? Örn: Elektrik kesildi, jeneratör devreye girdi.'],
+ ['kavga','Kavga / darp','KAVGA VE DARP OLAY TUTANAĞIDIR','Kimler arasında, ne sebeple? Yaralanan var mı?'],
+ ['supheli','Hırsızlık / şüpheli şahıs','ŞÜPHELİ ŞAHIS VE HIRSIZLIK TUTANAĞIDIR','Şüpheli ne yaptı? Eşkâli, giyimi, kaçtığı yön.'],
+ ['buluntu','Buluntu eşya','BULUNTU EŞYA TUTANAĞIDIR','Bulunan eşya ve özellikleri: renk, marka, içindekiler.'],
+ ['teslim','Teslim - tesellüm','TESLİM TESELLÜM TUTANAĞIDIR','Teslim edilen eşya / belge / şahıs ve özellikleri.'],
+ ['yakalama','Yakalama','YAKALAMA TUTANAĞIDIR','Şahıs hangi eylem sırasında yakalandı? Üzerinden ne çıktı?'],
+ ['nobet','Nöbet devir teslim','NÖBET DEVİR TESLİM TUTANAĞIDIR','Devredilen nöbetin durumu, teslim edilen anahtar, telsiz, eşya, notlar.']
+];
+const YP=[
+ ['yer','Olay yeri korundu','olay yeri koruma altına alınmış'],
+ ['amir','Amire bildirildi','durum vardiya amirine bildirilmiş'],
+ ['kolluk','Kolluğa haber verildi','kolluk kuvvetlerine haber verilmiş'],
+ ['112','112 arandı','112 Acil Çağrı Merkezi\'ne bilgi verilmiş'],
+ ['itfaiye','İtfaiye çağrıldı','itfaiyeye haber verilmiş'],
+ ['kamera','Kamera kayıtları korundu','kamera kayıtları muhafaza altına alınmış'],
+ ['foto','Fotoğraf çekildi','olay yerinin fotoğrafları çekilmiş'],
+ ['polis','Kolluğa tutanakla teslim','ilgili eşya / şahıs gelen kolluk ekiplerine tutanakla teslim edilmiş'],
+ ['sahip','Sahibine teslim','eşya sahibine tutanakla teslim edilmiş'],
+ ['teknik','Teknik birime bildirildi','durum ilgili teknik birime bildirilmiş'],
+ ['defter','Nöbet defterine işlendi','konu nöbet defterine işlenmiş']
+];
+const ROL=['Taraf','Şüpheli','Mağdur','Tanık','Teslim eden','Teslim alan','Eşya sahibi'];
+const K='eka-tut',KB='eka-tut-ben';
+const tur=$('tTur');tur.innerHTML=TT.map(t=>'<option value="'+t[0]+'">'+t[1]+'</option>').join('');
+$('tYap').innerHTML=YP.map(y=>'<label><input type="checkbox" value="'+y[0]+'">'+y[1]+'</label>').join('');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kis=[];
+const p2=n=>String(n).padStart(2,'0');
+const now=()=>{const d=new Date();$('tTar').value=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());$('tSaat').value=p2(d.getHours())+':'+p2(d.getMinutes())};
+const ph=()=>{const t=TT.find(x=>x[0]===tur.value)||TT[0];$('tNe').placeholder=t[3]};
+const kDraw=()=>{$('tKis').innerHTML=kis.map((k,i)=>'<div class="kp" data-i="'+i+'"><select data-f="r" aria-label="Rolü">'+ROL.map(r=>'<option'+(r===k.r?' selected':'')+'>'+r+'</option>').join('')+'</select><button class="kx" type="button" data-x="'+i+'">Sil ✕</button><input type="text" data-f="a" placeholder="Ad soyad" value="'+esc(k.a||'')+'"><input type="text" data-f="t" placeholder="TC no / eşkâl (isteğe bağlı)" value="'+esc(k.t||'')+'"><label class="chk" style="grid-column:1/-1"><input type="checkbox" data-f="i"'+(k.i?' checked':'')+'>İmzadan imtina etti</label></div>').join('')};
+$('tKis').addEventListener('input',e=>{const b=e.target.closest('.kp');if(!b)return;const k=kis[+b.dataset.i],f=e.target.dataset.f;if(f==='i')k.i=e.target.checked;else if(f)k[f]=e.target.value;sv()});
+$('tKis').addEventListener('change',e=>{const b=e.target.closest('.kp');if(!b)return;const k=kis[+b.dataset.i],f=e.target.dataset.f;if(f==='r'){k.r=e.target.value;sv()}});
+$('tKis').addEventListener('click',e=>{const x=e.target.dataset.x;if(x!==undefined){kis.splice(+x,1);kDraw();sv()}});
+$('tKadd').addEventListener('click',()=>{kis.push({r:'Taraf',a:'',t:'',i:false});kDraw();sv();const l=$('tKis').lastElementChild;if(l)l.querySelector('[data-f=a]').focus()});
+const ids=['tTur','tTar','tSaat','tGy','tNok','tNe','tNas','tDig','tB2','tB2no'];
+const sv=()=>{try{const o={k:kis,y:[...$('tYap').querySelectorAll('input:checked')].map(x=>x.value)};for(const i of ids)o[i]=$(i).value;localStorage.setItem(K,JSON.stringify(o));if($('tHat').checked)localStorage.setItem(KB,JSON.stringify({ad:$('tBen').value,no:$('tBno').value,gy:$('tGy').value}));else localStorage.removeItem(KB)}catch(e){}};
+const ld=()=>{let o=null,b=null;try{o=JSON.parse(localStorage.getItem(K)||'null');b=JSON.parse(localStorage.getItem(KB)||'null')}catch(e){}
+ if(b){$('tBen').value=b.ad||'';$('tBno').value=b.no||'';$('tGy').value=b.gy||''}
+ if(o){for(const i of ids)if(o[i]!=null&&(o[i]!==''||i!=='tGy'))$(i).value=o[i];kis=Array.isArray(o.k)?o.k:[];for(const c of $('tYap').querySelectorAll('input'))c.checked=(o.y||[]).includes(c.value)}
+ if(!$('tTar').value||!$('tSaat').value)now();kDraw();ph()};
+for(const i of [...ids,'tBen','tBno'])$(i).addEventListener('input',sv);
+tur.addEventListener('change',()=>{ph();sv()});$('tYap').addEventListener('change',sv);$('tHat').addEventListener('change',sv);
+$('tNow').addEventListener('click',()=>{now();sv()});
+const msg=t=>{$('tMsg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('tMsg').textContent='',2500)};
+$('tClr').addEventListener('click',()=>{if(!confirm('Form temizlensin mi? (Adın ve kimlik numaran kalır)'))return;for(const i of ['tNok','tNe','tNas','tDig','tB2','tB2no'])$(i).value='';kis=[];for(const c of $('tYap').querySelectorAll('input'))c.checked=false;tur.value='olay';now();kDraw();ph();sv();$('tOut').hidden=true});
+const dot=s=>{s=s.trim();return s&&!/[.!?…]$/.test(s)?s+'.':s};
+const cap=s=>s?s.charAt(0).toLocaleUpperCase('tr-TR')+s.slice(1):s;
+const fin=s=>s.replace(/(m[ıiuü]ş)$/,m=>m+({'ı':'tır','i':'tir','u':'tur','ü':'tür'}[m[1]]));
+const kim=k=>{let s=k.a.trim()||'Adı bilinmeyen şahıs';if(k.t.trim())s+=' ('+(/^\d[\d*\s]{4,}$/.test(k.t.trim())?'TC: ':'')+k.t.trim()+')';return s};
+let son=null;
+const yap=()=>{
+ const t=TT.find(x=>x[0]===tur.value)||TT[0];
+ const [Y,M,D]=($('tTar').value||'').split('-');const tar=D?D+'.'+M+'.'+Y:'..../..../......',saat=$('tSaat').value||'..:..';
+ const gy=$('tGy').value.trim(),nk=$('tNok').value.trim();const yer=[gy,nk].filter(Boolean).join(', ')||'........................';
+ const ks=kis.filter(k=>k.a.trim()||k.t.trim());
+ const P=[];
+ let p1=tar+' günü saat '+saat+' sıralarında, '+(gy?'görev yerimiz olan ':'')+yer+' mahallinde; ';
+ const ne=$('tNe').value.trim();p1+=ne?dot(ne):'...........................................................';
+ const nas=$('tNas').value.trim();if(nas)p1+=' '+dot(cap(nas));
+ P.push(p1);
+ const kk=ks.filter(k=>k.r!=='Tanık'),tn=ks.filter(k=>k.r==='Tanık');
+ if(kk.length)P.push('Olayla ilgili kişiler: '+kk.map(k=>kim(k)+' – '+k.r.toLocaleLowerCase('tr-TR')).join('; ')+'.');
+ const ac=[...$('tYap').querySelectorAll('input:checked')].map(c=>YP.find(y=>y[0]===c.value)[2]);
+ let p3='';if(ac.length){p3=ac.length===1?fin(ac[0]):ac.slice(0,-1).join(', ')+' ve '+fin(ac[ac.length-1]);p3=cap(p3)+'.'}
+ const dg=$('tDig').value.trim();if(dg)p3+=(p3?' ':'')+dot(cap(dg));
+ if(p3)P.push(p3);
+ if(tn.length)P.push('Olay yerinde '+tn.map(k=>k.a.trim()||'adı bilinmeyen bir kişi').join(', ')+' görgü tanığı olarak bulunmuştur.');
+ const b2=$('tB2').value.trim(),cok=!!(b2||ks.length);
+ P.push(ks.length?'İş bu tutanak, olay yerinde hazır bulunanlara okunarak '+(b2?'tarafımızdan':'tarafımdan')+' tutulmuş ve imza altına alınmıştır.':'İş bu tutanak '+(b2?'tarafımızdan':'tarafımdan')+' tutulmuş ve imza altına alınmıştır.');
+ const S=[{r:'Tutanağı Tutan',a:$('tBen').value.trim()||'........................',n:$('tBno').value.trim()}];
+ if(b2)S.push({r:'Tutanağı Tutan',a:b2,n:$('tB2no').value.trim()});
+ for(const k of ks)S.push({r:k.r,a:k.a.trim()||'Adı bilinmeyen şahıs',i:k.i});
+ son={b:t[2],tar,saat,yer,P,S};
+ const sig=s=>s.r+'\n'+s.a+(s.n!==undefined?'\nÖGG Kimlik No: '+(s.n||'..........'):'')+'\n'+(s.i?'(İmzadan imtina etti)':'İmza:');
+ return t[2]+'\n\nTarih / Saat : '+tar+' – '+saat+'\nYer : '+yer+'\n\n'+P.join('\n\n')+'\n\n'+S.map(sig).join('\n\n')};
+let txt='';
+$('tGo').addEventListener('click',()=>{sv();txt=yap();{const n=txt.indexOf('\n');$('tDoc').innerHTML='<span class="tb">'+esc(txt.slice(0,n))+'</span>'+esc(txt.slice(n+1))}$('tOut').hidden=false;$('tOut').scrollIntoView({behavior:'smooth',block:'start'})});
+$('tKop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);msg('Kopyalandı ✓')}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');msg('Kopyalandı ✓')}catch(_){msg('Kopyalanamadı, metni basılı tutup kopyala.')}a.remove()}});
+$('tWa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')});
+$('tYaz').addEventListener('click',()=>{if(!son)return;let d=$('tPrint');if(!d){d=document.createElement('div');d.id='tPrint';document.body.appendChild(d)}
+ d.innerHTML='<h1>'+esc(son.b)+'</h1><div class="ust"><b>Tarih / Saat:</b> '+esc(son.tar+' – '+son.saat)+'<br><b>Yer:</b> '+esc(son.yer)+'</div>'+son.P.map(p=>'<p>'+esc(p)+'</p>').join('')+'<div class="imz">'+son.S.map(s=>'<div><b>'+esc(s.r)+'</b><br>'+esc(s.a)+(s.n!==undefined?'<br>ÖGG Kimlik No: '+esc(s.n||'..........'):'')+'<br>'+(s.i?'<i>(İmzadan imtina etti)</i>':'İmza:')+'</div>').join('')+'</div>';
+ try{window.print()}catch(e){msg('Yazdırma açılamadı, Kopyala ile al.')}});
+ld();
+})();
+
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)for(const s of document.querySelectorAll('svg'))s.pauseAnimations();
 
 /* ---- Vardiya ---- */
