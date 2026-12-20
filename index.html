@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="3c78e3794b",shown=0;
+(function(){var B="7033c4fe77",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -304,7 +304,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 </div>
 </section>
 <style>
-.chat{display:flex;flex-direction:column;height:70vh;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.chat{display:flex;flex-direction:column;height:70vh;height:70dvh;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .chh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
 .chh h2{font-size:22px;text-transform:uppercase}
 .chh button{border:0;background:none;color:var(--acc);font-weight:800;font-size:14px;min-height:40px}
@@ -1057,7 +1057,7 @@ const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden){b.classL
  if(kb){b.classList.add('kb');b.style.top=Math.round(vv.offsetTop+6)+'px';b.style.height=Math.round(vv.height-12)+'px'}
  else{b.classList.remove('kb');b.style.top='';const H=vv?vv.height+vv.offsetTop:innerHeight,top=b.getBoundingClientRect().top;b.style.height=Math.max(300,Math.round(H-Math.max(top,0)-10))+'px'}
  if(foc||m.scrollHeight-m.scrollTop-m.clientHeight<80)m.scrollTop=m.scrollHeight};
-addEventListener('resize',fitChat);if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat)}
+let fitQ=0;const fitRaf=()=>{if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitChat()})};addEventListener('resize',fitRaf);if(window.visualViewport){visualViewport.addEventListener('resize',fitRaf);visualViewport.addEventListener('scroll',fitRaf)}
 $('cTxt').addEventListener('focus',()=>{toBottom();for(const d of [100,300,600])setTimeout(()=>{fitChat();toBottom()},d)});
 $('cTxt').addEventListener('blur',()=>setTimeout(()=>{fitChat();if(!document.activeElement||document.activeElement===document.body)window.scrollTo(0,window.scrollY)},250));
 $('cTxt').addEventListener('input',()=>{const m=$('msgs');if(m.scrollHeight-m.scrollTop-m.clientHeight<200)toBottom()});
@@ -1219,7 +1219,7 @@ $('suBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('setupBtn').addEventListener('click',suOpen);
 $('now').addEventListener('click',e=>{if(e.target.closest('[data-setup]'))suOpen()});
 render();
-{window.scrollTo(0,0);const s=$('sp2');if(s.style.display!=='none'){const x=sh(today());$('sp2Ad').textContent=prof.ad||'';$('sp2Ft').innerHTML=`Bugün <i class="${x.k}">${lab(x)}</i>`;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{window.scrollTo(0,0);s.classList.add('out');setTimeout(()=>s.remove(),450)},rm?300:1900)}else s.remove()}
+{window.scrollTo(0,0);const s=$('sp2');if(s.style.display!=='none'){const x=sh(today());$('sp2Ad').textContent=prof.ad||'';$('sp2Ft').innerHTML=`Bugün <i class="${x.k}">${lab(x)}</i>`;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{window.scrollTo(0,0);s.classList.add('out');setTimeout(()=>s.remove(),450)},rm?300:1000)}else s.remove()}
 setInterval(()=>{if(!document.hidden)render()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 /* ==== Oyun: puan, jeton, seviye ==== */
