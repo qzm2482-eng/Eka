@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="28e553d179",shown=0;
+(function(){var B="c02c2ceec3",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -20,10 +20,10 @@ chk(1);document.addEventListener("visibilitychange",function(){if(document.visib
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="EKA">
+<meta name="apple-mobile-web-app-title" content="EKA ÖGG">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>EKA</title>
+<title>EKA ÖGG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -574,6 +574,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 .ob1{display:flex;align-items:center;gap:12px}
 .ob1 img{width:68px;height:68px;border-radius:50%}
 .ob1 span{font-size:13px;color:var(--mut);font-weight:700;line-height:1.4}
+.ob1 .obn{display:block;font-family:Oswald,sans-serif;font-size:22px;letter-spacing:.04em;color:var(--ink);line-height:1.1;margin-bottom:2px}
 .onb h1{font-family:Oswald,sans-serif;font-size:clamp(40px,12vw,54px);line-height:1.02;text-transform:uppercase;margin:30px 0 22px}
 .onb h1 em{font-style:normal;color:var(--acc)}
 .feat{display:grid;gap:12px;margin-bottom:26px}
@@ -598,7 +599,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 .spl circle{fill:none;stroke:#f5a623;stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset 1s ease-in-out}
 </style>
 <div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="obT"><div class="in">
-<div class="ob1"><img src="img/logo.webp" alt="Denizli Özel Güvenlik Topluluğu logosu"><span>Denizli Özel Güvenlik<br>Topluluğu</span></div>
+<div class="ob1"><img src="img/logo.webp" alt="Denizli Özel Güvenlik Topluluğu logosu"><span><b class="obn">EKA ÖGG</b>Denizli Özel Güvenlik<br>Topluluğu</span></div>
 <h1 id="obT">Nöbete<br><em>hazır mısın?</em></h1>
 <div class="feat">
 <div><i style="background:#2e9e4f"><svg viewBox="0 0 24 24" stroke="#fff"><circle cx="13" cy="4.5" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-6 4 3 3 1M11 9l-4 1-1 3"/></svg></i>Sağlıklı nöbet</div>
@@ -1108,19 +1109,19 @@ let rxSub=null;
 const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+3*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
 /* Davet ve ana ekrana ekleme */
 const SITE='https://qzm2482-eng.github.io/Eka';
-const DAVET='Özel güvenlikçiler için uygulama: vardiya takvimi, maaş hesabı, nöbet sohbeti ve bel hareketleri.\n\n'+SITE+'\n\n📲 Ana ekrana ekle:\niPhone: Safari ile aç › Paylaş ⬆ › Ana Ekrana Ekle\nAndroid: Chrome ile aç › ⋮ › Ana ekrana ekle\n\nİlk açılışta "Yeni hesap" seç, şifreni not et.';
+const DAVET='🛡️ EKA ÖGG – özel güvenlikçiler için uygulama: vardiya takvimi, maaş ve fazla mesai hesabı, ÖGG kimlik kartı hatırlatma, nöbet sohbeti ve bel hareketleri. Ücretsiz.\n\n'+SITE+'\n\n📲 Ana ekrana ekle:\niPhone: Safari ile aç › Paylaş ⬆ › Ana Ekrana Ekle\nAndroid: Chrome ile aç › ⋮ › Ana ekrana ekle\n\nİlk açılışta "Yeni hesap" seç, şifreni not et.';
 const isStand=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const isAnd=/Android/.test(ua);
 const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|GSA\//.test(ua);
 let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;try{aRender()}catch(x){}});
 window.addEventListener('appinstalled',()=>{instEv=null;$('aSeri').hidden=true;$('aSheet').hidden=true});
 const aContent=()=>{let h='';
- if(isStand())return '<p>EKA zaten ana ekranında, uygulama olarak açıyorsun. 👍</p>';
+ if(isStand())return '<p>EKA ÖGG zaten ana ekranında, uygulama olarak açıyorsun. 👍</p>';
  if(inApp)h+='<p style="color:#ffb74d">Link başka bir uygulamanın içinde açılmış. Önce sağ üstteki menüden <b>'+(isIOS?'Safari’de aç':'Tarayıcıda aç')+'</b> de.</p>';
  if(instEv)h+='<button class="inst" id="aInst">Uygulamayı yükle</button><p>Tek dokunuşla ana ekranına eklenir.</p>';
  if(isIOS||!isAnd)h+='<b>iPhone</b><ol><li>Linki <b>Safari</b> ile aç</li><li>Alttaki <span class="kb">Paylaş ⬆</span> düğmesine bas</li><li>Listeyi kaydır, <span class="kb">Ana Ekrana Ekle</span> de</li><li>Sağ üstte <span class="kb">Ekle</span>’ye bas</li></ol>';
  if(isAnd||!isIOS)h+='<b>Android</b><ol><li>Linki <b>Chrome</b> ile aç</li><li>Sağ üstteki <span class="kb">⋮</span> menüsüne bas</li><li><span class="kb">Ana ekrana ekle</span> ya da <span class="kb">Uygulamayı yükle</span> de</li><li><span class="kb">Ekle</span>’ye bas</li></ol>';
- return h+'<p>Eklendikten sonra EKA, telefonunda normal bir uygulama gibi kendi simgesiyle açılır.</p>'};
+ return h+'<p>Eklendikten sonra EKA ÖGG, telefonunda normal bir uygulama gibi kendi simgesiyle açılır.</p>'};
 const aOpen=()=>{$('aShC').innerHTML=aContent();$('aSheet').hidden=false;const b=$('aInst');if(b)b.onclick=async()=>{try{instEv.prompt();await instEv.userChoice}catch(e){}instEv=null;$('aSheet').hidden=true}};
 const aRender=()=>{const e=$('aSeri');if(!window.EKA||isStand()||!prof.onb||(prof.anaX||0)>Date.now()){e.hidden=true;return}e.hidden=false};
 $('aSeriGo').addEventListener('click',aOpen);$('dvAna').addEventListener('click',aOpen);
@@ -1129,7 +1130,7 @@ $('aSeriX').addEventListener('click',()=>{prof.anaX=Date.now()+14*864e5;profSave
 const dvMsg=t=>{$('dvMsg').textContent=t;setTimeout(()=>{if($('dvMsg').textContent===t)$('dvMsg').textContent=''},3000)};
 $('dvKop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE);dvMsg('Link kopyalandı ✓')}catch(e){const t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');dvMsg('Link kopyalandı ✓')}catch(x){dvMsg('Kopyalanamadı, linki basılı tutup kopyala.')}t.remove()}});
 $('dvWa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(DAVET),'_blank')});
-$('dvPay').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Özel güvenlik uygulaması',text:DAVET.replace(SITE,'').trim(),url:SITE})}catch(e){}}else{try{await navigator.clipboard.writeText(DAVET);dvMsg('Davet mesajı kopyalandı ✓')}catch(e){}}});
+$('dvPay').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'EKA ÖGG',text:DAVET.replace(SITE,'').trim(),url:SITE})}catch(e){}}else{try{await navigator.clipboard.writeText(DAVET);dvMsg('Davet mesajı kopyalandı ✓')}catch(e){}}});
 /* ÖGG kimlik kartı hatırlatma */
 const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
 const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
