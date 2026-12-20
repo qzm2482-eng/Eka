@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="c02c2ceec3",shown=0;
+(function(){var B="bcc425225b",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -646,9 +646,9 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <h3 class="yh">Öneri ve şikayetler</h3><div id="yFb"></div>
 <h3 class="yh">Onaylananlar</h3><div id="yOk"></div>
 <h3 class="yh">Vergi ve asgari ücret</h3>
-<div class="vgf"><p class="pmsg" style="margin-top:0">Her yıl ocakta yeni rakamları haberlerden bakıp buraya gir. Girilmeyen yıl için son girilen yılın rakamları kullanılır.</p>
+<div class="vgf"><p class="pmsg" style="margin-top:0">Yeni yılın rakamlarını ocakta gir.</p>
 <div class="vgg"><label>Yıl<input id="vgY" inputmode="numeric"></label><label>Brüt asgari ücret<input id="vgAB" inputmode="decimal"></label><label>Net asgari ücret<input id="vgAN" inputmode="decimal"></label><label>1. dilim sınırı (%15)<input id="vgT0" inputmode="numeric"></label><label>2. dilim sınırı (%20)<input id="vgT1" inputmode="numeric"></label><label>3. dilim sınırı (%27, ücretliler)<input id="vgT2" inputmode="numeric"></label><label>4. dilim sınırı (%35)<input id="vgT3" inputmode="numeric"></label></div>
-<button class="calcBtn" id="vgSave">Kaydet</button><p class="pmsg" id="vgMsg"></p><div id="vgList"></div></div>
+<button class="calcBtn" id="vgSave">Kaydet</button><p class="pmsg" id="vgMsg"></p></div>
 <style>.vgg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vgg label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}.vgg input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--c2);color:var(--ink);padding:0 10px;font-size:15px}#vgList div{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}</style>
 </div>
 <div id="pp-oneri" class="fb" hidden>
@@ -1151,7 +1151,7 @@ $('kartIcs').addEventListener('click',async()=>{const d=prof.kart;if(!d){$('kart
 /* Vergi rakamları formu (yönetici) */
 const vnum=v=>{let x=String(v||'').trim().replace(/\s/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');else if(/\.\d{3}(\.|$)/.test(x))x=x.replace(/\./g,'');const n=parseFloat(x);return isFinite(n)?n:0};const vfmt=n=>Number(n).toLocaleString('tr-TR');
 const vgFill=y=>{y=+y||new Date().getFullYear();const v=VG[y]||VG[Math.max(...Object.keys(VG).map(Number))];$('vgY').value=y;$('vgAB').value=vfmt(v.ab);$('vgAN').value=vfmt(v.an);v.t.forEach((t,i)=>$('vgT'+i).value=vfmt(t));
- $('vgList').innerHTML=Object.keys(VG).sort().reverse().map(k=>`<div><span>${k}</span><b>asgari ${tl(VG[k].ab)} brüt · dilimler ${VG[k].t.map(x=>(x/1000).toLocaleString('tr-TR')+'b').join(' / ')}</b></div>`).join('')};
+};
 $('vgY').addEventListener('change',()=>vgFill($('vgY').value));
 $('vgSave').addEventListener('click',async()=>{const y=parseInt($('vgY').value,10),ab=vnum($('vgAB').value),an=vnum($('vgAN').value),t=[0,1,2,3].map(i=>vnum($('vgT'+i).value));
  if(!(y>=2026&&y<=2100)||!(ab>0&&an>0&&an<ab)||t.some((x,i)=>!(x>0)||(i&&x<=t[i-1]))){$('vgMsg').textContent='Rakamları kontrol et: yıl, brüt > net, dilimler artan sırada olmalı.';return}
