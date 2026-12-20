@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="a06ed26fb3",shown=0;
+(function(){var B="ad4978d9ef",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -72,6 +72,14 @@ header{padding:18px 16px 6px;align-items:center;max-width:760px;margin:0 auto;di
 .gbadge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .gear svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .today i{display:inline-block;font-style:normal;margin-top:4px;padding:5px 14px;border-radius:99px;font-size:16px;font-weight:800}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.kart .kr1{display:flex;gap:10px;align-items:center}.kart .ki{font-size:22px}.kart b{font-size:15px}.kart small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.kart small.yak{color:#ffb74d}.kart small.bit{color:#ff6b6b}
+.kart .kr2{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.kart label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
+.kart input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--c2);color:var(--ink);padding:0 10px;font-size:15px;font-family:inherit}
+.kart button{min-height:42px;border:0;border-radius:10px;background:var(--c2);color:var(--ink);font-weight:800;padding:0 12px}
+.kseri{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:8px 10px 8px 12px;border-radius:12px;background:#ffb74d1f;border:1px solid #ffb74d55;color:var(--ink);font-size:13px;font-weight:700}
+.kseri.bit{background:#ff6b6b1f;border-color:#ff6b6b66}.kseri span{flex:1}.kseri button{border:0;background:none;color:var(--acc);font-weight:800;font-size:13px;min-height:32px;padding:0 6px}.kseri #kSeriX{color:var(--mut)}
 .tabs{display:flex;gap:6px;padding:12px 12px;max-width:760px;margin:0 auto;position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 80%,transparent)}
 .tabs button{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--mut);font-family:Oswald,sans-serif;font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .tabs button[aria-selected=true]{background:var(--acc);color:#1a0d05;font-weight:700}
@@ -91,6 +99,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <h1 class="logo"><img src="img/logo.webp" alt="Denizli Özel Güvenlik Topluluğu" width="480" height="480"></h1>
 <div class="hr"><button class="gear" id="gearBtn" aria-label="Hesabım ve ayarlar"><span class="gbadge" id="gBadge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button><div class="today" id="hdrShift"></div></div>
 </header>
+<div class="kseri" id="kSeri" hidden><span id="kSeriT"></span><button id="kSeriGo">Gör</button><button id="kSeriX" aria-label="Kapat">✕</button></div>
 <nav class="tabs" role="tablist">
 <button role="tab" id="t-spor" aria-selected="true">Spor</button>
 <button role="tab" id="t-vardiya" aria-selected="false">Vardiya</button>
@@ -209,7 +218,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 .srow button:disabled{opacity:.4}
 </style>
 <section id="p-vardiya" hidden>
-<div class="sub"><button id="v-takvim" aria-pressed="true">Takvim</button><button id="v-maas" aria-pressed="false">Maaş</button><button id="v-alarm" aria-pressed="false">Alarm</button></div>
+<div class="sub"><button id="v-takvim" aria-pressed="true">Takvim</button><button id="v-maas" aria-pressed="false">Maaş</button></div>
 <div id="lv-takvim">
 <button class="setup" id="setupBtn"><span>Vardiya düzenim</span><b id="patName"></b><em>Değiştir</em></button>
 <div class="now" id="now"></div>
@@ -292,56 +301,6 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <div class="tot" id="tot"></div>
 <details class="kesD" id="kesD" hidden><summary>Ekler ve kesintiler</summary><div class="kesR" id="kesR"></div></details>
 <p class="pnote">Tahmini hesaptır. Kesin tutar için bordronu kontrol et.</p>
-</div>
-</div>
-<div id="lv-alarm" hidden>
-<div class="alock" role="note"><div><span class="bt">BETA</span><b>Devriye alarmı uygulama sürümünde aktif edilecek</b><small>Şu an test aşamasındayız. Uygulama çıkınca alarm tam olarak çalışacak.</small></div></div>
-<style>
-#lv-alarm{position:relative;min-height:420px}
-#lv-alarm>:not(style):not(.alock){filter:blur(6px);pointer-events:none;user-select:none;-webkit-user-select:none;opacity:.55}
-.alock{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:center;padding-top:110px}
-.alock div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;text-align:center;max-width:300px;box-shadow:0 10px 30px #0006}
-.alock .bt{display:inline-block;background:var(--acc);color:#1a0d05;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.06em;font-size:13px;border-radius:99px;padding:3px 12px;margin-bottom:10px}
-.alock b{display:block;font-size:18px;line-height:1.3}
-.alock small{display:block;color:var(--mut);font-weight:600;font-size:14px;margin-top:6px}
-.info{display:inline-flex;align-items:center;gap:8px;width:auto;background:var(--ab);border:1px solid #ff7a3d88;border-radius:99px;padding:4px 12px 4px 4px;font-size:13px;color:var(--ink);text-align:left;margin-bottom:12px}
-.info .ex{flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#1a0d05;font-family:Oswald,sans-serif;font-size:15px;font-weight:700;display:grid;place-items:center;animation:pl2 3s infinite}
-@keyframes pl2{0%{box-shadow:0 0 0 0 #ff7a3d99}70%{box-shadow:0 0 0 5px #ff7a3d00}100%{box-shadow:0 0 0 0 #ff7a3d00}}
-.itxt{background:var(--ab);border-radius:14px;padding:12px 14px;margin:-4px 0 14px;font-size:15px;font-weight:600}
-.itxt ol{margin:6px 0 0;padding-left:20px}
-.tg{display:flex;gap:8px}
-.tg button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--bd);background:var(--c0);color:var(--mut);font-weight:800}
-.tg button[aria-pressed=true].G{background:#ffc94a;color:#241b00;border-color:#ffc94a}
-.tg button[aria-pressed=true].N{background:#000;color:#fff;border-color:#777}
-.prev{margin-top:14px;background:var(--c0);border-radius:14px;padding:12px 14px}
-.prev h4{margin:0 0 6px;font-size:14px;color:var(--mut)}
-.prev p{margin:2px 0;font-weight:800}
-.prev .tms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.prev .tms span{background:var(--c2);border-radius:8px;padding:3px 9px;font-family:Oswald,sans-serif;font-size:17px}
-.amsg{font-size:14px;font-weight:700;margin:10px 2px 0;color:var(--mut)}
-.beep{width:100%;min-height:48px;margin-top:10px;border-radius:14px;border:2px solid var(--bd);background:transparent;color:var(--ink);font-weight:800}
-.beep[aria-pressed=true]{border-color:#2e9e4f;color:#7be39a}
-.ring{position:fixed;left:12px;right:12px;top:12px;z-index:9;background:var(--acc);color:#1a0d05;border-radius:18px;padding:16px;font-family:Oswald,sans-serif;font-size:26px;text-transform:uppercase;text-align:center;box-shadow:0 10px 30px #000a;border:0;width:auto}
-</style>
-<button class="info" id="aInfoBtn" aria-expanded="false"><span class="ex" aria-hidden="true">!</span><b>Bildirimlere izin ver</b></button>
-<div class="itxt" id="aInfo" hidden>Uygulama sürümünde bu düğme telefonun bildirim ayarını açacak. Şimdilik bildirim için aşağıdaki “Takvime ekle”yi kullan; alarmlar sadece çalıştığın günlere kurulur.</div>
-<div class="pay">
-<h3>Devriye alarmı</h3>
-<div class="fields">
-<p class="grp">Hangi vardiyalarda</p>
-<div class="tg full" style="grid-column:1/-1"><button class="G" id="a-G" aria-pressed="true">Gündüz</button><button class="N" id="a-N" aria-pressed="true">Gece</button></div>
-<label>Kaç saatte bir<select id="a-ev"><option value="1">1 saat</option><option value="2">2 saat</option><option value="3">3 saat</option><option value="4">4 saat</option><option value="6">6 saat</option></select></label>
-<label>Kaç dakika önce<select id="a-pre"><option value="0">Tam saatinde</option><option value="5">5 dakika</option><option value="10">10 dakika</option><option value="15">15 dakika</option><option value="30">30 dakika</option></select></label>
-<label id="w-fG">Gündüz ilk devriye<input type="time" id="a-fG"></label>
-<label id="w-fN">Gece ilk devriye<input type="time" id="a-fN"></label>
-<label>Bildirim sesi<select id="a-snd"><option value="tring">Tring</option><option value="zil">Çift zil</option><option value="bip">Kısa bip</option></select></label>
-<button class="beep" id="aTry" style="margin-top:auto">Sesi dinle</button>
-<label class="full" style="grid-column:1/-1">Kaç gün için<select id="a-days"><option value="7">1 hafta</option><option value="14">2 hafta</option><option value="30">1 ay</option><option value="60">2 ay</option></select></label>
-</div>
-<div class="prev" id="aPrev"></div>
-<button class="calcBtn" id="aIcs">Takvime ekle</button>
-<p class="amsg" id="aMsg"></p>
-<button class="beep" id="aBeep" aria-pressed="false">Sayfa açıkken sesli uyar: Kapalı</button>
 </div>
 </div>
 </section>
@@ -627,7 +586,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <h1 id="obT">Nöbete<br><em>hazır mısın?</em></h1>
 <div class="feat">
 <div><i style="background:#2e9e4f"><svg viewBox="0 0 24 24" stroke="#fff"><circle cx="13" cy="4.5" r="2"/><path d="M7 21l3-6 3 2v5M10 15l1-6 4 3 3 1M11 9l-4 1-1 3"/></svg></i>Sağlıklı nöbet</div>
-<div><i style="background:#ffc94a"><svg viewBox="0 0 24 24" stroke="#241b00"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Vardiya, maaş ve alarm</div>
+<div><i style="background:#ffc94a"><svg viewBox="0 0 24 24" stroke="#241b00"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i>Vardiya ve maaş hesabı</div>
 <div><i style="background:#ff7a3d"><svg viewBox="0 0 24 24" stroke="#1a0d05"><path d="M5 18l-1 3 4-2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M8 10h8M8 13h5"/></svg></i>Nöbet sohbeti</div>
 </div>
 <div class="seg obm" id="obMode"><button id="obNew" aria-pressed="true">Yeni hesap</button><button id="obLog" aria-pressed="false">Giriş yap</button></div>
@@ -645,6 +604,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <div class="acc"><div class="av" id="pAv">?</div><div style="flex:1"><b class="pname" id="pAd">—</b><small id="pJoin"></small></div></div>
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
+<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, yaklaşınca hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
 <div class="myrank" id="myRank" hidden></div>
 <div id="ladder" hidden></div>
@@ -655,7 +615,6 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 </div>
 <div id="pp-ayar" hidden>
 <div class="row2"><div style="flex:1"><b>Ses</b><small>Alarm ve uyarı sesleri</small><input type="range" class="vol" id="sVol" min="0" max="100" step="5" aria-label="Ses seviyesi"></div><label class="sw"><input type="checkbox" id="sSes" aria-label="Ses"><i></i></label></div>
-<div class="row2"><div><b>Bildirimler</b><small>Devriye uyarıları</small></div><label class="sw"><input type="checkbox" id="sBild" aria-label="Bildirimler"><i></i></label></div>
 <div class="row2"><div><b>Karanlık mod</b><small>Kapalıyken beyaz tema</small></div><label class="sw"><input type="checkbox" id="sDark" aria-label="Karanlık mod"><i></i></label></div>
 <div class="row2"><div><b>Uygulamayı güncelle</b><small id="sUpdMsg">En son sürümü hemen yükler</small></div><button class="upd" id="sUpd">Güncelle</button></div>
 </div>
@@ -665,6 +624,11 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <h3 class="yh">Cezalılar</h3><div id="yCz"></div>
 <h3 class="yh">Öneri ve şikayetler</h3><div id="yFb"></div>
 <h3 class="yh">Onaylananlar</h3><div id="yOk"></div>
+<h3 class="yh">Vergi ve asgari ücret</h3>
+<div class="vgf"><p class="pmsg" style="margin-top:0">Her yıl ocakta yeni rakamları haberlerden bakıp buraya gir. Girilmeyen yıl için son girilen yılın rakamları kullanılır.</p>
+<div class="vgg"><label>Yıl<input id="vgY" inputmode="numeric"></label><label>Brüt asgari ücret<input id="vgAB" inputmode="decimal"></label><label>Net asgari ücret<input id="vgAN" inputmode="decimal"></label><label>1. dilim sınırı (%15)<input id="vgT0" inputmode="numeric"></label><label>2. dilim sınırı (%20)<input id="vgT1" inputmode="numeric"></label><label>3. dilim sınırı (%27, ücretliler)<input id="vgT2" inputmode="numeric"></label><label>4. dilim sınırı (%35)<input id="vgT3" inputmode="numeric"></label></div>
+<button class="calcBtn" id="vgSave">Kaydet</button><p class="pmsg" id="vgMsg"></p><div id="vgList"></div></div>
+<style>.vgg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vgg label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}.vgg input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--c2);color:var(--ink);padding:0 10px;font-size:15px}#vgList div{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}</style>
 </div>
 <div id="pp-oneri" class="fb" hidden>
 <div class="seg"><button id="fOneri" aria-pressed="true">Öneri</button><button id="fSikayet" aria-pressed="false">Şikayet</button></div>
@@ -747,9 +711,9 @@ for(const g of ['nobet','bel','guc'])document.getElementById('g-'+g).innerHTML=X
 const $=id=>document.getElementById(id);
 let sub='nobet';
 const setSub=s=>{sub=s;for(const u of ['nobet','ev']){$('s-'+u).setAttribute('aria-pressed',u===s);$('l-'+u).hidden=u!==s};try{localStorage.setItem('eka-sub',s)}catch(e){}};
-const setV=s=>{for(const u of ['takvim','maas','alarm']){$('v-'+u).setAttribute('aria-pressed',u===s);$('lv-'+u).hidden=u!==s}try{localStorage.setItem('eka-vsub',s)}catch(e){}};
-$('v-takvim').addEventListener('click',()=>setV('takvim'));$('v-maas').addEventListener('click',()=>setV('maas'));$('v-alarm').addEventListener('click',()=>setV('alarm'));
-try{const v=localStorage.getItem('eka-vsub');if(v==='maas'||v==='alarm')setV(v)}catch(e){}
+const setV=s=>{for(const u of ['takvim','maas']){$('v-'+u).setAttribute('aria-pressed',u===s);$('lv-'+u).hidden=u!==s}try{localStorage.setItem('eka-vsub',s)}catch(e){}};
+$('v-takvim').addEventListener('click',()=>setV('takvim'));$('v-maas').addEventListener('click',()=>setV('maas'));
+try{const v=localStorage.getItem('eka-vsub');if(v==='maas')setV(v)}catch(e){}
 $('warnBtn').addEventListener('click',()=>{const t=$('wtxt'),o=t.hidden;t.hidden=!o;$('warnBtn').setAttribute('aria-expanded',o)});
 $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventListener('click',()=>setSub('ev'));
 const tabs=['spor','vardiya','sohbet','oyun'];
@@ -782,11 +746,12 @@ const nice=s=>{const[a,b,c]=pr(s);return c+' '+AY[b-1]+yr(a)+', '+GUN[(dow(s)+1)
 const today=()=>{const x=new Date();return ds(x.getFullYear(),x.getMonth(),x.getDate())};
 /* Resmi tatiller */
 const FIX=[['01-01','Yılbaşı'],['04-23','Ulusal Egemenlik ve Çocuk Bayramı'],['05-01','Emek ve Dayanışma Günü'],['05-19','Atatürk’ü Anma, Gençlik ve Spor Bayramı'],['07-15','Demokrasi ve Millî Birlik Günü'],['08-30','Zafer Bayramı'],['10-28','Cumhuriyet Bayramı arifesi',1],['10-29','Cumhuriyet Bayramı']];
-const DIN={2026:[['03-19','03-20',3,'Ramazan'],['05-26','05-27',4,'Kurban']],2027:[['03-08','03-09',3,'Ramazan'],['05-15','05-16',4,'Kurban']]};
+/* Dini bayramlar 2026–2060: Diyanet'in hilal ölçütüne (ufuk yüksekliği ≥5°, elongasyon ≥8°) göre gökbilim hesabı; 2019–2027 resmi tarihleriyle birebir doğrulandı. Biçim: YYAAGG + R(Ramazan, 3 gün) / K(Kurban, 4 gün), ilk gün */
+const DINS='260320R 260527K 270309R 270516K 280226R 280505K 290214R 290424K 300203R 300413K 310124R 310402K 320114R 320321K 330102R 330311K 331223R 340301K 341212R 350218K 351201R 360207K 361119R 370126K 371108R 380115K 381029R 390105K 391019R 391225K 401007R 401214K 410926R 411204K 420915R 421123K 430904R 431112K 440824R 441031K 450814R 451020K 460803R 461010K 470724R 470930K 480712R 480918K 490701R 490907K 500620R 500827K 510610R 510816K 520529R 520805K 530519R 530726K 540509R 540715K 550428R 550705K 560416R 560623K 570405R 570612K 580325R 580601K 590315R 590522K 600303R 600510K'.split(' ').map(x=>({d:'20'+x.slice(0,2)+'-'+x.slice(2,4)+'-'+x.slice(4,6),n:x[6]==='R'?'Ramazan':'Kurban',g:x[6]==='R'?3:4}));
 const HC={};
 const hols=y=>{if(HC[y])return HC[y];const m={};const put=(d,n,h)=>{const k=y+'-'+d;m[k]=m[k]?{n:m[k].n+' · '+n,h:m[k].h&&h}:{n,h:!!h}};
  for(const f of FIX)put(f[0],f[1],f[2]);
- for(const r of DIN[y]||[]){put(r[0],r[3]+' Bayramı arifesi',1);for(let i=0;i<r[2];i++){const s=add(y+'-'+r[1],i);put(s.slice(5),r[3]+' Bayramı '+(i+1)+'. gün')}}
+ for(const r of DINS){if(Math.abs(+r.d.slice(0,4)-y)>1)continue;const ar=add(r.d,-1);if(+ar.slice(0,4)===y)put(ar.slice(5),r.n+' Bayramı arifesi',1);for(let i=0;i<r.g;i++){const s=add(r.d,i);if(+s.slice(0,4)===y)put(s.slice(5),r.n+' Bayramı '+(i+1)+'. gün')}}
  return HC[y]=m};
 const hol=s=>hols(pr(s)[0])[s];
 /* Düzen */
@@ -825,7 +790,6 @@ const render=()=>{
  for(let d=1;d<=len;d++){const s=ds(vy,vm,d),y=sh(s),hh=hol(s);if(hh)hl.push(`<li><b>${d} ${AY[vm]}</b> ${hh.n}${hh.h?' (yarım gün)':''}</li>`);
   g+=`<button class="${y.k}${s===t?' td':''}${y.ch?' ch':''}${hh?' rt':''}" data-d="${s}" aria-label="${nice(s)}: ${lab(y)}${hh?', resmi tatil':''}">${d}<span>${NM[y.k]}</span>${hh?'<em>'+(hh.h?'Arife':'Resmî')+'</em>':''}</button>`}
  $('grid').innerHTML=g;
-aRender();
  $('hlist').innerHTML=hl.length?'<h4>Bu ayın resmi tatilleri</h4><ul>'+hl.join('')+'</ul>':'';
  calc()};
 /* ---- Maaş ---- */
@@ -839,9 +803,12 @@ const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?
 const tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const sa=n=>(Math.round(n*10)/10).toLocaleString('tr-TR')+' saat';
 /* 2026 ücretli gelir vergisi tarifesi + asgari ücret istisnası */
-const TRF=[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[Infinity,.40]];
+/* Vergi ve asgari ücret: yıl yıl. Yeni yıl rakamları Yönetim panelinden girilir (kod gerekmez). */
+const VG={2026:{t:[190000,400000,1500000,5300000],ab:33030,an:28075.5}};let VGy=2026,VGeski=false;
+let TRF=[[190000,.15],[400000,.20],[1500000,.27],[5300000,.35],[Infinity,.40]];
 const gvT=x=>{let t=0,lo=0;for(const[hi,r]of TRF){if(x<=lo)break;t+=(Math.min(x,hi)-lo)*r;lo=hi}return t};
-const ASG_B=33030,ASG_M=28075.5;
+let ASG_B=33030,ASG_M=28075.5;
+const vgSet=y=>{const ys=Object.keys(VG).map(Number).sort((a,b)=>a-b);let k=ys[0];for(const v of ys)if(v<=y)k=v;if(y<ys[0])k=ys[0];const v=VG[k];VGy=k;VGeski=k!==y;TRF=[[v.t[0],.15],[v.t[1],.20],[v.t[2],.27],[v.t[3],.35],[Infinity,.40]];ASG_B=v.ab;ASG_M=v.an};
 const dilim=c=>{for(const[hi,r]of TRF)if(c<hi)return r;return .4};
 const brutNet=(G,mo)=>{const mat=G*.85,prev=mat*(mo-1);const ex=gvT(ASG_M*mo)-gvT(ASG_M*(mo-1));const gv=Math.max(0,gvT(prev+mat)-gvT(prev)-ex);const dv=Math.max(0,G-ASG_B)*.00759;return{sgk:G*.15,gv,dv,net:G-G*.15-gv-dv,dl:dilim(prev+mat)}};
 const netBrut=N=>{let lo=N,hi=N*2;for(let i=0;i<60;i++){const md=(lo+hi)/2;if(brutNet(md,1).net<N)lo=md;else hi=md}return(lo+hi)/2};
@@ -882,7 +849,7 @@ const calc=()=>{
  $('res').innerHTML=rows.map(r=>`<div${r[2]?' class="'+r[2]+'"':''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
  const kd=$('kesD');
  if(!maas){$('tot').innerHTML=`<small>Toplamı görmek için yukarıya aylık maaşını yaz.</small>`;kd.hidden=true;return}
- const mo=vm+1,isN=pay.tur==='net';
+ vgSet(vy);const mo=vm+1,isN=pay.tur==='net';
  const G0=isN?netBrut(maas):maas,hr=G0/225,kat=num(pay.kat)||1.5;
  const fmG=fm*hr*kat,tatG=tat*G0/30,GT=G0+fmG+tatG;
  const r=brutNet(GT,mo);let yil=0;for(let k=1;k<=12;k++){const q=brutNet(GT,k);yil+=q.gv+q.dv}
@@ -904,7 +871,7 @@ const calc=()=>{
  K.push(['Saatlik brüt ücret (brüt ÷ 225)',f2(hr)]);
  K.push(['Yıllık vergi (tahmini)',tl(yil)]);
  $('kesR').innerHTML=K.map(x=>`<div${x[2]?' class="'+x[2]+'"':''}><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')+
-  `<p>Hesap brüt üzerinden yapılır. Vergi 2026 tarifesi ve asgari ücret istisnasıyla, yıl başından beri aynı kazançla çalıştığın varsayılarak tahminidir. Resmî tatilde çalışılan her gün için bir günlük ek ücret (arifede yarım gün) eklenir.</p>`;
+  (VGeski?`<p style="color:#ffb74d">${vy} vergi rakamları henüz girilmedi, ${VGy} rakamlarıyla hesaplandı.</p>`:'')+`<p>Hesap brüt üzerinden yapılır. Vergi ${VGy} tarifesi ve asgari ücret istisnasıyla, yıl başından beri aynı kazançla çalıştığın varsayılarak tahminidir. Resmî tatilde çalışılan her gün için bir günlük ek ücret (arifede yarım gün) eklenir.</p>`;
  kd.hidden=false};
 let pref=null,pt=null;
 $('calcBtn').addEventListener('click',()=>{calc();const t=$('tot');t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');t.scrollIntoView({behavior:'smooth',block:'center'})});
@@ -936,43 +903,8 @@ $('shDel').addEventListener('click',()=>{delete plan.s[cur];delete plan.r[cur];c
 $('shX').addEventListener('click',close);$('shade').addEventListener('click',()=>{close();$('setup').hidden=true});
 let arm=false;
 $('reset').addEventListener('click',()=>{if(!arm){arm=true;$('reset').textContent='Emin misin? Tekrar bas';setTimeout(()=>{arm=false;$('reset').textContent='Tüm değişiklikleri sil'},4000);return}arm=false;$('reset').textContent='Tüm değişiklikleri sil';plan.r={};plan.s={};render();save()});
-/* Devriye alarmı */
-const patrols=(s,k)=>{const x=plan.hrs[k];if(!x)return[];const st=mins(x.s),L=dur(k)*60,ev=num(plan.al.ev)*60;let off=(mins(plan.al['f'+k]||x.s)-st+1440)%1440;const o=[];
- while(off<L&&ev>0){const t=st+off;o.push({d:add(s,Math.floor(t/1440)),m:t%1440});off+=ev}return o};
-const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
-const upcoming=n=>{const o=[],t=today();for(let i=-1;i<n;i++){const s=add(t,i),x=sh(s);if(x.k!=='T'&&plan.al.on[x.k])for(const p of patrols(s,x.k))o.push({...p,k:x.k})}return o};
-const nowKey=()=>{const x=new Date();return ds(x.getFullYear(),x.getMonth(),x.getDate())+' '+hm(x.getHours()*60+x.getMinutes())};
-const aRender=()=>{const A=plan.al;
- for(const k of ['G','N'])$('a-'+k).setAttribute('aria-pressed',!!A.on[k]);
- for(const k of ['ev','pre','fG','fN','days','snd']){const el=$('a-'+k);if(el!==document.activeElement)el.value=String(A[k])}
- const has=k=>(plan.wk||plan.cy).includes(k);$('w-fN').hidden=!has('N');$('a-N').hidden=!has('N');
- const list=upcoming(3).filter(p=>(p.d+' '+hm(p.m))>=nowKey());
- const nxt=list[0];
- const byDay={};for(const p of list.slice(0,24)){(byDay[p.d]=byDay[p.d]||[]).push(hm(p.m))}
- $('aPrev').innerHTML=nxt?`<h4>Sıradaki devriye</h4><p>${nice(nxt.d)} · ${hm(nxt.m)}${num(A.pre)?` (bildirim ${A.pre} dk önce)`:''}</p>`+Object.entries(byDay).slice(0,2).map(([d,ts])=>`<h4 style="margin-top:10px">${nice(d)}</h4><div class="tms">${ts.map(t=>`<span>${t}</span>`).join('')}</div>`).join(''):'<h4>Önümüzdeki günlerde devriye yok</h4><p>Vardiya seçimini kontrol et.</p>';
- const cnt=upcoming(num(A.days)).filter(p=>(p.d+' '+hm(p.m))>=nowKey()).length;$('aIcs').textContent=`Takvime ekle (${cnt} alarm)`};
-const aSave=()=>{aRender();save()};
-for(const k of ['G','N'])$('a-'+k).addEventListener('click',()=>{plan.al.on[k]=!plan.al.on[k];aSave()});
-for(const k of ['ev','pre','fG','fN','days','snd'])$('a-'+k).addEventListener('change',e=>{plan.al[k]=e.target.value;aSave()});
-$('aInfoBtn').addEventListener('click',()=>{const t=$('aInfo'),o=t.hidden;t.hidden=!o;$('aInfoBtn').setAttribute('aria-expanded',o)});
-const icsDt=(d,m)=>d.replace(/-/g,'')+'T'+p2(Math.floor(m/60))+p2(m%60)+'00';
-$('aIcs').addEventListener('click',async()=>{
- const A=plan.al,list=upcoming(num(A.days)).filter(p=>(p.d+' '+hm(p.m))>=nowKey());
- if(!list.length){$('aMsg').textContent='Eklenecek devriye yok.';return}
- const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
- let c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//EKA//Devriye//TR\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n';
- list.forEach((p,i)=>{const e=p.m+15,ed=e>=1440?add(p.d,1):p.d;
-  c+=`BEGIN:VEVENT\r\nUID:eka-${p.d}-${p.m}-${i}@eka\r\nDTSTAMP:${st}\r\nDTSTART:${icsDt(p.d,p.m)}\r\nDTEND:${icsDt(ed,e%1440)}\r\nSUMMARY:Devriye saati · ${hm(p.m)}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Devriye saatin geldi · ${hm(p.m)}\r\nTRIGGER:-PT${num(A.pre)}M\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
- c+='END:VCALENDAR\r\n';
- const dl=window.EKA&&EKA.use?await EKA.use('downloads'):null;
- if(!dl){$('aMsg').textContent='Bu görünümde dosya indirilemiyor. Sayfayı Safari’de aç.';return}
- try{await dl.save({filename:'devriye-alarmlari.ics',data:c});$('aMsg').textContent=`${list.length} alarm hazır. Dosyayı aç, “Tümünü Ekle” de.`}catch(e){$('aMsg').textContent='İndirme yapılmadı.'}});
-let ac=null,rung={};
-const SND={tring:[[1318,.0,.12],[1760,.12,.35]],zil:[[988,0,.25],[988,.35,.25]],bip:[[880,0,.15]]};
-const beep=()=>{if(!ac||!prof.ses)return;const V=.45*Math.max(.02,prof.vol/100);const t=ac.currentTime;for(let r=0;r<2;r++)for(const[f,s,l]of SND[plan.al.snd]||SND.tring){const st=t+r*.9+s,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(V,st+.015);g.gain.exponentialRampToValueAtTime(.0001,st+l);o.connect(g).connect(ac.destination);o.start(st);o.stop(st+l+.05)}};
-$('aTry').addEventListener('click',()=>{try{const was=!!ac;if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();beep();if(!was&&$('aBeep').getAttribute('aria-pressed')!=='true')setTimeout(()=>{if($('aBeep').getAttribute('aria-pressed')!=='true'&&ac){ac.close();ac=null}},2500)}catch(e){}});
-$('aBeep').addEventListener('click',()=>{try{if(ac){ac.close();ac=null}else{ac=new(window.AudioContext||window.webkitAudioContext)();beep()}}catch(e){ac=null}$('aBeep').setAttribute('aria-pressed',!!ac);$('aBeep').textContent='Sayfa açıkken sesli uyar: '+(ac?'Açık':'Kapalı')});
-setInterval(()=>{const n=new Date(),k=nowKey();for(const p of upcoming(2)){const m=p.m-num(plan.al.pre),dd=m<0?add(p.d,-1):p.d,key=dd+' '+hm((m+1440)%1440);if(key===k&&!rung[key+p.m]&&prof.bild&&!document.querySelector('.alock')){rung[key+p.m]=1;beep();const r=document.createElement('button');r.className='ring';r.textContent='Devriye saati · '+hm(p.m);r.onclick=()=>r.remove();document.body.appendChild(r);setTimeout(()=>r.remove(),60000)}}},15000);
+/* Ses */
+let ac=null;const beep=()=>{if(!ac||!prof.ses)return;try{const V=.4*Math.max(.02,prof.vol/100),t=ac.currentTime;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=1046;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(V,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}};
 /* Hesap ve ayarlar */
 const PDEF={ad:'',adKey:'',uid:'',kural:false,onb:false,katilis:'',giris:0,son:0,ses:true,vol:80,bild:true,dark:true};
 let prof={...PDEF},pdoc=null,me=null,isAdmin=false,auth=null;
@@ -984,7 +916,7 @@ const visit=p=>{const now=Date.now(),d=today();if(!p.katilis)p.katilis=d;if(p.xp
 const profSave=()=>{try{localStorage.setItem('eka-profil',JSON.stringify(prof))}catch(e){}if(pdoc)pdoc.set({...prof}).catch(()=>{})};
 const applyTheme=()=>{document.documentElement.dataset.eka=prof.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=prof.dark?'#0e1113':'#f3f5f4'};
 const shortDate=s=>{if(!s)return'—';const[a,b,c]=pr(s);return c+' '+AY[b-1]+' '+a};
-const pRender=()=>{
+const pRender=()=>{try{kRender()}catch(e){}
  $('pAd').textContent=prof.ad||'—';
  $('pAv').textContent=(prof.ad||'?').trim().charAt(0).toLocaleUpperCase('tr-TR')||'?';try{const ic=eqIt(me,'ic');if(ic)$('pAv').innerHTML=icH(ic.id);const ab=abBg(me);$('pAv').style.background=ab||'';const f=eqIt(me,'fr');$('pAv').className='av'+(f?frFl(f):'')}catch(e){}
  $('pJoin').textContent=prof.katilis?'Katılış: '+shortDate(prof.katilis):'';
@@ -993,14 +925,14 @@ const pRender=()=>{
  try{rRender()}catch(e){}
  const nx=LV[i+1],pc=nx?Math.min(100,(g-LV[i][1])/(nx[1]-LV[i][1])*100):100;
  $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];{const adm=ADMS.has(me),cur=nx?g-LV[i][1]:0,need=nx?nx[1]-LV[i][1]:0;$('pLvl').innerHTML=`<small>Seviye ${i+1} / ${LV.length}</small><h3>${LV[i][0]}</h3>`+(adm?`<p>Yönetici · en üst seviye</p>`:need?`<div class="lb"><i style="width:${pc}%"></i></div><p>${Math.round(cur).toLocaleString('tr-TR')} / ${need.toLocaleString('tr-TR')} puan</p>`:`<p>En üst seviye</p>`)+`<p>🪙 ${Math.round(prof.jt||0).toLocaleString('tr-TR')} jeton</p>`}
- $('sSes').checked=!!prof.ses;$('sVol').value=prof.vol;$('sVol').disabled=!prof.ses;$('sBild').checked=!!prof.bild;$('sDark').checked=!!prof.dark};
-const pTab=t=>{if(t==='yon'){prof.ySeen0=prof.ySeen||0;prof.ySeen=Date.now();profSave();yDraw()}for(const u of ['hesap','ayar','oneri','yon']){$('pt-'+u).setAttribute('aria-pressed',u===t);$('pp-'+u).hidden=u!==t}$('pTitle').textContent={hesap:'Hesabım',ayar:'Ayarlar',oneri:'Öneri ve şikayet',yon:'Yönetim'}[t]};
+ $('sSes').checked=!!prof.ses;$('sVol').value=prof.vol;$('sVol').disabled=!prof.ses;$('sDark').checked=!!prof.dark};
+const pTab=t=>{if(t==='yon'){prof.ySeen0=prof.ySeen||0;prof.ySeen=Date.now();profSave();yDraw();try{vgFill()}catch(e){}}for(const u of ['hesap','ayar','oneri','yon']){$('pt-'+u).setAttribute('aria-pressed',u===t);$('pp-'+u).hidden=u!==t}$('pTitle').textContent={hesap:'Hesabım',ayar:'Ayarlar',oneri:'Öneri ve şikayet',yon:'Yönetim'}[t]};
 for(const u of ['hesap','ayar','oneri','yon'])$('pt-'+u).addEventListener('click',()=>pTab(u));
 $('gearBtn').addEventListener('click',()=>{pRender();$('panel').hidden=false});
 $('pClose').addEventListener('click',()=>{$('panel').hidden=true});
 $('sSes').addEventListener('change',()=>{prof.ses=$('sSes').checked;$('sVol').disabled=!prof.ses;profSave()});
 $('sVol').addEventListener('change',()=>{prof.vol=+$('sVol').value;profSave();if(prof.ses){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();beep()}catch(e){}}});
-$('sBild').addEventListener('change',()=>{prof.bild=$('sBild').checked;profSave()});
+
 $('sDark').addEventListener('change',()=>{prof.dark=$('sDark').checked;applyTheme();profSave()});
 $('sUpd').addEventListener('click',()=>{$('sUpd').disabled=true;$('sUpdMsg').textContent='Güncelleniyor…';setTimeout(()=>{if(window.EKA)location.replace(location.pathname+'?v='+Date.now());else location.reload()},300)});
 let fType='Öneri';
@@ -1090,7 +1022,7 @@ const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHei
 const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
 const chatStart=()=>{if(chatSub||!db)return;chatSub=1;rxStart();czStart();if(isAdmin)yStart();
- try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0,r:v.r||{},eq:v.eq||{}}}profs=o;drawMsgs();rRender();try{gRek()}catch(e){}try{usDraw()}catch(e){}},()=>{})}catch(e){}
+ try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(idOf(d)==='_vergi'&&v&&v.y){try{for(const k in v.y){const z=v.y[k];if(z&&z.t&&z.t.length===4&&z.ab&&z.an)VG[k]={t:z.t.map(Number),ab:+z.ab,an:+z.an}}try{calc()}catch(e){}}catch(e){}continue}if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0,r:v.r||{},eq:v.eq||{}}}profs=o;drawMsgs();rRender();try{gRek()}catch(e){}try{usDraw()}catch(e){}},()=>{})}catch(e){}
  try{db.collection('sohbet').onSnapshot(q=>{const o=[],L={};for(const d of q.docs){const id=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;L[id]=v.list;for(const m of v.list)if(m&&m.m)o.push({id:id+':'+m.k,uid:id,k:m.k,m:m.m,t:m.t})}lists=L;msgs=o.sort((a,b)=>a.t-b.t).slice(-150);drawMsgs()},()=>{$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'})}catch(e){$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'}};
 const warn=t=>{$('cWarn').textContent=t;if(t)setTimeout(()=>{if($('cWarn').textContent===t)$('cWarn').textContent=''},5000)};
 const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
@@ -1135,6 +1067,32 @@ document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))popClose()
 $('msgs').addEventListener('scroll',()=>{if(pop)popClose()});
 let rxSub=null;
 const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+2*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
+/* ÖG kimlik kartı hatırlatma */
+const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
+const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
+const kRender=()=>{const d=prof.kart||'',n=kGun(d);$('kartT').value=d;
+ const e=$('kartKal');e.className=n==null?'':n<0?'bit':n<=90?'yak':'';e.textContent=n==null?'Bitiş tarihini gir, yaklaşınca hatırlatayım':nice(d)+' · '+kSure(n);
+ const sr=$('kSeri');const kap=(prof.kartX||0)>Date.now();
+ if(n!=null&&n<=90&&!kap){sr.hidden=false;sr.className='kseri'+(n<0?' bit':'');$('kSeriT').textContent='🪪 '+(n<0?'Kimlik kartının süresi doldu!':'Kimlik kartının bitmesine '+n+' gün kaldı. Yenileme eğitimini unutma.')}else sr.hidden=true};
+$('kartT').addEventListener('change',()=>{prof.kart=$('kartT').value||'';prof.kartX=0;profSave();kRender();$('kartMsg').textContent=prof.kart?'Kaydedildi. Telefonuna hatırlatma için “Takvime ekle”ye bas.':''});
+$('kSeriX').addEventListener('click',()=>{prof.kartX=Date.now()+7*864e5;profSave();kRender()});
+$('kSeriGo').addEventListener('click',()=>{try{$('gearBtn').click()}catch(e){}setTimeout(()=>{try{pTab('hesap');$('kartBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},150)});
+$('kartIcs').addEventListener('click',async()=>{const d=prof.kart;if(!d){$('kartMsg').textContent='Önce bitiş tarihini seç.';return}
+ const ev=[[90,'Kimlik kartının bitmesine 3 ay kaldı'],[60,'Kimlik kartının bitmesine 2 ay kaldı'],[30,'Kimlik kartının bitmesine 1 ay kaldı'],[7,'Kimlik kartının bitmesine 1 hafta kaldı'],[0,'Kimlik kartının süresi bugün doluyor']];
+ const f=x=>x.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ let c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//EKA//Kart//TR\r\nCALSCALE:GREGORIAN\r\n';let k=0;
+ for(const[g,t]of ev){const dd=add(d,-g);if(kGun(dd)<0)continue;k++;c+=`BEGIN:VEVENT\r\nUID:eka-kart-${f(d)}-${g}@eka\r\nDTSTAMP:${st}\r\nDTSTART:${f(dd)}T090000\r\nDTEND:${f(dd)}T091500\r\nSUMMARY:🪪 ${t}\r\nDESCRIPTION:ÖG kimlik kartı bitiş tarihi: ${nice(d)}. Yenileme eğitimine zamanında kaydol.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}
+ c+='END:VCALENDAR\r\n';if(!k){$('kartMsg').textContent='Tarih geçmiş, eklenecek hatırlatma yok.';return}
+ try{const dl=window.EKA&&EKA.use?await EKA.use('downloads'):null;if(dl)await dl.save({filename:'kimlik-karti-hatirlatma.ics',data:c});else{const u=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='kimlik-karti-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}$('kartMsg').textContent=k+' hatırlatma hazır. Dosyayı aç, “Tümünü ekle” de. Her biri sabah 09:00’da telefonuna bildirim olarak gelir.'}catch(e){$('kartMsg').textContent='Dosya indirilemedi.'}});
+/* Vergi rakamları formu (yönetici) */
+const vnum=v=>{let x=String(v||'').trim().replace(/\s/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');else if(/\.\d{3}(\.|$)/.test(x))x=x.replace(/\./g,'');const n=parseFloat(x);return isFinite(n)?n:0};const vfmt=n=>Number(n).toLocaleString('tr-TR');
+const vgFill=y=>{y=+y||new Date().getFullYear();const v=VG[y]||VG[Math.max(...Object.keys(VG).map(Number))];$('vgY').value=y;$('vgAB').value=vfmt(v.ab);$('vgAN').value=vfmt(v.an);v.t.forEach((t,i)=>$('vgT'+i).value=vfmt(t));
+ $('vgList').innerHTML=Object.keys(VG).sort().reverse().map(k=>`<div><span>${k}</span><b>asgari ${tl(VG[k].ab)} brüt · dilimler ${VG[k].t.map(x=>(x/1000).toLocaleString('tr-TR')+'b').join(' / ')}</b></div>`).join('')};
+$('vgY').addEventListener('change',()=>vgFill($('vgY').value));
+$('vgSave').addEventListener('click',async()=>{const y=parseInt($('vgY').value,10),ab=vnum($('vgAB').value),an=vnum($('vgAN').value),t=[0,1,2,3].map(i=>vnum($('vgT'+i).value));
+ if(!(y>=2026&&y<=2100)||!(ab>0&&an>0&&an<ab)||t.some((x,i)=>!(x>0)||(i&&x<=t[i-1]))){$('vgMsg').textContent='Rakamları kontrol et: yıl, brüt > net, dilimler artan sırada olmalı.';return}
+ VG[y]={t,ab,an};const yy={};for(const k in VG)yy[k]=VG[k];
+ try{await db.doc('profiller/_vergi').set({y:yy});$('vgMsg').textContent=y+' rakamları kaydedildi. Herkesin hesabı güncellendi.';vgFill(y);try{calc()}catch(e){}}catch(e){$('vgMsg').textContent='Kaydedilemedi.'}});
 /* Yönetim (sadece sahibi) */
 let yReps=[],yFbs=[],yOld=[],ySub=null;
 const yNew=()=>{const s=prof.ySeen||0;return [...yReps,...yFbs.filter(x=>!x.ok)].filter(x=>x.t>s).length};
@@ -1191,7 +1149,7 @@ $('cClr').addEventListener('click',async()=>{const b=$('cClr');if(!isAdmin||!db)
 $('cRulesBtn').addEventListener('click',()=>{prof.kural=false;cRender();$('cAccept').scrollIntoView({block:'center'})});
 cRender();
 /* Giriş ekranı */
-const obShow=()=>{$('onb').hidden=!!prof.onb;if(prof.onb)document.documentElement.classList.remove('nu');if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
+const obShow=()=>{try{kRender()}catch(e){}$('onb').hidden=!!prof.onb;if(prof.onb)document.documentElement.classList.remove('nu');if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
 const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),r=src.getBoundingClientRect();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return res();
  const sp=document.createElement('div');sp.className='spl';const im=new Image();im.src=src.src;im.alt='';Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
