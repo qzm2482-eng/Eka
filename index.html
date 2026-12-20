@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="ad4978d9ef",shown=0;
+(function(){var B="0d78fedcef",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -99,7 +99,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <h1 class="logo"><img src="img/logo.webp" alt="Denizli Özel Güvenlik Topluluğu" width="480" height="480"></h1>
 <div class="hr"><button class="gear" id="gearBtn" aria-label="Hesabım ve ayarlar"><span class="gbadge" id="gBadge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button><div class="today" id="hdrShift"></div></div>
 </header>
-<div class="kseri" id="kSeri" hidden><span id="kSeriT"></span><button id="kSeriGo">Gör</button><button id="kSeriX" aria-label="Kapat">✕</button></div>
+<div class="kseri" id="kSeri" hidden><span id="kSeriT"></span><button id="kSeriGo">Takvime ekle</button><button id="kSeriX" aria-label="Kapat">✕</button></div>
 <nav class="tabs" role="tablist">
 <button role="tab" id="t-spor" aria-selected="true">Spor</button>
 <button role="tab" id="t-vardiya" aria-selected="false">Vardiya</button>
@@ -604,7 +604,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <div class="acc"><div class="av" id="pAv">?</div><div style="flex:1"><b class="pname" id="pAd">—</b><small id="pJoin"></small></div></div>
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
-<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, yaklaşınca hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
+<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, 6 ay kala hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
 <div class="myrank" id="myRank" hidden></div>
 <div id="ladder" hidden></div>
@@ -1071,19 +1071,19 @@ const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSna
 const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
 const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
 const kRender=()=>{const d=prof.kart||'',n=kGun(d);$('kartT').value=d;
- const e=$('kartKal');e.className=n==null?'':n<0?'bit':n<=90?'yak':'';e.textContent=n==null?'Bitiş tarihini gir, yaklaşınca hatırlatayım':nice(d)+' · '+kSure(n);
+ const e=$('kartKal');e.className=n==null?'':n<0?'bit':n<=180?'yak':'';e.textContent=n==null?'Bitiş tarihini gir, 6 ay kala hatırlatayım':nice(d)+' · '+kSure(n);
  const sr=$('kSeri');const kap=(prof.kartX||0)>Date.now();
- if(n!=null&&n<=90&&!kap){sr.hidden=false;sr.className='kseri'+(n<0?' bit':'');$('kSeriT').textContent='🪪 '+(n<0?'Kimlik kartının süresi doldu!':'Kimlik kartının bitmesine '+n+' gün kaldı. Yenileme eğitimini unutma.')}else sr.hidden=true};
+ if(n!=null&&n<=180&&!kap&&prof.kartIcs!==d){sr.hidden=false;sr.className='kseri'+(n<0?' bit':'');$('kSeriT').textContent='🪪 '+(n<0?'Kimlik kartının süresi doldu!':'Kimlik kartının bitmesine '+kSure(n).replace(' kaldı','')+' kaldı.')}else sr.hidden=true};
 $('kartT').addEventListener('change',()=>{prof.kart=$('kartT').value||'';prof.kartX=0;profSave();kRender();$('kartMsg').textContent=prof.kart?'Kaydedildi. Telefonuna hatırlatma için “Takvime ekle”ye bas.':''});
-$('kSeriX').addEventListener('click',()=>{prof.kartX=Date.now()+7*864e5;profSave();kRender()});
-$('kSeriGo').addEventListener('click',()=>{try{$('gearBtn').click()}catch(e){}setTimeout(()=>{try{pTab('hesap');$('kartBox').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},150)});
+$('kSeriX').addEventListener('click',()=>{prof.kartX=Date.now()+30*864e5;profSave();kRender()});
+$('kSeriGo').addEventListener('click',()=>$('kartIcs').click());
 $('kartIcs').addEventListener('click',async()=>{const d=prof.kart;if(!d){$('kartMsg').textContent='Önce bitiş tarihini seç.';return}
- const ev=[[90,'Kimlik kartının bitmesine 3 ay kaldı'],[60,'Kimlik kartının bitmesine 2 ay kaldı'],[30,'Kimlik kartının bitmesine 1 ay kaldı'],[7,'Kimlik kartının bitmesine 1 hafta kaldı'],[0,'Kimlik kartının süresi bugün doluyor']];
+ const ev=[[180,'Kimlik kartının bitmesine 6 ay kaldı'],[90,'Kimlik kartının bitmesine 3 ay kaldı'],[30,'Kimlik kartının bitmesine 1 ay kaldı'],[7,'Kimlik kartının bitmesine 1 hafta kaldı'],[0,'Kimlik kartının süresi bugün doluyor']];
  const f=x=>x.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  let c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//EKA//Kart//TR\r\nCALSCALE:GREGORIAN\r\n';let k=0;
  for(const[g,t]of ev){const dd=add(d,-g);if(kGun(dd)<0)continue;k++;c+=`BEGIN:VEVENT\r\nUID:eka-kart-${f(d)}-${g}@eka\r\nDTSTAMP:${st}\r\nDTSTART:${f(dd)}T090000\r\nDTEND:${f(dd)}T091500\r\nSUMMARY:🪪 ${t}\r\nDESCRIPTION:ÖG kimlik kartı bitiş tarihi: ${nice(d)}. Yenileme eğitimine zamanında kaydol.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}
  c+='END:VCALENDAR\r\n';if(!k){$('kartMsg').textContent='Tarih geçmiş, eklenecek hatırlatma yok.';return}
- try{const dl=window.EKA&&EKA.use?await EKA.use('downloads'):null;if(dl)await dl.save({filename:'kimlik-karti-hatirlatma.ics',data:c});else{const u=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='kimlik-karti-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}$('kartMsg').textContent=k+' hatırlatma hazır. Dosyayı aç, “Tümünü ekle” de. Her biri sabah 09:00’da telefonuna bildirim olarak gelir.'}catch(e){$('kartMsg').textContent='Dosya indirilemedi.'}});
+ try{const dl=window.EKA&&EKA.use?await EKA.use('downloads'):null;if(dl)await dl.save({filename:'kimlik-karti-hatirlatma.ics',data:c});else{const u=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='kimlik-karti-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}prof.kartIcs=d;profSave();kRender();$('kartMsg').textContent=k+' hatırlatma hazır. Dosyayı aç, “Tümünü ekle” de. Her biri sabah 09:00’da telefonuna bildirim olarak gelir.'}catch(e){$('kartMsg').textContent='Dosya indirilemedi.'}});
 /* Vergi rakamları formu (yönetici) */
 const vnum=v=>{let x=String(v||'').trim().replace(/\s/g,'');if(x.includes(','))x=x.replace(/\./g,'').replace(',','.');else if(/\.\d{3}(\.|$)/.test(x))x=x.replace(/\./g,'');const n=parseFloat(x);return isFinite(n)?n:0};const vfmt=n=>Number(n).toLocaleString('tr-TR');
 const vgFill=y=>{y=+y||new Date().getFullYear();const v=VG[y]||VG[Math.max(...Object.keys(VG).map(Number))];$('vgY').value=y;$('vgAB').value=vfmt(v.ab);$('vgAN').value=vfmt(v.an);v.t.forEach((t,i)=>$('vgT'+i).value=vfmt(t));
