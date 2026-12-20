@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="0d78fedcef",shown=0;
+(function(){var B="3c78e3794b",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -81,7 +81,7 @@ header{padding:18px 16px 6px;align-items:center;max-width:760px;margin:0 auto;di
 .kseri{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:8px 10px 8px 12px;border-radius:12px;background:#ffb74d1f;border:1px solid #ffb74d55;color:var(--ink);font-size:13px;font-weight:700}
 .kseri.bit{background:#ff6b6b1f;border-color:#ff6b6b66}.kseri span{flex:1}.kseri button{border:0;background:none;color:var(--acc);font-weight:800;font-size:13px;min-height:32px;padding:0 6px}.kseri #kSeriX{color:var(--mut)}
 .tabs{display:flex;gap:6px;padding:12px 12px;max-width:760px;margin:0 auto;position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 80%,transparent)}
-.tabs button{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--mut);font-family:Oswald,sans-serif;font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.tabs button{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--mut);font-family:Oswald,sans-serif;font-size:19px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .tabs button[aria-selected=true]{background:var(--acc);color:#1a0d05;font-weight:700}
 .tabs button[aria-selected=false]{color:#cdd5d1}
 :root[data-eka=light] .tabs button[aria-selected=false]{background:#1d2427;color:#fff}
@@ -104,7 +104,6 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <button role="tab" id="t-spor" aria-selected="true">Spor</button>
 <button role="tab" id="t-vardiya" aria-selected="false">Vardiya</button>
 <button role="tab" id="t-sohbet" aria-selected="false">Sohbet</button>
-<button role="tab" id="t-oyun" aria-selected="false">Oyun</button>
 </nav>
 <main>
 <style>
@@ -394,7 +393,7 @@ body.sohbetm .credit,body.sohbetm .legal{display:none}
 <div class="cin" id="cIn"><textarea id="cTxt" maxlength="300" placeholder="Mesaj yaz" aria-label="Mesaj"></textarea><button id="cSend">Gönder</button></div>
 </div>
 </section>
-<section id="p-oyun" hidden>
+<section id="p-oyun" hidden style="display:none!important">
 <style>
 .gh{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:4px 0 12px}
 .gh .r1{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -604,7 +603,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <div class="acc"><div class="av" id="pAv">?</div><div style="flex:1"><b class="pname" id="pAd">—</b><small id="pJoin"></small></div></div>
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
-<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, 6 ay kala hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
+<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖGG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, 6 ay kala hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
 <div class="myrank" id="myRank" hidden></div>
 <div id="ladder" hidden></div>
@@ -716,7 +715,7 @@ $('v-takvim').addEventListener('click',()=>setV('takvim'));$('v-maas').addEventL
 try{const v=localStorage.getItem('eka-vsub');if(v==='maas')setV(v)}catch(e){}
 $('warnBtn').addEventListener('click',()=>{const t=$('wtxt'),o=t.hidden;t.hidden=!o;$('warnBtn').setAttribute('aria-expanded',o)});
 $('s-nobet').addEventListener('click',()=>setSub('nobet'));$('s-ev').addEventListener('click',()=>setSub('ev'));
-const tabs=['spor','vardiya','sohbet','oyun'];
+const tabs=['spor','vardiya','sohbet'];
 const show=t=>{document.body.classList.toggle('sohbetm',t==='sohbet');requestAnimationFrame(()=>{try{fitChat();if(t==='sohbet')toBottom()}catch(e){}});for(const u of tabs){$('t-'+u).setAttribute('aria-selected',u===t);$('p-'+u).hidden=u!==t}try{localStorage.setItem('eka-tab',t)}catch(e){}if(t==='oyun'){try{gHead();gRek()}catch(e){}}};
 for(const t of tabs)$('t-'+t).addEventListener('click',()=>{show(t);window.scrollTo({top:0})});
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';show('spor');window.scrollTo(0,0);const s=localStorage.getItem('eka-sub');if(s==='ev')sub='ev'}catch(e){}
@@ -924,7 +923,7 @@ const pRender=()=>{try{kRender()}catch(e){}
  const g=prof.xp||0;let i=0;for(let k=0;k<LV.length;k++)if(g>=LV[k][1])i=k;if(ADMS.has(me))i=LV.length-1;
  try{rRender()}catch(e){}
  const nx=LV[i+1],pc=nx?Math.min(100,(g-LV[i][1])/(nx[1]-LV[i][1])*100):100;
- $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];{const adm=ADMS.has(me),cur=nx?g-LV[i][1]:0,need=nx?nx[1]-LV[i][1]:0;$('pLvl').innerHTML=`<small>Seviye ${i+1} / ${LV.length}</small><h3>${LV[i][0]}</h3>`+(adm?`<p>Yönetici · en üst seviye</p>`:need?`<div class="lb"><i style="width:${pc}%"></i></div><p>${Math.round(cur).toLocaleString('tr-TR')} / ${need.toLocaleString('tr-TR')} puan</p>`:`<p>En üst seviye</p>`)+`<p>🪙 ${Math.round(prof.jt||0).toLocaleString('tr-TR')} jeton</p>`}
+ $('pLvl').className='lvl';$('pLvl').style.background=`linear-gradient(135deg,${LV[i][2]},${LV[i][3]})`;$('pLvl').style.color=LV[i][4];{const adm=ADMS.has(me),cur=nx?g-LV[i][1]:0,need=nx?nx[1]-LV[i][1]:0;$('pLvl').innerHTML=`<small>Seviye ${i+1} / ${LV.length}</small><h3>${LV[i][0]}</h3>`+(adm?`<p>Yönetici · en üst seviye</p>`:need?`<div class="lb"><i style="width:${pc}%"></i></div><p>${Math.round(cur).toLocaleString('tr-TR')} / ${need.toLocaleString('tr-TR')} puan</p>`:`<p>En üst seviye</p>`)}
  $('sSes').checked=!!prof.ses;$('sVol').value=prof.vol;$('sVol').disabled=!prof.ses;$('sDark').checked=!!prof.dark};
 const pTab=t=>{if(t==='yon'){prof.ySeen0=prof.ySeen||0;prof.ySeen=Date.now();profSave();yDraw();try{vgFill()}catch(e){}}for(const u of ['hesap','ayar','oneri','yon']){$('pt-'+u).setAttribute('aria-pressed',u===t);$('pp-'+u).hidden=u!==t}$('pTitle').textContent={hesap:'Hesabım',ayar:'Ayarlar',oneri:'Öneri ve şikayet',yon:'Yönetim'}[t]};
 for(const u of ['hesap','ayar','oneri','yon'])$('pt-'+u).addEventListener('click',()=>pTab(u));
@@ -988,12 +987,12 @@ const authUI=()=>{const on=!!auth;$('obMode').hidden=!on;$('obPassW').hidden=!on
  else{box.innerHTML='<b>Hesabın şifreli</b><p class="pmsg" style="margin:0">Başka cihazdan adın ve şifrenle girebilirsin.</p><button class="lo" id="pwOut">Çıkış yap</button>';
   $('pwOut').onclick=async()=>{try{await auth.logout()}catch(e){}try{for(const k of Object.keys(localStorage))if(/^(eka-|bel-|vardiya-)/.test(k))localStorage.removeItem(k)}catch(e){}location.reload()}}
  };
-const pubSave=()=>{if(db&&me&&prof.adKey)db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.xp||0,t:Date.now(),on:Date.now(),r:prof.rec||{},eq:prof.eq||{}}).catch(()=>{})};
+let pubK='',pubT=0;const pubSave=()=>{if(!(db&&me&&prof.adKey))return;const k=prof.ad+'|'+(prof.xp||0);if(k===pubK&&Date.now()-pubT<30*60000)return;pubK=k;pubT=Date.now();db.doc('profiller/'+me).set({ad:prof.ad,key:prof.adKey,g:prof.xp||0,t:Date.now(),on:Date.now()}).catch(()=>{});if(profs&&me&&profs[me]){profs[me].g=prof.xp||0;try{rRender()}catch(e){}}};
 setInterval(()=>{if(!document.hidden)pubSave()},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pubSave()});
-const isOn=p=>p&&Date.now()-(p.on||0)<390000;
+const isOn=p=>p&&Date.now()-(p.on||0)<3600000;
 const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
- const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' çevrimiçi':''}
+ const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' kişi son 1 saatte aktif':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
  const row=(x,i)=>{const t=lvU(x.id,x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}${ADMS.has(x.id)?' admRow':''}${bgCls(x.id)}"><span class="no">${i+1}</span><span class="av3 ${avCls(x.id,t)}" style="${avSt(x.id,x.ad,t)}">${avTx(x.id,x.ad)}</span><span class="nm${nmCls(x.id)}">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
  let html=show.map(row).join('');
@@ -1021,8 +1020,24 @@ const drawMsgs=()=>{const box=$('msgs');if(!box)return;const atEnd=box.scrollHei
  if(atEnd||!drawMsgs.done){box.scrollTop=box.scrollHeight;if(box.clientHeight>0)drawMsgs.done=1}};
 const toBottom=()=>{const m=$('msgs');if(m)m.scrollTop=m.scrollHeight};
 const idOf=d=>d.id||(d.ref&&d.ref.id)||'';
+/* Sıralama özeti: herkes tek bir özet kaydı okur, saatte bir ilk açan kişi yeniler (kapasite için) */
+let profT=0,vgOk=false;
+const vgApply=v=>{try{if(v&&v.y){for(const k in v.y){const z=v.y[k];if(z&&z.t&&z.t.length===4&&z.ab&&z.an)VG[k]={t:z.t.map(Number),ab:+z.ab,an:+z.an}}try{calc()}catch(e){}}}catch(e){}};
+const applyProfs=list=>{const o={};for(const v of list||[]){if(v&&v.id&&v.ad)o[v.id]={ad:v.ad,g:v.g||0,on:v.on||0,r:v.r||{},eq:v.eq||{}}}
+ if(me&&prof.ad)o[me]={...(o[me]||{}),ad:prof.ad,g:prof.xp||0,on:Date.now()};profs=o;try{drawMsgs()}catch(e){}try{rRender()}catch(e){}try{usDraw()}catch(e){}};
+const getAll=()=>new Promise((res,rej)=>{const c=db.collection('profiller');if(c.get)return c.get().then(res,rej);let un=null;un=c.onSnapshot(q=>{res(q);try{un&&un()}catch(e){}},rej)});
+const readAll=async()=>{const q=await getAll();const L=[];for(const d of q.docs){const id=idOf(d),x=d.data();if(id==='_vergi'){vgApply(x);vgOk=true;continue}if(id.startsWith('_')||!x||!x.ad)continue;L.push({id,ad:x.ad,g:x.g||0,on:x.on||0})}return L};
+const profLoad=async(force)=>{if(!db)return;if(!force&&Date.now()-profT<9*60000)return;profT=Date.now();
+ if(!vgOk){try{const vs=await db.doc('profiller/_vergi').get();if(vs&&vs.exists)vgApply(vs.data());vgOk=true}catch(e){}}
+ let oz=null,ozYaz=true;try{const s=await db.doc('ozet/sira').get();oz=s&&s.exists?s.data():null}catch(e){ozYaz=false}
+ const H=3600000;
+ if(oz&&Array.isArray(oz.list)&&(Date.now()-(oz.t||0)<H||(oz.lock&&Date.now()-oz.lock<120000))){applyProfs(oz.list);return}
+ if(ozYaz){try{await db.doc('ozet/sira').set({list:(oz&&oz.list)||[],t:(oz&&oz.t)||0,lock:Date.now()})}catch(e){ozYaz=false}}
+ try{const L=await readAll();applyProfs(L);if(ozYaz)try{await db.doc('ozet/sira').set({list:L,t:Date.now(),lock:0})}catch(e){}}catch(e){if(oz&&oz.list)applyProfs(oz.list)}};
+setInterval(()=>{if(!document.hidden)profLoad()},10*60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)profLoad()});
 const chatStart=()=>{if(chatSub||!db)return;chatSub=1;rxStart();czStart();if(isAdmin)yStart();
- try{db.collection('profiller').onSnapshot(q=>{const o={};for(const d of q.docs){const v=d.data();if(idOf(d)==='_vergi'&&v&&v.y){try{for(const k in v.y){const z=v.y[k];if(z&&z.t&&z.t.length===4&&z.ab&&z.an)VG[k]={t:z.t.map(Number),ab:+z.ab,an:+z.an}}try{calc()}catch(e){}}catch(e){}continue}if(v&&v.ad)o[idOf(d)]={ad:v.ad,g:v.g||0,on:v.on||0,r:v.r||{},eq:v.eq||{}}}profs=o;drawMsgs();rRender();try{gRek()}catch(e){}try{usDraw()}catch(e){}},()=>{})}catch(e){}
+ profLoad();
  try{db.collection('sohbet').onSnapshot(q=>{const o=[],L={};for(const d of q.docs){const id=idOf(d),v=d.data();if(!v||!Array.isArray(v.list))continue;L[id]=v.list;for(const m of v.list)if(m&&m.m)o.push({id:id+':'+m.k,uid:id,k:m.k,m:m.m,t:m.t})}lists=L;msgs=o.sort((a,b)=>a.t-b.t).slice(-150);drawMsgs()},()=>{$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'})}catch(e){$('msgs').innerHTML='<p class="empty">Sohbet yüklenemedi.</p>'}};
 const warn=t=>{$('cWarn').textContent=t;if(t)setTimeout(()=>{if($('cWarn').textContent===t)$('cWarn').textContent=''},5000)};
 const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
@@ -1067,21 +1082,21 @@ document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))popClose()
 $('msgs').addEventListener('scroll',()=>{if(pop)popClose()});
 let rxSub=null;
 const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+2*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
-/* ÖG kimlik kartı hatırlatma */
+/* ÖGG kimlik kartı hatırlatma */
 const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
 const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
 const kRender=()=>{const d=prof.kart||'',n=kGun(d);$('kartT').value=d;
  const e=$('kartKal');e.className=n==null?'':n<0?'bit':n<=180?'yak':'';e.textContent=n==null?'Bitiş tarihini gir, 6 ay kala hatırlatayım':nice(d)+' · '+kSure(n);
  const sr=$('kSeri');const kap=(prof.kartX||0)>Date.now();
- if(n!=null&&n<=180&&!kap&&prof.kartIcs!==d){sr.hidden=false;sr.className='kseri'+(n<0?' bit':'');$('kSeriT').textContent='🪪 '+(n<0?'Kimlik kartının süresi doldu!':'Kimlik kartının bitmesine '+kSure(n).replace(' kaldı','')+' kaldı.')}else sr.hidden=true};
+ if(n!=null&&n<=180&&!kap&&prof.kartIcs!==d){sr.hidden=false;sr.className='kseri'+(n<0?' bit':'');$('kSeriT').textContent='🪪 '+(n<0?'ÖGG kimlik kartının süresi doldu!':'ÖGG kimlik kartının bitmesine '+kSure(n).replace(' kaldı','')+' kaldı.')}else sr.hidden=true};
 $('kartT').addEventListener('change',()=>{prof.kart=$('kartT').value||'';prof.kartX=0;profSave();kRender();$('kartMsg').textContent=prof.kart?'Kaydedildi. Telefonuna hatırlatma için “Takvime ekle”ye bas.':''});
 $('kSeriX').addEventListener('click',()=>{prof.kartX=Date.now()+30*864e5;profSave();kRender()});
 $('kSeriGo').addEventListener('click',()=>$('kartIcs').click());
 $('kartIcs').addEventListener('click',async()=>{const d=prof.kart;if(!d){$('kartMsg').textContent='Önce bitiş tarihini seç.';return}
- const ev=[[180,'Kimlik kartının bitmesine 6 ay kaldı'],[90,'Kimlik kartının bitmesine 3 ay kaldı'],[30,'Kimlik kartının bitmesine 1 ay kaldı'],[7,'Kimlik kartının bitmesine 1 hafta kaldı'],[0,'Kimlik kartının süresi bugün doluyor']];
+ const ev=[[180,'ÖGG kimlik kartının bitmesine 6 ay kaldı'],[90,'ÖGG kimlik kartının bitmesine 3 ay kaldı'],[30,'ÖGG kimlik kartının bitmesine 1 ay kaldı'],[7,'ÖGG kimlik kartının bitmesine 1 hafta kaldı'],[0,'ÖGG kimlik kartının süresi bugün doluyor']];
  const f=x=>x.replace(/-/g,''),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  let c='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//EKA//Kart//TR\r\nCALSCALE:GREGORIAN\r\n';let k=0;
- for(const[g,t]of ev){const dd=add(d,-g);if(kGun(dd)<0)continue;k++;c+=`BEGIN:VEVENT\r\nUID:eka-kart-${f(d)}-${g}@eka\r\nDTSTAMP:${st}\r\nDTSTART:${f(dd)}T090000\r\nDTEND:${f(dd)}T091500\r\nSUMMARY:🪪 ${t}\r\nDESCRIPTION:ÖG kimlik kartı bitiş tarihi: ${nice(d)}. Yenileme eğitimine zamanında kaydol.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}
+ for(const[g,t]of ev){const dd=add(d,-g);if(kGun(dd)<0)continue;k++;c+=`BEGIN:VEVENT\r\nUID:eka-kart-${f(d)}-${g}@eka\r\nDTSTAMP:${st}\r\nDTSTART:${f(dd)}T090000\r\nDTEND:${f(dd)}T091500\r\nSUMMARY:🪪 ${t}\r\nDESCRIPTION:ÖGG kimlik kartı bitiş tarihi: ${nice(d)}. Yenileme eğitimine zamanında kaydol.\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${t}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`}
  c+='END:VCALENDAR\r\n';if(!k){$('kartMsg').textContent='Tarih geçmiş, eklenecek hatırlatma yok.';return}
  try{const dl=window.EKA&&EKA.use?await EKA.use('downloads'):null;if(dl)await dl.save({filename:'kimlik-karti-hatirlatma.ics',data:c});else{const u=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='kimlik-karti-hatirlatma.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}prof.kartIcs=d;profSave();kRender();$('kartMsg').textContent=k+' hatırlatma hazır. Dosyayı aç, “Tümünü ekle” de. Her biri sabah 09:00’da telefonuna bildirim olarak gelir.'}catch(e){$('kartMsg').textContent='Dosya indirilemedi.'}});
 /* Vergi rakamları formu (yönetici) */
@@ -1113,7 +1128,7 @@ const yStart=()=>{if(ySub||!db||!isAdmin)return;ySub=1;
 let yCz=[];
 const left=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;return d?d+' gün '+hh+' sa':hh?hh+' sa '+m+' dk':p2(m)+':'+p2(sec)};
 const usDraw=()=>{if(!isAdmin||!$('yUs'))return;const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
- $('yUs').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${isOn(x)?'Çevrimiçi':'Son: '+(x.on?tfmt(x.on):'—')}${x.id===me?' · sen':''}</small><p><b>${esc(x.ad)}</b> · ${LV[lvU(x.id,x.g)][0]}</p>${x.id===me?'':`<div class="act"><button class="dz" data-free="${esc(x.id)}">Adı serbest bırak</button></div>`}</div>`).join(''):'<p class="pmsg">Kullanıcı yok.</p>'};
+ $('yUs').innerHTML=L.length?L.map(x=>`<div class="yi"><small>${isOn(x)?'Son 1 saatte aktif':'Son: '+(x.on?tfmt(x.on):'—')}${x.id===me?' · sen':''}</small><p><b>${esc(x.ad)}</b> · ${LV[lvU(x.id,x.g)][0]}</p>${x.id===me?'':`<div class="act"><button class="dz" data-free="${esc(x.id)}">Adı serbest bırak</button></div>`}</div>`).join(''):'<p class="pmsg">Kullanıcı yok.</p>'};
 $('pp-yon').addEventListener('click',async e=>{const f=e.target.closest('[data-free]');if(!f||!db||!isAdmin)return;if(f.dataset.arm!=='1'){f.dataset.arm='1';f.textContent='Emin misin?';setTimeout(()=>{f.dataset.arm='';f.textContent='Adı serbest bırak'},4000);return}
  try{await db.doc('profiller/'+f.dataset.free).delete();toast('Ad serbest bırakıldı')}catch(e){toast('İşlem yapılamadı')}});
 const czDraw=()=>{const now=Date.now(),L=yCz.filter(x=>x.ban||x.mute>now);if(!$('yCz'))return;
@@ -1513,7 +1528,7 @@ const frFl=x=>' mf mf-'+x.id+(/\bsh\b/.test(x.v)?' sh':'')+(x.v.includes('gl:')?
 const icH=k=>`<img class="ici" src="${MI}ic_${k}.webp" alt="">`;
 const abBg=(id)=>{const a=(()=>{try{return eqIt(id,'ab')}catch(e){return null}})();return a?`url(${MI}bg_${a.id}.webp) center/cover padding-box`:null};
 const eqOf=id=>(id===me?prof.eq:(profs[id]||{}).eq)||{};
-const eqIt=(id,c)=>{const k=eqOf(id)[c];return k&&MKI[c+'-'+k]?MKI[c+'-'+k]:null};
+const eqIt=(id,c)=>null;
 const avCls=(id,t)=>{if(ADMS.has(id))return'adm';const f=eqIt(id,'fr');return f?frFl(f).trim():'fr'+t};
 const avTx=(id,ad)=>{const i=eqIt(id,'ic');return i?icH(i.id):esc((ad||'?').charAt(0).toLocaleUpperCase('tr-TR'))};
 const nmCls=id=>{const n=eqIt(id,'nm');return n?' mn-'+n.id:''};
