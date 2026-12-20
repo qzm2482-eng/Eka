@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="562edf7ea5",shown=0;
+(function(){var B="87004fa3a5",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -74,7 +74,7 @@ header{padding:18px 16px 6px;align-items:center;max-width:760px;margin:0 auto;di
 .today i{display:inline-block;font-style:normal;margin-top:4px;padding:5px 14px;border-radius:99px;font-size:16px;font-weight:800}
 .kart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
 .kart .kr1{display:flex;gap:10px;align-items:center}.kart .ki{font-size:22px}.kart b{font-size:15px}.kart small{display:block;color:var(--mut);font-weight:700;font-size:12px}
-.kart small.yak{color:#ffb74d}.kart small.bit{color:#ff6b6b}
+.kart .isx{min-height:36px;width:36px;padding:0;background:transparent;color:var(--mut);font-size:17px}.kart .iscnt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:var(--ab)}.kart .iscnt b{font-family:Oswald,sans-serif;font-size:28px;color:var(--acc);line-height:1}.kart .iscnt span{color:var(--ink);font-weight:700;font-size:14px}.kart small.yak{color:#ffb74d}.kart small.bit{color:#ff6b6b}
 .kart .kr2{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.kart label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut)}
 .kart input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--c2);color:var(--ink);padding:0 10px;font-size:15px;font-family:inherit}
 .kart button{min-height:42px;border:0;border-radius:10px;background:var(--c2);color:var(--ink);font-weight:800;padding:0 12px}
@@ -684,7 +684,7 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <div class="acc"><div class="av" id="pAv">?</div><div style="flex:1"><b class="pname" id="pAd">—</b><small id="pJoin"></small></div></div>
 <div class="pwb" id="pwBox" hidden></div>
 <div class="lvl" id="pLvl"></div>
-<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖGG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, 6 ay kala hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div>
+<div class="kart" id="kartBox"><div class="kr1"><span class="ki">🪪</span><div style="flex:1"><b>ÖGG kimlik kartı</b><small id="kartKal">Bitiş tarihini gir, 6 ay kala hatırlatayım</small></div></div><div class="kr2"><label>Bitiş tarihi<input type="date" id="kartT"></label><button id="kartIcs">Takvime ekle</button></div><p class="pmsg" id="kartMsg" style="margin:4px 0 0"></p></div><div class="kart" id="isBox"><div class="kr1"><span class="ki">🏢</span><div style="flex:1"><b>İş yerim</b><small id="isKal">Şirketini ve işe başlama tarihini gir</small></div><button class="isx" id="isX" aria-label="İş yeri bilgisini kapat" hidden>✕</button></div><div class="iscnt" id="isCnt" hidden><b id="isGun"></b><span id="isUz"></span></div><div class="kr2"><label>Şirket<input type="text" id="isF" maxlength="60" placeholder="Şirket adı"></label><label>İşe başlama<input type="date" id="isB"></label></div><p class="pmsg" id="isMsg" style="margin:4px 0 0"></p></div>
 <h3 class="yh">Sıralama <span class="onc" id="onCnt"></span></h3><div class="rank" id="rank"></div>
 <div class="myrank" id="myRank" hidden></div>
 <div id="ladder" hidden></div>
@@ -1093,7 +1093,7 @@ const visit=p=>{const now=Date.now(),d=today();if(!p.katilis)p.katilis=d;if(p.xp
 const profSave=()=>{try{localStorage.setItem('eka-profil',JSON.stringify(prof))}catch(e){}if(pdoc)pdoc.set({...prof}).catch(()=>{})};
 const applyTheme=()=>{document.documentElement.dataset.eka=prof.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=prof.dark?'#0e1113':'#f3f5f4'};
 const shortDate=s=>{if(!s)return'—';const[a,b,c]=pr(s);return c+' '+AY[b-1]+' '+a};
-const pRender=()=>{try{kRender()}catch(e){}
+const pRender=()=>{try{kRender()}catch(e){}try{isRender()}catch(e){}
  $('pAd').textContent=prof.ad||'—';
  $('pAv').textContent=(prof.ad||'?').trim().charAt(0).toLocaleUpperCase('tr-TR')||'?';try{const ic=eqIt(me,'ic');if(ic)$('pAv').innerHTML=icH(ic.id);const ab=abBg(me);$('pAv').style.background=ab||'';const f=eqIt(me,'fr');$('pAv').className='av'+(f?frFl(f):'')}catch(e){}
  $('pJoin').textContent=prof.katilis?'Katılış: '+shortDate(prof.katilis):'';
@@ -1287,6 +1287,17 @@ const dvMsg=t=>{$('dvMsg').textContent=t;setTimeout(()=>{if($('dvMsg').textConte
 $('dvKop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE);dvMsg('Link kopyalandı ✓')}catch(e){const t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');dvMsg('Link kopyalandı ✓')}catch(x){dvMsg('Kopyalanamadı, linki basılı tutup kopyala.')}t.remove()}});
 $('dvWa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(DAVET),'_blank')});
 $('dvPay').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'EKA ÖGG',text:DAVET.replace(SITE,'').trim(),url:SITE})}catch(e){}}else{try{await navigator.clipboard.writeText(DAVET);dvMsg('Davet mesajı kopyalandı ✓')}catch(e){}}});
+/* İş yeri sayacı */
+const isRender=()=>{const f=(prof.isF||'').trim(),b=prof.isB||'';if(document.activeElement!==$('isF'))$('isF').value=f;$('isB').value=b;$('isX').hidden=!(f||b);
+ const n=b?-kGun(b):null;const c=$('isCnt');
+ if(n==null){c.hidden=true;$('isKal').textContent=f?f+' · işe başlama tarihini gir':'Şirketini ve işe başlama tarihini gir';return}
+ if(n<0){c.hidden=true;$('isKal').textContent=(f?f+' · ':'')+'İşe başlamana '+(-n)+' gün var';return}
+ const s=new Date(b+'T00:00:00'),t=new Date(today()+'T00:00:00');let y=t.getFullYear()-s.getFullYear(),m=t.getMonth()-s.getMonth(),g=t.getDate()-s.getDate();if(g<0){m--;g+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ c.hidden=false;$('isGun').textContent=(n+1).toLocaleString('tr-TR')+'. gün';{const u=[y&&y+' yıl',m&&m+' ay',g&&g+' gün'].filter(Boolean).join(' ');$('isUz').textContent=(f?f+' · ':'')+(u?u+(g?'dür':'dır')+' çalışıyorsun':'bugün başladın')}
+ $('isKal').textContent='Başlama: '+nice(b)};
+let isT;$('isF').addEventListener('input',()=>{prof.isF=$('isF').value.trim();clearTimeout(isT);isT=setTimeout(()=>{profSave();isRender();$('isMsg').textContent='Kaydedildi.'},600)});
+$('isB').addEventListener('change',()=>{prof.isB=$('isB').value||'';profSave();isRender();$('isMsg').textContent=prof.isB?'Kaydedildi.':''});
+$('isX').addEventListener('click',()=>{if(!confirm('İş yeri bilgisi kapatılsın mı?\nŞirket adı ve işe başlama tarihi silinir, sayaç durur. Yeni iş yerine başlayınca tekrar girebilirsin.'))return;prof.isF='';prof.isB='';profSave();isRender();$('isMsg').textContent='Kapatıldı.'});
 /* ÖGG kimlik kartı hatırlatma */
 const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
 const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
