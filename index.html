@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="7033c4fe77",shown=0;
+(function(){var B="11054780bf",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -80,6 +80,21 @@ header{padding:18px 16px 6px;align-items:center;max-width:760px;margin:0 auto;di
 .kart button{min-height:42px;border:0;border-radius:10px;background:var(--c2);color:var(--ink);font-weight:800;padding:0 12px}
 .kseri{display:flex;align-items:center;gap:8px;margin:6px 12px 0;padding:8px 10px 8px 12px;border-radius:12px;background:#ffb74d1f;border:1px solid #ffb74d55;color:var(--ink);font-size:13px;font-weight:700}
 .kseri.bit{background:#ff6b6b1f;border-color:#ff6b6b66}.kseri span{flex:1}.kseri button{border:0;background:none;color:var(--acc);font-weight:800;font-size:13px;min-height:32px;padding:0 6px}.kseri #kSeriX{color:var(--mut)}
+.davet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.davet b{font-size:15px}.davet small{display:block;color:var(--mut);font-weight:700;font-size:12px;margin-top:2px}
+.dlink{display:flex;gap:8px;align-items:center;margin-top:10px;background:var(--c2);border-radius:10px;padding:6px 6px 6px 10px}
+.dlink code{flex:1;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlink button,.dbtn button,.dana{border:0;border-radius:10px;background:var(--card);color:var(--ink);font-weight:800;min-height:38px;padding:0 12px;font-size:14px}
+.dbtn{display:flex;gap:8px;margin-top:8px}.dbtn button{flex:1;background:var(--c2)}.dbtn .wa{background:#25d366;color:#06301a}
+.dana{width:100%;margin-top:8px;background:transparent;color:var(--acc)}
+.kseri.ana{background:#4dabf71f;border-color:#4dabf755}
+.asheet{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.asheet[hidden]{display:none}
+.asb{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:16px 18px calc(18px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.ash{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ash b{font-size:18px}.ash button{border:0;background:none;color:var(--mut);font-size:18px;min-height:36px}
+#aShC ol{margin:6px 0 0;padding-left:22px;line-height:1.6;font-weight:600}#aShC li{margin:4px 0}#aShC .kb{display:inline-block;background:var(--c2);border-radius:6px;padding:0 6px;font-weight:800}
+#aShC .inst{width:100%;border:0;border-radius:12px;background:var(--acc);color:#1a0d05;font-weight:800;font-size:16px;min-height:48px;margin:8px 0}
+#aShC p{color:var(--mut);font-size:13px;font-weight:600}
 .tabs{display:flex;gap:6px;padding:12px 12px;max-width:760px;margin:0 auto;position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 80%,transparent)}
 .tabs button{flex:1;min-width:0;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--mut);font-family:Oswald,sans-serif;font-size:19px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .tabs button[aria-selected=true]{background:var(--acc);color:#1a0d05;font-weight:700}
@@ -100,6 +115,8 @@ main{max-width:760px;margin:0 auto;padding:0 16px 32px}
 <div class="hr"><button class="gear" id="gearBtn" aria-label="Hesabım ve ayarlar"><span class="gbadge" id="gBadge" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button><div class="today" id="hdrShift"></div></div>
 </header>
 <div class="kseri" id="kSeri" hidden><span id="kSeriT"></span><button id="kSeriGo">Takvime ekle</button><button id="kSeriX" aria-label="Kapat">✕</button></div>
+<div class="kseri ana" id="aSeri" hidden><span>📲 Uygulama gibi açmak için ana ekrana ekle</span><button id="aSeriGo">Nasıl?</button><button id="aSeriX" aria-label="Kapat">✕</button></div>
+<div class="asheet" id="aSheet" hidden><div class="asb"><div class="ash"><b>Ana ekrana ekle</b><button id="aShX" aria-label="Kapat">✕</button></div><div id="aShC"></div></div></div>
 <nav class="tabs" role="tablist">
 <button role="tab" id="t-spor" aria-selected="true">Spor</button>
 <button role="tab" id="t-vardiya" aria-selected="false">Vardiya</button>
@@ -613,8 +630,12 @@ body.oyunk,body.oyunk *{-webkit-user-select:none!important;user-select:none!impo
 <p class="pmsg" id="pDelMsg"></p>
 </div>
 <div id="pp-ayar" hidden>
-<div class="row2"><div style="flex:1"><b>Ses</b><small>Alarm ve uyarı sesleri</small><input type="range" class="vol" id="sVol" min="0" max="100" step="5" aria-label="Ses seviyesi"></div><label class="sw"><input type="checkbox" id="sSes" aria-label="Ses"><i></i></label></div>
+<div class="row2"><div style="flex:1"><b>Ses</b><small>Uyarı sesleri</small><input type="range" class="vol" id="sVol" min="0" max="100" step="5" aria-label="Ses seviyesi"></div><label class="sw"><input type="checkbox" id="sSes" aria-label="Ses"><i></i></label></div>
 <div class="row2"><div><b>Karanlık mod</b><small>Kapalıyken beyaz tema</small></div><label class="sw"><input type="checkbox" id="sDark" aria-label="Karanlık mod"><i></i></label></div>
+<div class="davet"><b>📨 Arkadaşını davet et</b><small>Linki kopyala ya da WhatsApp'tan gönder.</small>
+<div class="dlink"><code id="dvLink">qzm2482-eng.github.io/Eka</code><button id="dvKop">Kopyala</button></div>
+<div class="dbtn"><button id="dvWa" class="wa">WhatsApp'ta gönder</button><button id="dvPay">Paylaş</button></div>
+<button id="dvAna" class="dana">📲 Ana ekrana nasıl eklenir?</button><p class="pmsg" id="dvMsg" style="margin:4px 0 0"></p></div>
 <div class="row2"><div><b>Uygulamayı güncelle</b><small id="sUpdMsg">En son sürümü hemen yükler</small></div><button class="upd" id="sUpd">Güncelle</button></div>
 </div>
 <div id="pp-yon" hidden>
@@ -910,8 +931,10 @@ let prof={...PDEF},pdoc=null,me=null,isAdmin=false,auth=null;
 try{const c=JSON.parse(localStorage.getItem('eka-profil')||'null');if(c)prof={...PDEF,...c}}catch(e){}
 const LV=[['Demir',0,'#c9c9c9','#6f6f6f','#111'],['Bronz',1000,'#eab07c','#b06a2c','#1a1a1a'],['Gümüş',3000,'#f2f4f5','#a9b1b6','#1a1a1a'],['Altın',6000,'#ffe27a','#e0a91b','#1a1a1a'],['Platin',10000,'#d9fbff','#7fcfdc','#0b2226'],['Zümrüt',15000,'#a6f2c8','#1f9d5c','#0b2a1a'],['Elmas',21000,'#cfe3ff','#5b8def','#0b1a33'],['Yakut',28000,'#ffb3bd','#c4162e','#fff'],['Usta',36000,'#dcc0ff','#7b3fe4','#fff'],['Büyük Usta',45000,'#ffc4a3','#e0452b','#fff'],['Efsane',55000,'#ffe9a8','#ff8a00','#1a1a1a'],['Şampiyon',66000,'#f5a623','#1d2427','#fff']];
 const visit=p=>{const now=Date.now(),d=today();if(!p.katilis)p.katilis=d;if(p.xp==null)p.xp=(p.giris||0)*10;
- if(p.lastDay!==d){p.seri=p.lastDay===add(d,-1)?(p.seri||0)+1:1;p.lastDay=d;p.xp+=10+2*Math.min(p.seri,10)}
- if(now-(p.son||0)>18e5){p.giris=(p.giris||0)+1;p.xp+=2}p.son=now;return p};
+ /* 7 gün girmeyen: her hafta için 1 seviye düşer */
+ try{if(p.son&&now-p.son>=7*864e5){const w=Math.floor((now-p.son)/(7*864e5)),i=lvOf(p.xp),ni=i-w;p.xp=ni>=0?Math.min(p.xp,LV[ni][1]):0}}catch(e){}
+ if(p.lastDay!==d){p.seri=p.lastDay===add(d,-1)?(p.seri||0)+1:1;p.lastDay=d;p.sDay=0;p.xp+=60+10*Math.min(p.seri,10)}
+ if(now-(p.son||0)>18e5){p.giris=(p.giris||0)+1;if((p.sDay||0)<6){p.sDay=(p.sDay||0)+1;p.xp+=15}}p.son=now;return p};
 const profSave=()=>{try{localStorage.setItem('eka-profil',JSON.stringify(prof))}catch(e){}if(pdoc)pdoc.set({...prof}).catch(()=>{})};
 const applyTheme=()=>{document.documentElement.dataset.eka=prof.dark?'dark':'light';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=prof.dark?'#0e1113':'#f3f5f4'};
 const shortDate=s=>{if(!s)return'—';const[a,b,c]=pr(s);return c+' '+AY[b-1]+' '+a};
@@ -991,7 +1014,7 @@ let pubK='',pubT=0;const pubSave=()=>{if(!(db&&me&&prof.adKey))return;const k=pr
 setInterval(()=>{if(!document.hidden)pubSave()},180000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pubSave()});
 const isOn=p=>p&&Date.now()-(p.on||0)<3600000;
-const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort((a,b)=>(b.g||0)-(a.g||0)||a.ad.localeCompare(b.ad,'tr'));
+const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p,e:effG(id,p.g)})).filter(x=>x.id===me||x.e>=0).sort((a,b)=>b.e-a.e||a.ad.localeCompare(b.ad,'tr'));
  const on=L.filter(isOn).length;for(const id of ['onCnt','onCnt2']){const e=$(id);if(e)e.textContent=on?on+' kişi son 1 saatte aktif':''}
  const myI=L.findIndex(x=>x.id===me);let show=L.slice(0,20);
  const row=(x,i)=>{const t=lvU(x.id,x.g);return `<div class="rk${x.id===me?' me':''}${i<3?' top t'+(i+1):''}${ADMS.has(x.id)?' admRow':''}${bgCls(x.id)}"><span class="no">${i+1}</span><span class="av3 ${avCls(x.id,t)}" style="${avSt(x.id,x.ad,t)}">${avTx(x.id,x.ad)}</span><span class="nm${nmCls(x.id)}">${esc(x.ad)}${x.id===me?' (sen)':''}</span><span class="tr" style="background:${LV[t][2]}">${LV[t][0]}</span><span class="dot${isOn(x)?'':' off'}" title="${isOn(x)?'Çevrimiçi':''}"></span></div>`};
@@ -1001,7 +1024,9 @@ const rRender=()=>{const L=Object.entries(profs).map(([id,p])=>({id,...p})).sort
 $('cAdSave').addEventListener('click',()=>setName($('cAd').value,$('cAdMsg')));
 /* Sohbet */
 const lvOf=g=>{let i=0;for(let k=0;k<LV.length;k++)if((g||0)>=LV[k][1])i=k;return i};
-const lvU=(id,g)=>ADMS.has(id)?LV.length-1:lvOf(g);
+const inW=id=>{if(!id||id===me)return 0;const o=(profs[id]||{}).on;return o?Math.max(0,Math.floor((Date.now()-o)/(7*864e5))):0};
+const effG=(id,g)=>{const w=inW(id);if(!w)return g||0;const ni=lvOf(g)-w;return ni>=0?Math.min(g||0,LV[ni][1]):-1};
+const lvU=(id,g)=>ADMS.has(id)?LV.length-1:Math.max(0,lvOf(effG(id,g)));
 const avSt=(id,ad,t)=>{const ab=(()=>{try{return abBg(id)}catch(e){return null}})();const bgc=ab||`hsl(${hue(ad)} 55% 42%) padding-box`;if(ADMS.has(id)||(()=>{try{return eqIt(id,'fr')}catch(e){return null}})()||ab){const t2=lvOf(0);return `background:${bgc};border:3px solid transparent`+(((()=>{try{return eqIt(id,'fr')}catch(e){return null}})()||ADMS.has(id))?'':`;box-shadow:0 0 0 3px ${LV[t][3]}`)}return `--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(ad)} 55% 42%),hsl(${hue(ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent`};
 const LVC=LV.map(x=>x[2]);
 const hue=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))%360;return x};
@@ -1049,7 +1074,7 @@ const sendMsg=async()=>{const t=$('cTxt').value.trim();if(!t)return;
  if(norm(t)===norm(lastTxt))return warn('Aynı mesajı tekrar gönderemezsin.');
  if(!db||!me)return warn('Bağlantı yok, tekrar dene.');
  lastSend=Date.now();lastTxt=t;$('cTxt').value='';setTimeout(toBottom,50);
- try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L});const dd=today();if(prof.mDay!==dd){prof.mDay=dd;prof.mCnt=0}if((prof.mCnt||0)<20){prof.mCnt=(prof.mCnt||0)+1;prof.xp=(prof.xp||0)+3;profSave();pubSave()}}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
+ try{const L=(lists[me]||[]).concat({k:Date.now().toString(36),m:t,t:Date.now()}).slice(-50);await db.doc('sohbet/'+me).set({list:L});const dd=today();if(prof.mDay!==dd){prof.mDay=dd;prof.mCnt=0}if((prof.mCnt||0)<20){prof.mCnt=(prof.mCnt||0)+1;prof.xp=(prof.xp||0)+5;profSave();pubSave()}}catch(e){warn('Gönderilemedi, tekrar dene.');$('cTxt').value=t}};
 let cFoc=false;$('cSend').addEventListener('pointerdown',()=>{cFoc=document.activeElement===$('cTxt')});
 $('cSend').addEventListener('click',()=>{const f=cFoc;sendMsg();if(f)$('cTxt').focus()});
 const fitChat=()=>{const b=$('cBox');if($('p-sohbet').hidden||b.hidden){b.classList.remove('kb');return}const foc=document.activeElement===$('cTxt'),vv=window.visualViewport,m=$('msgs');
@@ -1081,7 +1106,31 @@ $('msgs').addEventListener('click',e=>{const row=e.target.closest('.msg');if(!ro
 document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))popClose()});
 $('msgs').addEventListener('scroll',()=>{if(pop)popClose()});
 let rxSub=null;
-const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+2*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
+const rxStart=()=>{if(rxSub||!db)return;rxSub=1;try{db.collection('tepki').onSnapshot(q=>{const o={};for(const d of q.docs){const u=idOf(d),v=d.data();if(!v||!v.m)continue;if(u===me)myRx={...v.m};for(const [mid,r] of Object.entries(v.m)){const e=o[mid]=o[mid]||{like:[],ok:[],heart:[]};if(e[r])e[r].push(u)}}rx=o;drawMsgs();try{const got=prof.rk||[];let add2=0;for(const [mid,e] of Object.entries(o)){if(!me||!mid.startsWith(me+':'))continue;for(const r of ['like','ok','heart'])for(const u of e[r]){if(u===me)continue;const k=mid+'|'+u;if(!got.includes(k)){got.push(k);add2++}}}if(add2){prof.rk=got.slice(-1000);prof.xp=(prof.xp||0)+3*add2;profSave();pubSave()}}catch(e){}},()=>{})}catch(e){}};
+/* Davet ve ana ekrana ekleme */
+const SITE='https://qzm2482-eng.github.io/Eka';
+const DAVET='Özel güvenlikçiler için uygulama: vardiya takvimi, maaş hesabı, nöbet sohbeti ve bel hareketleri.\n\n'+SITE+'\n\n📲 Ana ekrana ekle:\niPhone: Safari ile aç › Paylaş ⬆ › Ana Ekrana Ekle\nAndroid: Chrome ile aç › ⋮ › Ana ekrana ekle\n\nİlk açılışta "Yeni hesap" seç, şifreni not et.';
+const isStand=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const ua=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);const isAnd=/Android/.test(ua);
+const inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|GSA\//.test(ua);
+let instEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;try{aRender()}catch(x){}});
+window.addEventListener('appinstalled',()=>{instEv=null;$('aSeri').hidden=true;$('aSheet').hidden=true});
+const aContent=()=>{let h='';
+ if(isStand())return '<p>EKA zaten ana ekranında, uygulama olarak açıyorsun. 👍</p>';
+ if(inApp)h+='<p style="color:#ffb74d">Link başka bir uygulamanın içinde açılmış. Önce sağ üstteki menüden <b>'+(isIOS?'Safari’de aç':'Tarayıcıda aç')+'</b> de.</p>';
+ if(instEv)h+='<button class="inst" id="aInst">Uygulamayı yükle</button><p>Tek dokunuşla ana ekranına eklenir.</p>';
+ if(isIOS||!isAnd)h+='<b>iPhone</b><ol><li>Linki <b>Safari</b> ile aç</li><li>Alttaki <span class="kb">Paylaş ⬆</span> düğmesine bas</li><li>Listeyi kaydır, <span class="kb">Ana Ekrana Ekle</span> de</li><li>Sağ üstte <span class="kb">Ekle</span>’ye bas</li></ol>';
+ if(isAnd||!isIOS)h+='<b>Android</b><ol><li>Linki <b>Chrome</b> ile aç</li><li>Sağ üstteki <span class="kb">⋮</span> menüsüne bas</li><li><span class="kb">Ana ekrana ekle</span> ya da <span class="kb">Uygulamayı yükle</span> de</li><li><span class="kb">Ekle</span>’ye bas</li></ol>';
+ return h+'<p>Eklendikten sonra EKA, telefonunda normal bir uygulama gibi kendi simgesiyle açılır.</p>'};
+const aOpen=()=>{$('aShC').innerHTML=aContent();$('aSheet').hidden=false;const b=$('aInst');if(b)b.onclick=async()=>{try{instEv.prompt();await instEv.userChoice}catch(e){}instEv=null;$('aSheet').hidden=true}};
+const aRender=()=>{const e=$('aSeri');if(!window.EKA||isStand()||!prof.onb||(prof.anaX||0)>Date.now()){e.hidden=true;return}e.hidden=false};
+$('aSeriGo').addEventListener('click',aOpen);$('dvAna').addEventListener('click',aOpen);
+$('aShX').addEventListener('click',()=>$('aSheet').hidden=true);$('aSheet').addEventListener('click',e=>{if(e.target.id==='aSheet')$('aSheet').hidden=true});
+$('aSeriX').addEventListener('click',()=>{prof.anaX=Date.now()+14*864e5;profSave();aRender()});
+const dvMsg=t=>{$('dvMsg').textContent=t;setTimeout(()=>{if($('dvMsg').textContent===t)$('dvMsg').textContent=''},3000)};
+$('dvKop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE);dvMsg('Link kopyalandı ✓')}catch(e){const t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();try{document.execCommand('copy');dvMsg('Link kopyalandı ✓')}catch(x){dvMsg('Kopyalanamadı, linki basılı tutup kopyala.')}t.remove()}});
+$('dvWa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent(DAVET),'_blank')});
+$('dvPay').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Özel güvenlik uygulaması',text:DAVET.replace(SITE,'').trim(),url:SITE})}catch(e){}}else{try{await navigator.clipboard.writeText(DAVET);dvMsg('Davet mesajı kopyalandı ✓')}catch(e){}}});
 /* ÖGG kimlik kartı hatırlatma */
 const kGun=d=>{if(!d)return null;const a=new Date(today()+'T00:00:00'),b=new Date(d+'T00:00:00');return Math.round((b-a)/864e5)};
 const kSure=n=>{if(n<0)return 'Süresi '+(-n)+' gün önce doldu';if(n===0)return 'Bugün doluyor';const y=Math.floor(n/365),m=Math.floor((n%365)/30),g=n-y*365-m*30;return [y&&y+' yıl',m&&m+' ay',(!y&&g)&&g+' gün'].filter(Boolean).join(' ')+' kaldı'};
@@ -1164,7 +1213,7 @@ $('cClr').addEventListener('click',async()=>{const b=$('cClr');if(!isAdmin||!db)
 $('cRulesBtn').addEventListener('click',()=>{prof.kural=false;cRender();$('cAccept').scrollIntoView({block:'center'})});
 cRender();
 /* Giriş ekranı */
-const obShow=()=>{try{kRender()}catch(e){}$('onb').hidden=!!prof.onb;if(prof.onb)document.documentElement.classList.remove('nu');if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
+const obShow=()=>{try{kRender()}catch(e){}try{aRender()}catch(e){}$('onb').hidden=!!prof.onb;if(prof.onb)document.documentElement.classList.remove('nu');if(!prof.onb&&!$('obAd').value)$('obAd').value=prof.ad||''};
 const splash=()=>new Promise(res=>{const src=document.querySelector('.ob1 img'),r=src.getBoundingClientRect();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return res();
  const sp=document.createElement('div');sp.className='spl';const im=new Image();im.src=src.src;im.alt='';Object.assign(im.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
