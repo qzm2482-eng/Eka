@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e1113">
 <script>
-(function(){var B="11054780bf",shown=0;
+(function(){var B="28e553d179",shown=0;
 function go(b){location.replace(location.pathname+"?v="+(b||Date.now()))}
 function ask(b){if(shown===b||document.getElementById("ekaUpd"))return;shown=b;var w=document.createElement("div");w.id="ekaUpd";w.setAttribute("style","position:fixed;inset:0;z-index:99999;background:#000a;display:flex;align-items:center;justify-content:center;padding:24px");
 w.innerHTML='<div style="background:var(--card,#181d20);color:var(--ink,#eef2f0);border:1px solid var(--line,#262d31);border-radius:20px;padding:22px 20px;max-width:320px;width:100%;text-align:center;font-family:inherit"><div style="font-size:30px">🔄</div><b style="display:block;font-size:18px;margin:6px 0 4px">Yeni sürüm geldi</b><p style="margin:0 0 16px;color:var(--mut,#93a09b);font-weight:600">Güncellemek ister misin?</p><div style="display:flex;gap:10px"><button id="ekaUpdNo" style="flex:1;padding:12px;border-radius:12px;border:1px solid var(--line,#262d31);background:transparent;color:inherit;font-weight:800;font-size:15px">Sonra</button><button id="ekaUpdOk" style="flex:1;padding:12px;border-radius:12px;border:0;background:var(--acc,#ff7a3d);color:#111;font-weight:800;font-size:15px">Güncelle</button></div></div>';
@@ -931,8 +931,6 @@ let prof={...PDEF},pdoc=null,me=null,isAdmin=false,auth=null;
 try{const c=JSON.parse(localStorage.getItem('eka-profil')||'null');if(c)prof={...PDEF,...c}}catch(e){}
 const LV=[['Demir',0,'#c9c9c9','#6f6f6f','#111'],['Bronz',1000,'#eab07c','#b06a2c','#1a1a1a'],['Gümüş',3000,'#f2f4f5','#a9b1b6','#1a1a1a'],['Altın',6000,'#ffe27a','#e0a91b','#1a1a1a'],['Platin',10000,'#d9fbff','#7fcfdc','#0b2226'],['Zümrüt',15000,'#a6f2c8','#1f9d5c','#0b2a1a'],['Elmas',21000,'#cfe3ff','#5b8def','#0b1a33'],['Yakut',28000,'#ffb3bd','#c4162e','#fff'],['Usta',36000,'#dcc0ff','#7b3fe4','#fff'],['Büyük Usta',45000,'#ffc4a3','#e0452b','#fff'],['Efsane',55000,'#ffe9a8','#ff8a00','#1a1a1a'],['Şampiyon',66000,'#f5a623','#1d2427','#fff']];
 const visit=p=>{const now=Date.now(),d=today();if(!p.katilis)p.katilis=d;if(p.xp==null)p.xp=(p.giris||0)*10;
- /* 7 gün girmeyen: her hafta için 1 seviye düşer */
- try{if(p.son&&now-p.son>=7*864e5){const w=Math.floor((now-p.son)/(7*864e5)),i=lvOf(p.xp),ni=i-w;p.xp=ni>=0?Math.min(p.xp,LV[ni][1]):0}}catch(e){}
  if(p.lastDay!==d){p.seri=p.lastDay===add(d,-1)?(p.seri||0)+1:1;p.lastDay=d;p.sDay=0;p.xp+=60+10*Math.min(p.seri,10)}
  if(now-(p.son||0)>18e5){p.giris=(p.giris||0)+1;if((p.sDay||0)<6){p.sDay=(p.sDay||0)+1;p.xp+=15}}p.son=now;return p};
 const profSave=()=>{try{localStorage.setItem('eka-profil',JSON.stringify(prof))}catch(e){}if(pdoc)pdoc.set({...prof}).catch(()=>{})};
@@ -1025,8 +1023,9 @@ $('cAdSave').addEventListener('click',()=>setName($('cAd').value,$('cAdMsg')));
 /* Sohbet */
 const lvOf=g=>{let i=0;for(let k=0;k<LV.length;k++)if((g||0)>=LV[k][1])i=k;return i};
 const inW=id=>{if(!id||id===me)return 0;const o=(profs[id]||{}).on;return o?Math.max(0,Math.floor((Date.now()-o)/(7*864e5))):0};
-const effG=(id,g)=>{const w=inW(id);if(!w)return g||0;const ni=lvOf(g)-w;return ni>=0?Math.min(g||0,LV[ni][1]):-1};
-const lvU=(id,g)=>ADMS.has(id)?LV.length-1:Math.max(0,lvOf(effG(id,g)));
+/* 7 gün girmeyen sıralamada görünmez; seviyesi düşmez, girince geri gelir */
+const effG=(id,g)=>inW(id)?-1:(g||0);
+const lvU=(id,g)=>ADMS.has(id)?LV.length-1:lvOf(g);
 const avSt=(id,ad,t)=>{const ab=(()=>{try{return abBg(id)}catch(e){return null}})();const bgc=ab||`hsl(${hue(ad)} 55% 42%) padding-box`;if(ADMS.has(id)||(()=>{try{return eqIt(id,'fr')}catch(e){return null}})()||ab){const t2=lvOf(0);return `background:${bgc};border:3px solid transparent`+(((()=>{try{return eqIt(id,'fr')}catch(e){return null}})()||ADMS.has(id))?'':`;box-shadow:0 0 0 3px ${LV[t][3]}`)}return `--frc:${LV[t][3]};background:linear-gradient(hsl(${hue(ad)} 55% 42%),hsl(${hue(ad)} 55% 42%)) padding-box,linear-gradient(135deg,${LV[t][2]},${LV[t][3]}) border-box;border:3px solid transparent`};
 const LVC=LV.map(x=>x[2]);
 const hue=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))%360;return x};
